@@ -22,6 +22,10 @@ const DRIVERS = {
     apiVersion: "3.0.3",
     password: "super",
   }),
+  // The bdminer 4028 API takes no credentials. `series` is optional but
+  // recommended: the worker otherwise infers it from the product name and
+  // falls back to the modes common to all three series.
+  "sealminer-mdk-worker": (port) => ({ address: HOST, port, series: "A3" }),
 };
 
 /** Every mock miner: { id, unit, opts } with opts as its worker's device config. */

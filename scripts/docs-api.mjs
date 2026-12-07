@@ -10,7 +10,7 @@
 // The route table is validated first, against MDK's route-table schema: it
 // declares `routeTableVersion`, so the OpenAPI-shaped rules are errors.
 //
-// Needs @tetherto/mdk-app-runtime 0.14.0 or later. Until that is on npm, point
+// Needs @tetherto/mdk-app-runtime 0.14.0 or later. To try an unpublished one, point
 // MDK_APP_RUNTIME at a checkout's backend/core/app-runtime directory.
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";

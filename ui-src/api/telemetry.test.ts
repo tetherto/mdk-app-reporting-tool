@@ -71,6 +71,10 @@ describe("status words", () => {
     ["suspended", "sleep"],
     ["not_mining", "error"],
     ["fault", "error"],
+    // A power manager that failed to stop or restart a miner: not hashing, and
+    // it needs an operator, so it is a fault rather than a requested stop.
+    ["resume_failed", "error"],
+    ["suspend_failed", "error"],
     ["maintenance", "maintenance"],
     ["offline", "offline"],
     ["", null],

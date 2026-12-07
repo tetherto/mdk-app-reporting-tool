@@ -22,15 +22,10 @@ export const Page = ({ title, actions, headerAction, children }: PageProps) => (
   </section>
 );
 
-/** The row of labelled controls under a page's title, or under its tabs where it has them. */
+/**
+ * The row under a page's title, or under its tabs where it has them, that holds its
+ * PeriodControl; a page's own filters go inside that, as its `children`.
+ */
 export const Toolbar = ({ children }: { children: ReactNode }) => (
   <div className="reporting-page__toolbar">{children}</div>
-);
-
-/** One labelled control in the toolbar, e.g. PERIOD over its select. */
-export const Field = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="reporting-field">
-    <span className="reporting-field__label">{label}</span>
-    {children}
-  </div>
 );

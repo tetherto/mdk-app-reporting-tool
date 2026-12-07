@@ -115,6 +115,10 @@ function normaliseStatus(raw) {
   if (s === "mining" || s === "online" || s === "ok" || s === "running") return "online";
   if (s === "sleeping" || s === "sleep" || s === "suspended") return "sleep";
   if (s === "error" || s === "not_mining" || s === "fault") return "error";
+  // `*_failed` is a power-manager state that stopped a miner (SealMiner's
+  // status channel): not hashing, and it needs an operator, so it is a fault
+  // rather than an operator-requested stop.
+  if (s === "resume_failed" || s === "suspend_failed") return "error";
   if (s === "maintenance") return "maintenance";
   if (s === "offline") return "offline";
   // A miner that answers without a status but hashes is mining.

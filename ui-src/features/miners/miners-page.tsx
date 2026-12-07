@@ -1,11 +1,12 @@
 import type { QueryView } from "@tetherto/mdk-react-adapter";
 import { usePeriod } from "@tetherto/mdk-react-adapter";
 import {
-  Button,
   DoughnutChart,
   ErrorCard,
   Loader,
   PeriodControl,
+  SegmentedControl,
+  Typography,
 } from "@tetherto/mdk-react-devkit";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
@@ -16,6 +17,7 @@ import { Page } from "../../components/page";
 import { TimeChart } from "../../components/time-chart";
 import { Widget, widgetState } from "../../components/widget";
 import type { ChartView } from "../../lib/chart-view";
+import { DONUT_MIN_SLICE_DEGREES } from "../../lib/chart-view";
 import { formatNumber } from "../../lib/format";
 import { useSiteInfo } from "../site/site-gate";
 import type { MinerSlices, MinersTab } from "./miners-shape";
@@ -38,20 +40,15 @@ export const MinersPage = () => {
 
   return (
     <Page title="Miners" actions={<PeriodControl state={period} timezone={tz} />}>
-      <SnapshotBar ts={ts} timezone={tz} subject="Miner counts" />
+      <SnapshotBar ts={ts} timezone={tz} />
       <div className="reporting-panel">
         <div className="reporting-panel__tabs" role="group" aria-label="Miners shown">
-          {MINERS_TABS.map((t) => (
-            <Button
-              key={t}
-              variant="secondary"
-              aria-pressed={t === tab}
-              className={t === tab ? "reporting-pill reporting-pill--active" : "reporting-pill"}
-              onClick={() => setTab(t)}
-            >
-              {MINERS_TAB_SPECS[t].label}
-            </Button>
-          ))}
+          <SegmentedControl
+            options={MINERS_TABS.map((t) => ({ value: t, label: MINERS_TAB_SPECS[t].label }))}
+            value={tab}
+            onChange={setTab}
+            itemAriaLabel={(label) => `Show ${label}`}
+          />
         </div>
         <MinerTypes view={slicesView} total={spec.total} />
       </div>
@@ -75,13 +72,16 @@ const MinerTypes = ({ view, total }: { view: QueryView<MinerSlices>; total: stri
   return (
     <div className="reporting-types">
       <div className="reporting-types__total">
-        <span className="reporting-field__label">{total}</span>
+        <Typography variant="caption" color="muted">
+          {total}
+        </Typography>
         <span className="reporting-types__count">{formatCount(slices.total)}</span>
       </div>
-      {/* A 1px gap, as on Revenue Summary, so a type with a few miners still shows. */}
+      {/* As on Revenue Summary, so a type with a few miners still shows. */}
       <DoughnutChart
         data={slices.slices}
         borderWidth={1}
+        minSliceAngle={DONUT_MIN_SLICE_DEGREES}
         legendPosition="left"
         formatValue={formatCount}
       />

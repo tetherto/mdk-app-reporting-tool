@@ -1,35 +1,67 @@
-import { Button } from "@tetherto/mdk-react-devkit";
+import { Button, CoreAlert, LiveIcon, Typography } from "@tetherto/mdk-react-devkit";
 
-import { formatSnapshotTime } from "../../lib/format";
+import { snapshotTime } from "../../lib/format";
 import { useSnapshotRefresh } from "./use-miners-snapshot";
 
 type SnapshotBarProps = {
   ts: number | null | undefined;
   timezone: string;
-  /** What the snapshot holds, e.g. "Miner power modes". */
-  subject: string;
 };
 
-/** The one refresh pattern for snapshot data: a banner saying when it was taken, and Refresh to sample the site now. */
-export const SnapshotBar = ({ ts, timezone, subject }: SnapshotBarProps) => {
+/**
+ * Refresh, to sample the site now, and why the last refresh failed, if it did. `takenAt` says when
+ * the shown snapshot was taken, as the button's tooltip.
+ */
+export const SnapshotRefresh = ({ takenAt }: { takenAt?: string }) => {
   const { refresh, refreshing, error } = useSnapshotRefresh();
-  const when =
-    typeof ts === "number"
-      ? `${subject} as of ${formatSnapshotTime(ts, timezone)}. Refresh to load the latest snapshot.`
-      : `No snapshot yet. Refresh to take one.`;
   return (
-    <div className="reporting-snapshot">
-      <span className="reporting-snapshot__dot" aria-hidden="true" />
-      <div className="reporting-snapshot__text">
-        <span className="reporting-snapshot__title">Snapshot data</span>
-        <span>{when}</span>
-        {error === null ? null : (
-          <span className="reporting-snapshot__error">Refresh failed: {error}</span>
-        )}
-      </div>
-      <Button variant="secondary" size="sm" onClick={refresh} loading={refreshing}>
+    <div className="reporting-snapshot-refresh">
+      {error === null ? null : (
+        <Typography variant="secondary" size="xs" color="error">
+          Refresh failed: {error}
+        </Typography>
+      )}
+      <Button variant="secondary" size="sm" onClick={refresh} loading={refreshing} title={takenAt}>
         Refresh
       </Button>
     </div>
+  );
+};
+
+/**
+ * The Data Update Feed banner, on MDK's accent CoreAlert with its LiveIcon: when the shown data
+ * was taken, and Refresh to sample the site now. Part of the page, so announced politely.
+ */
+export const SnapshotBar = ({ ts, timezone }: SnapshotBarProps) => {
+  const { refresh, refreshing, error } = useSnapshotRefresh();
+  const message =
+    typeof ts === "number"
+      ? `Last data updated at ${snapshotTime(ts, timezone)}, please click in Refresh to update the data.`
+      : "No data yet, please click in Refresh to load it.";
+  return (
+    <CoreAlert
+      className="reporting-snapshot"
+      type="accent"
+      role="status"
+      showIcon
+      icon={<LiveIcon />}
+      iconSize={26}
+      title="Data Update Feed"
+      description={
+        <>
+          {message}
+          {error === null ? null : (
+            <Typography variant="secondary" size="xs" color="error">
+              Refresh failed: {error}
+            </Typography>
+          )}
+        </>
+      }
+      action={
+        <Button variant="tertiary" onClick={refresh} loading={refreshing}>
+          Refresh
+        </Button>
+      }
+    />
   );
 };

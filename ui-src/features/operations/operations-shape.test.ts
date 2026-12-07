@@ -9,7 +9,7 @@ describe("metricTrend", () => {
     const chart = metricTrend(report(), METRICS.hashrate);
 
     expect(chart.unit).toBe("PH/s");
-    expect(chart.labels).toEqual(["Oct 21, 00:00", "Oct 21, 01:00"]);
+    expect(chart.labels).toEqual(["2026-10-21 00:00", "2026-10-21 01:00"]);
     expect(chart.series.map((s) => s.values)).toEqual([
       [1.5, 2],
       [2, 2],
@@ -84,5 +84,11 @@ describe("statusTrend", () => {
     expect(statusTrend(report(), ["offline"]).series).toEqual([
       expect.objectContaining({ label: "Offline", values: [1, 1], stack: "status" }),
     ]);
+  });
+
+  it("puts no unit on the axis and miners in the tooltip", () => {
+    const chart = statusTrend(report());
+    expect(chart.unit).toBeUndefined();
+    expect(chart.valueUnit).toBe("miners");
   });
 });

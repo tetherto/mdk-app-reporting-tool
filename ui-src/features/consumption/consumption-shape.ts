@@ -1,4 +1,6 @@
-import type { CsvValue } from "@tetherto/mdk-ui-foundation";
+import type { CsvColumn } from "@tetherto/mdk-ui-foundation";
+import { toCsvColumns } from "@tetherto/mdk-ui-foundation";
+
 import type { ConsumptionReport } from "../../api/contract";
 import type { ChartSeries, ChartView } from "../../lib/chart-view";
 import { COLORS, seriesColor } from "../../lib/colors";
@@ -47,22 +49,27 @@ export function toConsumptionTable(report: ConsumptionReport): ConsumptionTable 
   };
 }
 
-/** The CSV of the current view, as rows for MDK's toCsv / downloadCsv. */
-export type ConsumptionCsv = { columns: string[]; rows: Array<Record<string, CsvValue>> };
-
-/** CSV of the current view: Period (ISO), the site meter total (when one is configured), one column per meter, in MWh. */
-export function toConsumptionCsv(table: ConsumptionTable): ConsumptionCsv {
+/**
+ * CSV of the current view, by MDK's `toCsvColumns`: Period (ISO), the site meter total (when
+ * one is configured), one column per meter, in MWh. A column per meter, not per label, so two
+ * meters with the same label keep their own values.
+ */
+export function toConsumptionCsv(table: ConsumptionTable): string {
   const { report, rows } = table;
-  const meters = report.meters.map((m) => ({ id: m.id, column: `${m.label} (MWh)` }));
-  const site = report.siteMeter === null ? null : `${report.siteMeter.label} (MWh)`;
-  const columns = ["Period", ...(site === null ? [] : [site]), ...meters.map((m) => m.column)];
-  return {
-    columns,
-    rows: rows.map((r) => {
-      const row: Record<string, CsvValue> = { Period: new Date(r.ts).toISOString() };
-      if (site !== null) row[site] = r.site;
-      for (const m of meters) row[m.column] = r.byMeter[m.id];
-      return row;
-    }),
-  };
+  const columns: Array<CsvColumn<ConsumptionRow>> = [
+    { header: "Period", value: (r) => new Date(r.ts).toISOString() },
+    ...(report.siteMeter === null
+      ? []
+      : [
+          {
+            header: `${report.siteMeter.label} (MWh)`,
+            value: (r: ConsumptionRow) => r.site ?? undefined,
+          },
+        ]),
+    ...report.meters.map((m) => ({
+      header: `${m.label} (MWh)`,
+      value: (r: ConsumptionRow) => r.byMeter[m.id] ?? undefined,
+    })),
+  ];
+  return toCsvColumns(columns, rows);
 }

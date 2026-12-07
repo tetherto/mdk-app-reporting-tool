@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { callOn, exportOf, isRecord, pluginModule } from "./plugin-module";
-import { collapseNullable, parseError, ROUTE_TABLE, toPluginManifest } from "./route-table";
+import { collapseNullable, ROUTE_TABLE, toPluginManifest } from "./route-table";
 
 // The Gateway validates request bodies with Fastify's Ajv, which coerces
 // types. A nullable written as anyOf [number, null] has `null` coerced to 0 in
@@ -86,10 +86,13 @@ const thrown = (raise: () => unknown): { code: string; status: unknown } => {
 
 describe("route table errors", () => {
   const declared = ROUTE_TABLE.flatMap((route) =>
-    Object.entries(route.errors ?? {}).map(([code, entry]) => {
-      const { status, when } = parseError(code, entry);
-      return { route: route.id, code, status, when };
-    }),
+    Object.entries(route.errors ?? {}).map(([code, { status, when, fix }]) => ({
+      route: route.id,
+      code,
+      status,
+      when,
+      fix,
+    })),
   );
 
   it("can raise every declared code", () => {
@@ -110,7 +113,9 @@ describe("route table errors", () => {
       for (const d of declared.filter((x) => x.route === route.id)) {
         expect(responses).toMatchObject({
           [d.status]: {
-            "x-mdk-errors": expect.arrayContaining([{ code: d.code, description: d.when }]),
+            "x-mdk-errors": expect.arrayContaining([
+              { code: d.code, description: d.when, fix: d.fix },
+            ]),
           },
         });
       }

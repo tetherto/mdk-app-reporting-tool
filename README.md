@@ -13,12 +13,14 @@ mdk add app github:<owner>/<repo>#<tag>
 
 The pages then appear under the app's sidebar group, at `/app/<name>/`, and a last-24-hours card appears on the dashboard's Home.
 
+The dashboard lends the app its MDK UI packages at runtime, and the app uses MDK 0.15.0's: install it into a dashboard on `@tetherto/mdk-react-devkit`, `mdk-react-adapter` and `mdk-ui-foundation` 0.15.0 (one created with `mdk create dashboard` from CLI 0.15.0 is).
+
 ## How it uses MDK
 
 - **Data comes from MDK workers through the Kernel.** The plugin's collector discovers workers with `getStatus()`, pulls each miner's and meter's telemetry on a fixed interval, and reads pool earnings and market data. It never sends commands. See [docs/data-sources.md](docs/data-sources.md) for the channels it reads and how it adapts to different vendors.
 - **The app keeps its own history** in SQLite under the runtime's data dir. MDK workers don't keep long, cross-device history (the `@tetherto/mdk-worker` README marks the store-backed history built-ins as deprecated), and reports need site-timezone days, weeks and months over years.
 - **The UI is an MDK app UI module** (`defineMdkApp`), built from `ui-src/` to `ui/`. It is made of devkit components, calls the plugin through `useMdkApp().apiUrl(...)`, and parses every response with the contract in `ui-src/api/contract.ts`.
-- **The dev stack runs public MDK workers against mock devices.** Antminer and Whatsminer miners, SATEC meters and the Ocean pool all use MDK's workers and their bundled mocks. The mocks are driven by one simulation, so the live readings match the seeded history. See [docs/mock-site.md](docs/mock-site.md).
+- **The dev stack runs public MDK workers against mock devices.** SealMiner, Antminer and Whatsminer miners, SATEC meters and the Ocean pool all use MDK's workers and their bundled mocks, and the market-data worker reads a mock market API. The mocks are driven by one simulation, so the live readings match the seeded history. See [docs/mock-site.md](docs/mock-site.md).
 
 ## Layout
 
@@ -38,9 +40,10 @@ ui/                   built UI, committed (GitHub installs run no build)
 workers/mempool/      market-data worker (BTC price, network hashrate, hashprice)
 dev/
   mdk.yaml            local stack: Kernel, Gateway, miner and market workers, this app
-  mock-site/          simulation, mock devices, the SATEC worker, history seed
+  edge/, short/       the same stack with edge cases in its history, or 3 days of it
+  mock-site/          simulation, mock devices and market, the SATEC worker, history seed, expected values
   config/             the mock site's site config and hardware catalogue
-scripts/              setup, start and dev-stack helpers
+scripts/              setup, start, dev-stack and dev:check helpers
 docs/                 data sources, reusing parts, the mock site, MDK friction log, QA guide
 ```
 
@@ -48,19 +51,30 @@ docs/                 data sources, reusing parts, the mock site, MDK friction l
 
 ## Reusing parts
 
-The UI components, the request and view helpers, the plugin's timezone buckets and vendor telemetry reader, and the market-data worker are written to be copied into other MDK apps. [docs/reusing.md](docs/reusing.md) lists each one, what it needs, and what to change when you copy it, with links to the MDK packages they build on and the reference app.
+The UI components, the query and formatting helpers, the plugin's timezone buckets and vendor telemetry reader, and the market-data worker are written to be copied into other MDK apps. [docs/reusing.md](docs/reusing.md) lists each one, what it needs, and what to change when you copy it, with links to the MDK packages they build on and the reference app.
 
 ## Setup
 
 Node 24 or later.
 
-MDK comes from npm: `package.json` pins `@tetherto/mdk-cli` at 0.13.1 (`npm run mdk` is that CLI), and `ui-src` the MDK UI packages at the same version. `npm run setup` installs this repo, the dev stack and the UI, and builds `ui/` and a local dashboard (`mdk create dashboard`). One piece doesn't come from npm: **MDK's SATEC meter worker**, which isn't published. Setup takes it from the `tetherto/mdk` release tag that matches the CLI, into `dev/.mdk-satec/` (gitignored).
+MDK is at 0.15.0, from npm: `package.json` pins `@tetherto/mdk-cli` (`npm run mdk` is that CLI), and `dev/` and `ui-src/` pin the MDK packages they need, at `0.15.0`.
+
+`npm run setup` installs this repo, the dev stack and the UI, and builds `ui/` and a local dashboard. **MDK's SATEC meter worker** isn't published, so setup downloads it from the public `tetherto/mdk` release tag that matches the installed CLI, into `dev/.mdk-satec/`, and creates the dashboard with `mdk create dashboard` into `dev/apps/dashboard/` (both gitignored, [docs/mdk-friction.md](docs/mdk-friction.md)).
 
 ```bash
 npm run setup
 ```
 
-Set `NPM="sfw npm"` (or another wrapper) if your environment requires one. After you change the MDK version, run setup again: it fetches the SATEC worker and creates the local dashboard again.
+Set `NPM="sfw npm"` (or another wrapper) if your environment requires one.
+
+To try an MDK release that isn't on npm yet, `npm run mdk:vendor` builds it from a branch of the private MDK repo into `vendor/mdk/` and points the three `package.json` files at its tarballs; setup then takes SATEC and the dashboard template from there too. Cloning uses your git credentials (`gh auth setup-git`):
+
+```bash
+npm run mdk:vendor -- --ref <branch> --repo <owner/repo>
+npm run setup                                         # then commit vendor/mdk and the lockfiles
+```
+
+Once that release is on npm, pin it in `package.json`, `dev/package.json` and `ui-src/package.json`, drop their `@tetherto/mdk-*` `overrides`, delete `vendor/mdk/` and run setup.
 
 ## Develop
 
@@ -87,6 +101,8 @@ npm run dev:user -- <name>   # `mdk user add <name> --group viewers --group cost
 Then open http://localhost:3030/app/reporting and sign in. App UIs have no hot reload: `dev:ui` rebuilds the bundle and a browser reload picks it up.
 
 The first start seeds 400 days of history from the simulation (about a minute), then the collector samples the site every minute. After editing `dev/mock-site/fleet.json`, run `npm run dev:generate` to rewrite `dev/mdk.yaml`.
+
+`--edge-cases` or `--short-history` on `npm start`, `dev:stack` and `dev:user` runs the same site with outages, gaps, pool and cost edges in its history (in a timezone with daylight saving), or with 3 days of it; each keeps its own users and history. `npm run dev:check` compares every report figure with the simulation and the stored samples, and says whether a difference comes from the data or the report. [docs/qa-guide.md](docs/qa-guide.md) (A6, A7) has both.
 
 Call a route directly, with a token from `/auth/login`:
 
@@ -143,15 +159,16 @@ Monthly energy and operations costs are entered by hand on **Cost Input**, two t
 
 ### When a source is missing
 
-| Missing             | What happens                                                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Pool                | Revenue figures, the Mining Revenue chart and Subsidy / Fee say the pool isn't wired. Costs, energy and network figures still render. |
-| Market data         | USD figures, the network charts and the estimated split are unavailable. BTC figures still render.                                    |
-| Subsidy / fee split | Subsidy / Fee says the pool doesn't report it. The Revenue Summary donut estimates it from the network's fee share.                   |
-| Pool fee            | Gross figures say the pool fee isn't reported; net figures render.                                                                    |
-| Costs               | Cost widgets point to Cost Input, for the whole period or any month in it without costs. Revenue and network figures render.          |
-| Power meters        | The Energy page has no Consumption view. Nothing else changes.                                                                        |
-| Downtime            | No downtime source is defined yet, so Energy Balance has no downtime block.                                                           |
+| Missing             | What happens                                                                                                                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pool                | Revenue figures, the Mining Revenue chart and Subsidy / Fee say the pool isn't wired. Costs, energy and network figures still render.                                                                   |
+| Market data         | USD figures, the network charts and the estimated split are unavailable. BTC figures still render.                                                                                                      |
+| Pool or market down | Wired, but its last sync failed and nothing is stored yet: the same figures say the source is wired but not loading, and `GET /site` names the error in `sources.errors`. The app retries every minute. |
+| Subsidy / fee split | Subsidy / Fee says the pool doesn't report it. The Revenue Summary donut estimates it from the network's fee share.                                                                                     |
+| Pool fee            | Gross figures say the pool fee isn't reported; net figures render.                                                                                                                                      |
+| Costs               | Cost widgets point to Cost Input, for the whole period or any month in it without costs. Revenue and network figures render.                                                                            |
+| Power meters        | The Energy page has no Consumption view. Nothing else changes.                                                                                                                                          |
+| Downtime            | No downtime source is defined yet, so Energy Balance has no downtime block.                                                                                                                             |
 
 ### Metric definitions
 

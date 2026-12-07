@@ -3,9 +3,12 @@
 // nominal and the period's average on the Site View, plus any page-specific
 // tabs (Energy's Consumption) and Site View extras.
 import type { PeriodState } from "@tetherto/mdk-react-adapter";
+import type { HighlightedValueProps } from "@tetherto/mdk-react-devkit";
 import { usePeriod } from "@tetherto/mdk-react-adapter";
 import {
+  ControlGroup,
   PeriodControl,
+  scaleToUnit,
   Select,
   SelectContent,
   SelectItem,
@@ -15,13 +18,14 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Typography,
 } from "@tetherto/mdk-react-devkit";
 import type { ReactNode } from "react";
 import { useCallback, useState } from "react";
 import { useSearchParams } from "react-router";
 
 import type { RangeQuery } from "../../api/contract";
-import { Field, Page, Toolbar } from "../../components/page";
+import { Page, Toolbar } from "../../components/page";
 import { TimeChart } from "../../components/time-chart";
 import { Widget, widgetState } from "../../components/widget";
 import type { ChartView } from "../../lib/chart-view";
@@ -58,16 +62,13 @@ const FilterField = ({
   onChange: (v: string) => void;
   options: Option[];
 }) => (
-  <Field label={label}>
+  <ControlGroup label={label}>
     <Select value={value} onValueChange={onChange}>
-      {/* One width whatever is picked: a long name is cut short, and shown whole on hover. */}
-      <SelectTrigger
-        className="reporting-filter"
-        title={options.find((o) => o.value === value)?.label ?? "All"}
-      >
+      {/* One width whatever is picked; MDK cuts a long name short and shows it whole on hover. */}
+      <SelectTrigger className="reporting-filter">
         <SelectValue />
       </SelectTrigger>
-      <SelectContent className="reporting-filter__menu">
+      <SelectContent>
         <SelectItem value={ALL}>All</SelectItem>
         {options.map((o) => (
           <SelectItem key={o.value} value={o.value}>
@@ -76,7 +77,7 @@ const FilterField = ({
         ))}
       </SelectContent>
     </Select>
-  </Field>
+  </ControlGroup>
 );
 
 const isChartEmpty = (data: { chart: ChartView }): boolean => data.chart.empty;
@@ -131,23 +132,24 @@ export const MetricPage = ({
             state={period}
             timezone={tz}
             showGranularity={view !== "type" && view !== "unit"}
-          />
-          {view === "site" ? (
-            <FilterField
-              label="Miner Type"
-              value={model}
-              onChange={setModel}
-              options={models.map((m) => ({ value: m.id, label: m.displayName }))}
-            />
-          ) : null}
-          {view === "unit" ? (
-            <FilterField
-              label="Mining Unit"
-              value={unit}
-              onChange={setUnit}
-              options={units.map((u) => ({ value: u.id, label: u.name }))}
-            />
-          ) : null}
+          >
+            {view === "site" ? (
+              <FilterField
+                label="Miner Type"
+                value={model}
+                onChange={setModel}
+                options={models.map((m) => ({ value: m.id, label: m.displayName }))}
+              />
+            ) : null}
+            {view === "unit" ? (
+              <FilterField
+                label="Mining Unit"
+                value={unit}
+                onChange={setUnit}
+                options={units.map((u) => ({ value: u.id, label: u.name }))}
+              />
+            ) : null}
+          </PeriodControl>
         </Toolbar>
         <TabsContent value="site">
           <SiteView metric={metric} query={period.query} model={model} titleExtra={titleExtra} />
@@ -167,20 +169,15 @@ export const MetricPage = ({
   );
 };
 
-/** The period's average, as the design highlights it over the Site View chart. */
-const Average = ({ metric, summary }: { metric: Metric; summary: MetricSummary | null }) => {
+/** The period's average, as the design highlights it over the Site View chart; none without one. */
+const averageOf = (
+  metric: Metric,
+  summary: MetricSummary | null,
+): HighlightedValueProps | undefined => {
   const actual = summary?.actual ?? null;
-  if (actual === null) return null;
-  const { unit, factor } = metric.unitFor(actual);
-  return (
-    <div className="reporting-highlight">
-      <span className="reporting-highlight__label">Average {metric.label}</span>
-      <span>
-        <span className="reporting-highlight__value">{formatNumber(actual / factor, 2)}</span>{" "}
-        <span className="reporting-highlight__unit">{unit}</span>
-      </span>
-    </div>
-  );
+  if (actual === null) return undefined;
+  const { value, unit } = scaleToUnit(actual, metric.scales);
+  return { label: `Average ${metric.label}`, value: formatNumber(value, 2), unit };
 };
 
 const SiteView = ({
@@ -200,13 +197,9 @@ const SiteView = ({
       title={`Site ${metric.label}`}
       titleExtra={titleExtra}
       state={widgetState(view, isChartEmpty)}
+      highlightedValue={view.status === "ready" ? averageOf(metric, view.data.summary) : undefined}
     >
-      {view.status === "ready" ? (
-        <>
-          <Average metric={metric} summary={view.data.summary} />
-          <TimeChart {...view.data.chart} />
-        </>
-      ) : null}
+      {view.status === "ready" ? <TimeChart {...view.data.chart} /> : null}
     </Widget>
   );
 };
@@ -230,7 +223,9 @@ const BreakdownView = ({
     <Widget title={title} state={widgetState(view, isChartEmpty)}>
       {view.status === "ready" ? (
         <>
-          <p className="reporting-note">Average over the selected period.</p>
+          <Typography variant="secondary" color="muted">
+            Average over the selected period.
+          </Typography>
           <TimeChart showDataLabels formatValue={formatBar} {...view.data.chart} />
         </>
       ) : null}

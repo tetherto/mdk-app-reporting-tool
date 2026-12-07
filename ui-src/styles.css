@@ -1,7 +1,8 @@
 /* Built to ui/style.css; the dashboard adds it to the page with the app. Layout
  * only, in the dashboard's `app` layer, which ranks above the devkit's: the
  * dashboard owns the chrome, fonts and theme, and colours come from the MDK
- * design tokens. Desktop-first, narrowing to one column (the end of the file). */
+ * design tokens. Desktop-first, fluid from 2560px down to 320px: one column
+ * under 960px of app width, a phone layout under 600px (the end of the file). */
 @layer app {
   .reporting-center {
     display: flex;
@@ -38,97 +39,12 @@
     border-bottom: 1px solid var(--mdk-color-white-12);
   }
 
-  /* MDK's PeriodControl lays its groups into the toolbar, so a page's own
-   * fields (Miner Type, Bitcoin Unit) sit beside them and Reset stays last. */
+  /* MDK's PeriodControl lays out the toolbar: Period, Buckets, the page's own
+   * filters (its children, each a ControlGroup) and Reset at the end. */
   .reporting-page__toolbar .mdk-period-control {
-    display: contents;
+    flex: 1 1 auto;
   }
 
-  .reporting-page__toolbar .mdk-period-control__reset {
-    order: 2;
-    margin-left: auto;
-  }
-
-  /* Every control in the toolbar (the Period select, the date range button,
-   * the segmented toggles, Reset, a page's own filters) on one surface and one
-   * height: each devkit control brings its own background and min-height.
-   * MDK's control tokens (tetherto/mdk-prv#773) match this background and
-   * border, but give only CurrencyToggler border-box sizing, so the others come
-   * out 2px taller. Keep the box-sizing, height and min-height lines after that
-   * upgrade unless MDK sizes every control with border-box. */
-  .reporting-page__toolbar {
-    --reporting-control-height: 40px;
-    --reporting-control-bg: var(--mdk-color-background-dark);
-    --reporting-control-border: var(--mdk-button-secondary-border);
-  }
-
-  .reporting-page__toolbar .mdk-select__trigger,
-  .reporting-page__toolbar .mdk-date-picker__trigger,
-  .reporting-page__toolbar .mdk_currency_toggler,
-  .reporting-page__toolbar .mdk-button--variant-secondary {
-    box-sizing: border-box;
-    height: var(--reporting-control-height);
-    min-height: 0;
-    padding-block: 0;
-    background-color: var(--reporting-control-bg);
-    border: 1px solid var(--reporting-control-border);
-  }
-
-  /* This layer outranks the devkit's, so its hover and open states come back here. */
-  .reporting-page__toolbar .mdk-select__trigger:hover,
-  .reporting-page__toolbar .mdk-select__trigger[data-state="open"] {
-    border-color: var(--mdk-color-primary);
-  }
-
-  .reporting-page__toolbar .mdk-button--variant-secondary:not(:disabled):hover {
-    border-color: var(--mdk-button-secondary-border-hover);
-  }
-
-  .reporting-page__toolbar .mdk-date-picker__trigger:hover:not(:disabled),
-  .reporting-page__toolbar .mdk-date-picker__trigger[data-state="open"] {
-    background-color: color-mix(in srgb, var(--mdk-color-primary) 20%, transparent);
-    border-color: var(--mdk-color-primary);
-  }
-
-  .reporting-page__toolbar .mdk_currency_toggler {
-    align-items: stretch;
-    padding: 3px;
-    gap: 3px;
-  }
-
-  .reporting-page__toolbar .mdk_currency_toggler__button {
-    display: inline-flex;
-    align-items: center;
-    padding: 0 14px;
-  }
-
-  /* The segmented toggles, with the design's muted unselected and disabled options. */
-  .reporting-page__toolbar
-    .mdk_currency_toggler__button:not(.mdk_currency_toggler__button--active) {
-    color: var(--mdk-color-text-muted);
-  }
-
-  .reporting-page__toolbar .mdk_currency_toggler__button:disabled {
-    color: var(--mdk-color-white-12);
-    background: transparent;
-  }
-
-  .reporting-field,
-  .reporting-page__toolbar .mdk-period-control__group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .reporting-field__label,
-  .reporting-page__toolbar .mdk-period-control__label {
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--mdk-color-text-muted);
-  }
-
-  .reporting-field__row,
   .reporting-widget__actions {
     display: flex;
     align-items: center;
@@ -140,26 +56,9 @@
   }
 
   /* A toolbar filter (Miner Type, Mining Unit) keeps one width whatever is
-   * picked, cutting a long name short. Its menu is at least as wide and grows
-   * to the longest option, so options never wrap. */
+   * picked. MDK cuts a long name short, in the trigger and in the menu. */
   .reporting-filter {
     width: 200px;
-  }
-
-  .reporting-filter > span {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .reporting-filter__menu .mdk-select__viewport--popper {
-    width: max-content;
-    min-width: var(--radix-select-trigger-width);
-  }
-
-  .reporting-filter__menu .mdk-select__item {
-    white-space: nowrap;
   }
 
   .reporting-grid {
@@ -168,23 +67,10 @@
     gap: 16px;
   }
 
-  .reporting-row {
-    display: flex;
-    align-items: stretch;
-    gap: 16px;
-  }
-
-  .reporting-row > .reporting-widget {
-    flex: 1 1 auto;
-  }
-
-  .reporting-row > .reporting-row__narrow {
-    flex: 0 0 352px;
-  }
-
+  /* At least 220px a tile, or the whole row when the row is narrower. */
   .reporting-tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
     gap: 12px;
   }
 
@@ -198,47 +84,6 @@
 
   .reporting-tiles--3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /* MDK's SingleStatCard as the design's tile: a raised card with no border
-   * (not even the accent variant's), the caption on its own line under the
-   * name, a quiet tag, detail lines under the value. */
-  .reporting-tiles > .mdk-single-stat-card {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 16px 16px 14px;
-    background: var(--mdk-color-surface-elevated);
-    border: none;
-  }
-
-  .reporting-tiles .mdk-single-stat-card__name {
-    font-size: 11px;
-    color: var(--mdk-color-text-muted);
-  }
-
-  .reporting-tiles .mdk-single-stat-card__caption {
-    display: block;
-    margin-left: 0;
-  }
-
-  .reporting-tiles .mdk-single-stat-card__value {
-    font-size: 18px;
-  }
-
-  .reporting-tiles .mdk-single-stat-card__tag {
-    padding: 0;
-    font-size: 11px;
-    color: var(--mdk-color-text-muted);
-    background: none;
-  }
-
-  .reporting-tiles .mdk-single-stat-card__detail {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 11px;
-    color: var(--mdk-color-text-muted);
   }
 
   /* Cost Summary's bottom row: the split doughnut, the cost tiles stacked,
@@ -257,11 +102,6 @@
     grid-auto-rows: 1fr;
   }
 
-  /* Around a devkit chart that brings its own title, laid out like a widget. */
-  .reporting-card {
-    padding: 20px 24px;
-  }
-
   /* A narrow card beside a wider block, e.g. the Subsidy / Fees doughnut beside the tiles. */
   .reporting-split {
     display: grid;
@@ -277,19 +117,8 @@
   /* MDK's ChartContainer as the design's chart: no background, a plain white
    * title. */
   .reporting-widget {
-    min-width: 0;
     margin-top: 16px;
     padding: 20px 24px;
-  }
-
-  /* A chart's units, level above their axes: the left axis's on the left, the
-   * right axis's on the right. */
-  .reporting-time-chart__units {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 8px;
-    font-size: 12px;
-    color: var(--mdk-color-text-muted);
   }
 
   /* A chart fills its card when the row stretches the card taller (beside
@@ -316,28 +145,14 @@
     margin-left: 8px;
   }
 
-  /* The expand control is a bare icon, as in the design. */
-  .reporting-widget__actions .mdk-button--variant-icon {
-    background: transparent;
-    border-color: transparent;
-  }
-
-  /* The app's one empty or "not available" state (Notice): a muted icon, the
-   * message, and its action on its own line. */
+  /* The app's one empty or "not available" state (Notice, on MDK's EmptyState):
+   * a muted icon, room for a chart. */
   .reporting-notice {
     min-height: 240px;
-    justify-content: center;
   }
 
   .reporting-notice .mdk-empty-state__image {
     color: var(--mdk-color-text-muted);
-  }
-
-  .reporting-notice .mdk-empty-state__description {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
   }
 
   /* A notice's link: in the accent colour, with an arrow (Cost Input) or an
@@ -360,23 +175,10 @@
     display: none;
   }
 
-  /* An inline notice, in a tile under its name: a small icon beside the
-   * message, the action under them. */
+  /* An inline notice, in a tile under its name (EmptyState's inline layout). */
   .reporting-notice--inline {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
     min-height: 0;
     margin-top: 8px;
-    font-size: 0.75rem;
-  }
-
-  .reporting-notice__message {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--mdk-color-text-muted);
   }
 
   /* Miners: the snapshot panel, its tab buttons, and the miners per type. */
@@ -386,16 +188,8 @@
   }
 
   .reporting-panel__tabs {
-    display: flex;
-    gap: 8px;
     padding: 12px 16px;
     border-bottom: 1px solid var(--mdk-color-white-12);
-  }
-
-  .reporting-pill--active {
-    color: var(--mdk-color-primary);
-    background: color-mix(in srgb, var(--mdk-color-primary) 20%, transparent);
-    border-color: color-mix(in srgb, var(--mdk-color-primary) 45%, transparent);
   }
 
   .reporting-types {
@@ -465,36 +259,12 @@
     grid-area: hashprice;
   }
 
-  /* A chart's headline figure, e.g. the period's average efficiency. */
-  .reporting-highlight {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: 12px;
-  }
-
-  .reporting-highlight__label {
-    font-size: 12px;
-    color: var(--mdk-color-text-muted);
-  }
-
-  .reporting-highlight__value {
-    font-size: 22px;
-    color: var(--mdk-color-primary);
-  }
-
-  .reporting-highlight__unit {
-    font-size: 16px;
-    color: var(--mdk-color-text-muted);
-  }
-
   /* Under a page's tabs, the toolbar sits between the tab list and the content. */
   .reporting-page [role="tablist"] + .reporting-page__toolbar {
     margin: 16px 0;
   }
 
-  .reporting-grid .reporting-widget,
-  .reporting-row .reporting-widget {
+  .reporting-grid .reporting-widget {
     margin-top: 0;
   }
 
@@ -503,56 +273,32 @@
   }
 
   .reporting-widget a,
-  .reporting-reports a,
   .reporting-home__link {
     color: var(--mdk-color-primary);
   }
 
-  /* The snapshot banner: when the data was sampled, and Refresh. */
-  .reporting-snapshot {
+  /* The Data Update Feed banner, as MOS draws it: the message in 70% white rather
+   * than the accent alert's orange, and Refresh on a 20% accent tint at rest (MDK's
+   * hover, a solid accent, still wins). */
+  .reporting-snapshot .mdk-alert__description {
+    color: var(--mdk-color-white-7);
+    opacity: 1;
+  }
+
+  .reporting-snapshot .mdk-alert__action .mdk-button--variant-tertiary {
+    background: color-mix(in srgb, var(--mdk-color-primary) 20%, transparent);
+  }
+
+  .reporting-snapshot-refresh {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
-    padding: 12px 16px;
-    font-size: 12px;
-    color: var(--mdk-color-text-muted);
-    background: color-mix(in srgb, var(--mdk-color-primary) 6%, transparent);
-    border: 1px solid color-mix(in srgb, var(--mdk-color-primary) 25%, transparent);
+    gap: 12px;
   }
 
-  .reporting-snapshot__dot {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--mdk-color-primary);
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--mdk-color-primary) 20%, transparent);
-  }
-
-  .reporting-snapshot__text {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .reporting-snapshot__title {
-    font-size: 13px;
-    color: var(--mdk-color-primary);
-  }
-
-  .reporting-section {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-top: 24px;
-  }
-
-  .reporting-section__title {
-    margin: 0;
-    font-size: 1.125rem;
-    font-weight: 400;
-    color: var(--mdk-color-white);
+  /* Power modes: a line under the header row only, none between miner types. */
+  .reporting-power-modes .mdk-table__body-row td {
+    border-bottom: none;
   }
 
   .reporting-model {
@@ -567,29 +313,13 @@
     color: var(--mdk-color-text-muted);
   }
 
-  /* A count tinted in its status or power mode's colour (--chip). */
-  .reporting-chip {
-    display: inline-block;
+  /* A count's Tag: one width down the column, so the numbers line up. */
+  .reporting-count {
     min-width: 64px;
-    padding: 3px 8px;
-    font-size: 12px;
-    text-align: center;
-    color: var(--chip);
-    background: color-mix(in srgb, var(--chip) 18%, transparent);
-    border: 1px solid color-mix(in srgb, var(--chip) 35%, transparent);
-  }
-
-  .reporting-snapshot__error {
-    color: rgb(var(--mdk-color-error));
-  }
-
-  .reporting-note {
-    margin: 8px 0 0;
-    font-size: 0.85rem;
-    color: var(--mdk-color-text-muted);
   }
 
   .reporting-info {
+    display: inline-flex;
     cursor: help;
   }
 
@@ -599,60 +329,23 @@
     overflow-x: auto;
   }
 
-  .reporting-costs {
-    width: 100%;
-    border: 1px solid var(--mdk-color-white-12);
-    border-collapse: collapse;
-  }
-
-  .reporting-costs th,
-  .reporting-costs td {
-    padding: 8px 12px;
-    font-size: 13px;
-    text-align: left;
-    border-bottom: 1px solid var(--mdk-color-white-12);
-  }
-
-  .reporting-costs th {
-    white-space: nowrap;
-    padding-block: 12px;
-    font-size: 12px;
-    font-weight: normal;
-    color: var(--mdk-color-text-muted);
-    background: var(--mdk-color-white-4);
-  }
-
-  .reporting-costs th:first-child,
-  .reporting-costs td:first-child {
-    width: 33%;
-  }
-
   /* Room for the placeholder ("Cost in USD") or an amount with its decimals. */
   .reporting-costs__input {
     min-width: 160px;
     max-width: 200px;
   }
 
-  /* The devkit draws input text in its disabled tone; saved costs read as values. */
-  .reporting-costs__input .mdk-input {
-    color: var(--mdk-color-white);
-  }
-
-  .reporting-costs__footer .reporting-snapshot__error:first-child {
+  /* A failed save, pushed to the left of the footer's buttons. */
+  .reporting-costs__footer .reporting-error:first-child {
     margin-right: auto;
   }
 
   .reporting-costs__footer {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
-  }
-
-  .reporting-reports {
-    margin: 0;
-    padding-left: 20px;
-    line-height: 1.8;
   }
 
   .reporting-home {
@@ -661,23 +354,8 @@
     gap: 12px;
   }
 
-  .reporting-home .reporting-tiles {
-    margin-top: 0;
-  }
-
   .reporting-home__link {
     font-size: 0.85rem;
-  }
-
-  /* A chart's header wraps rather than its title: a toggle beside the title
-   * drops under it. */
-  .reporting-widget .mdk-chart-container__header-row {
-    flex-wrap: wrap;
-  }
-
-  .reporting-widget .mdk-chart-container__header-left {
-    flex: 1 1 auto;
-    width: auto;
   }
 
   .reporting-widget .mdk-chart-container__title {
@@ -691,14 +369,6 @@
     .reporting-costs-row,
     .reporting-split {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .reporting-row {
-      flex-direction: column;
-    }
-
-    .reporting-row > .reporting-row__narrow {
-      flex: 1 1 auto;
     }
 
     .reporting-hash-grid {
@@ -722,7 +392,91 @@
     /* Tiles set in rows of two or three keep at least 220px each. */
     .reporting-tiles--2,
     .reporting-tiles--3 {
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+    }
+  }
+
+  /* A phone, or a tablet with the sidebar open: every toolbar control on its
+   * own full-width row, tighter cards, and titles that wrap. */
+  @container reporting-page (max-width: 600px) {
+    .reporting-center {
+      padding: 32px 16px;
+    }
+
+    .reporting-page__toolbar {
+      gap: 12px;
+      padding-bottom: 16px;
+    }
+
+    .reporting-page__toolbar .mdk-control-group {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+
+    .reporting-page__toolbar .mdk-period-control__reset {
+      flex: none;
+    }
+
+    /* The period select and the date range share a row while both fit, and
+     * stack when they don't. */
+    .reporting-page__toolbar .mdk-control-group__row {
+      flex-wrap: wrap;
+    }
+
+    .reporting-page__toolbar .mdk-period-control__preset {
+      flex: 1 1 160px;
+      min-width: 0;
+    }
+
+    .reporting-page__toolbar .mdk-date-picker__trigger {
+      flex: 1 1 200px;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    /* A chart's header controls (a unit toggle, Expand) drop under its title
+     * onto a row of their own. */
+    .reporting-widget .mdk-chart-container__header-right {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+
+    .reporting-widget__actions {
+      justify-content: flex-end;
+      width: 100%;
+    }
+
+    /* Segmented toggles (Buckets, Bitcoin Unit, a chart's units) span their
+     * row; MDK wraps their options when they don't fit on one line. */
+    .reporting-page .mdk_currency_toggler {
+      display: flex;
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .reporting-filter,
+    .reporting-period__granularity {
+      width: 100%;
+    }
+
+    .reporting-widget {
+      padding: 16px;
+    }
+
+    .reporting-widget .mdk-chart-container__title {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .reporting-types {
+      gap: 16px;
+      padding: 12px;
+    }
+
+    /* Cost Input: amounts get a little less room before the table scrolls. */
+    .reporting-costs__input {
+      min-width: 120px;
     }
   }
 }

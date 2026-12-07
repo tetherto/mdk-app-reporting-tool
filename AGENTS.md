@@ -13,7 +13,7 @@ Reporting Tool Lite is an MDK app: one package with a Gateway plugin (`plugin/`)
 
 ## Working rules
 
-- Build with MDK as it ships on npm (`@tetherto/mdk-*` 0.13.1): the CLI, the Kernel and Gateway, the UI packages, the dashboard shell (`mdk create dashboard`), the workers. MDK's SATEC worker isn't published at all; setup takes it from the matching release tag. When MDK gets in the way, work around it in the smallest way and log the friction in `docs/mdk-friction.md`. Don't patch MDK packages from here.
+- Build with MDK as it ships on npm (`@tetherto/mdk-*` 0.15.0): the CLI, the Kernel and Gateway, the UI packages, the dashboard shell (`mdk create dashboard`), the workers. MDK's SATEC worker isn't published at all; setup takes it from the matching release tag. Never add an `@tetherto/mdk-*` package at another version. To try a release that isn't on npm yet, `npm run mdk:vendor` puts it in `vendor/mdk/`; never edit that by hand. When MDK gets in the way, work around it in the smallest way and log the friction in `docs/mdk-friction.md`. Don't patch MDK packages from here.
 - Prefer an MDK or public worker to a custom one. `workers/mempool` exists only because MDK has no market-data worker. The mock site plays devices for real workers; it doesn't fake the workers.
 - The contract lives in `ui-src/api/contract.ts` as zod schemas: every request and response body, with the unit in numeric field names. The UI parses every response with it, the route table is generated from it, and `api/contract.test.ts` runs the plugin's reports on seeded history and checks them against it. Change the contract first, then the plugin and the UI.
 - Shared value lists (granularities, statuses, power modes) are `as const` tuples in the contract, with types derived from them. Don't repeat them elsewhere.
@@ -23,7 +23,7 @@ Reporting Tool Lite is an MDK app: one package with a Gateway plugin (`plugin/`)
 
 ## UI (`ui-src/`)
 
-- Layers per feature, under `features/<feature>/`: a request in `api/` (`getParsed` with a contract schema), a hook that shapes it into a view, a presentational component that only renders, and a thin page. Components never fetch.
+- Layers per feature, under `features/<feature>/`: a hook that reads a route (`useParsedQuery` with a contract schema, on MDK's `useQueryView`) and shapes it into a view (MDK's `useMappedView`), a presentational component that only renders, and a thin page. Components never fetch.
 - Resolve every route with `useMdkApp().apiUrl(API_ROUTES.X)`. The installed name is the operator's choice, so never hardcode `/apps/reporting`.
 - Import `useQuery` and app hooks from `@tetherto/mdk-react-adapter`, UI from `@tetherto/mdk-react-devkit` (root import only), and `mdkFetch` from `@tetherto/mdk-ui-foundation`. The dashboard lends those, plus react, react-dom, react-router and react-query, at runtime, so they stay external. Anything else gets bundled.
 - Use devkit components. Build custom UI only where the devkit has none, and keep it presentational.
@@ -39,4 +39,4 @@ Reporting Tool Lite is an MDK app: one package with a Gateway plugin (`plugin/`)
 ## Dev stack (`dev/`)
 
 - `dev/mock-site/sim.js` is the single source of truth for what the mock fleet does. `devices.js` drives the mock device servers from it, and `seed.js` backfills the app's history from it. Keep them on the same functions, so the live readings and the history agree.
-- MDK's SATEC meter worker is a legacy (boot.js) worker that `mdk run` can't host, so `devices.js` boots it (from `dev/.mdk-satec`) and registers it through `dev/.mdk/keys`. The pool runs on the public Ocean worker under `mdk run`. If a worker or device is renamed, the Kernel's saved registry still binds the old name: stop the stack and move `dev/.mdk/kernel` aside.
+- MDK's SATEC meter worker isn't on npm, so `mdk run` can't resolve it by package name: `devices.js` hosts it (from `dev/.mdk-satec`) on `WorkerRuntimeV2`, as a contract-first plugin since 0.14, and registers it through `dev/.mdk/keys`. The pool runs on the public Ocean worker under `mdk run`. If a worker or device is renamed, the Kernel's saved registry still binds the old name: stop the stack and move `dev/.mdk/kernel` aside.

@@ -1,11 +1,10 @@
 import type { QueryView } from "@tetherto/mdk-react-adapter";
 import { useMdkApp, useQueryClient } from "@tetherto/mdk-react-adapter";
-import { describeRequestError } from "@tetherto/mdk-ui-foundation";
+import { describeRequestError, mdkFetchParsed } from "@tetherto/mdk-ui-foundation";
 import { useCallback, useState } from "react";
 
 import type { CostsUpdate, YearCosts } from "../../api/contract";
 import { yearCostsSchema } from "../../api/contract";
-import { putParsed } from "../../api/request";
 import { API_ROUTES } from "../../api/routes";
 import { QUERY_ROOT, UNREACHABLE_HINT, useParsedQuery } from "../../lib/use-parsed-query";
 
@@ -39,7 +38,11 @@ export const useSaveCosts = (): SaveCosts => {
       setSaving(true);
       setError(null);
       try {
-        const saved = await putParsed(url, update, yearCostsSchema);
+        const saved = await mdkFetchParsed(url, (body) => yearCostsSchema.parse(body), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(update),
+        });
         client.setQueryData([QUERY_ROOT, yearUrl(url, update.year)], saved);
         await client.invalidateQueries({ queryKey: [QUERY_ROOT] });
         return true;

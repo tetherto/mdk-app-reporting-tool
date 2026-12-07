@@ -1,11 +1,11 @@
 // The metric pages' hooks: one operations report per period, shaped per view.
 import type { QueryView } from "@tetherto/mdk-react-adapter";
+import { useMappedView } from "@tetherto/mdk-react-adapter";
 import { useCallback } from "react";
 
 import type { MiningUnit, MinerModel, OperationsReport, RangeQuery } from "../../api/contract";
 import type { ChartView } from "../../lib/chart-view";
 import type { Metric } from "../../lib/metrics";
-import { useShaped } from "../../lib/view";
 import type { MetricSummary } from "../operations/operations-shape";
 import { ALL, metricBreakdown, metricSummary, metricTrend } from "../operations/operations-shape";
 import { useOperations } from "../operations/use-operations";
@@ -17,7 +17,7 @@ export const useMetricBreakdown = (
   by: "model" | "unit",
   only: string = ALL,
 ): QueryView<{ chart: ChartView }> =>
-  useShaped(
+  useMappedView(
     useOperations(query),
     useCallback(
       (r: OperationsReport) => ({ chart: metricBreakdown(r, metric, by, only) }),
@@ -31,7 +31,7 @@ export const useSiteMetric = (
   metric: Metric,
   model: string = ALL,
 ): QueryView<{ chart: ChartView; summary: MetricSummary | null }> =>
-  useShaped(
+  useMappedView(
     useOperations(query),
     useCallback(
       (r: OperationsReport) => {
@@ -50,7 +50,7 @@ export const useSiteMetric = (
 export const useFleetFilters = (
   query: RangeQuery,
 ): QueryView<{ models: MinerModel[]; units: MiningUnit[] }> =>
-  useShaped(
+  useMappedView(
     useOperations(query),
     useCallback((r: OperationsReport) => ({ models: r.models, units: r.units }), []),
   );

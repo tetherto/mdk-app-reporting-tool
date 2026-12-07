@@ -18,32 +18,18 @@ export type ChartSeries = {
  */
 export type ChartView = {
   labels: string[];
-  unit: string;
+  /** The left axis's unit; left out for a plain count (miners), which has none. */
+  unit?: string;
+  /** What a value is counted in, in the tooltip ("12 miners"), when the axis shows another unit or none. */
+  valueUnit?: string;
   rightUnit?: string;
   series: ChartSeries[];
   empty: boolean;
 };
 
 /**
- * The most value labels a chart prints: a year of monthly bars, which for a
- * rolling year (Last 12 months) is the 13 months it touches. More run together.
+ * The narrowest a donut draws a non-zero slice, in degrees (`DoughnutChart`'s
+ * `minSliceAngle`), so a small share (fees at 0.5% of revenue, a type with a
+ * few miners) stays visible. The legend and tooltip keep the true values.
  */
-export const MAX_LABELLED_BARS = 13;
-
-/**
- * Whether a chart's bars have room for a value label each: few enough buckets
- * times the bars side by side in each (one per stack when stacked, else one
- * per bar series; lines carry no labels). Dense charts leave values to the
- * tooltip.
- */
-export const fitsValueLabels = (
-  view: Pick<ChartView, "labels" | "series">,
-  stacked: boolean,
-): boolean => {
-  const bars = view.series.filter((s) => s.type !== "line");
-  const perBucket = stacked ? new Set(bars.map((s) => s.stack ?? "")).size : bars.length;
-  return view.labels.length * perBucket <= MAX_LABELLED_BARS;
-};
-
-/** A bar's value label, or none for a zero or a value that rounds to zero ("0", "0.00"). */
-export const valueLabel = (text: string): string => (/[1-9]/.test(text) ? text : "");
+export const DONUT_MIN_SLICE_DEGREES = 10;

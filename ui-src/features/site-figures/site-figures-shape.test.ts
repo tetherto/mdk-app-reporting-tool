@@ -1,3 +1,4 @@
+import { FALLBACK } from "@tetherto/mdk-react-devkit";
 import { describe, expect, it } from "vitest";
 
 import { report } from "../operations/report-fixture";
@@ -13,6 +14,10 @@ describe("toSiteFigures", () => {
   });
 
   it("shows a dash for a period with no samples", () => {
-    expect(toSiteFigures(report(0))).toEqual({ hashrate: "–", power: "–", efficiency: "–" });
+    expect(toSiteFigures(report(0))).toEqual({
+      hashrate: FALLBACK,
+      power: FALLBACK,
+      efficiency: FALLBACK,
+    });
   });
 });

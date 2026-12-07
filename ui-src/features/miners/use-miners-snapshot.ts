@@ -1,15 +1,12 @@
-import type { QueryView } from "@tetherto/mdk-react-adapter";
-import { useMdkApp, useQueryClient } from "@tetherto/mdk-react-adapter";
-import { describeRequestError } from "@tetherto/mdk-ui-foundation";
-import { useCallback, useState } from "react";
+import type { QueryView, RefreshAction } from "@tetherto/mdk-react-adapter";
+import { useMappedView, useMdkApp, useRefreshAction } from "@tetherto/mdk-react-adapter";
+import { useCallback } from "react";
 
 import type { MinerStatus, MinersSnapshot, OperationsReport, RangeQuery } from "../../api/contract";
 import { minersSnapshotSchema } from "../../api/contract";
-import { getParsed } from "../../api/request";
 import { API_ROUTES } from "../../api/routes";
 import type { ChartView } from "../../lib/chart-view";
 import { QUERY_ROOT, UNREACHABLE_HINT, useParsedQuery } from "../../lib/use-parsed-query";
-import { useShaped } from "../../lib/view";
 import { statusTrend } from "../operations/operations-shape";
 import { useOperations } from "../operations/use-operations";
 import type { MinerSlices, MinersTab } from "./miners-shape";
@@ -23,7 +20,7 @@ export const useMinersSnapshot = (): QueryView<MinersSnapshot> => {
 
 /** The latest fleet snapshot as doughnut slices per miner type, for a Miners tab. */
 export const useMinerSlices = (tab: MinersTab): QueryView<MinerSlices> =>
-  useShaped(
+  useMappedView(
     useMinersSnapshot(),
     useCallback((s: MinersSnapshot) => toMinerSlices(s, MINERS_TAB_SPECS[tab].count), [tab]),
   );
@@ -33,41 +30,25 @@ export const useMinerStatusTrend = (
   query: RangeQuery,
   statuses: readonly MinerStatus[],
 ): QueryView<ChartView> =>
-  useShaped(
+  useMappedView(
     useOperations(query),
     useCallback((r: OperationsReport) => statusTrend(r, statuses), [statuses]),
   );
 
-export type SnapshotRefresh = { refresh: () => void; refreshing: boolean; error: string | null };
+export type SnapshotRefresh = RefreshAction;
 
-/** Refresh: sample the site now, then reload every report the app shows. */
+/**
+ * Refresh: sample the site now (`?refresh=true`), put the fresh snapshot into its query, then
+ * reload every other report the app shows. MDK's `useRefreshAction`.
+ */
 export const useSnapshotRefresh = (): SnapshotRefresh => {
-  const client = useQueryClient();
   const { apiUrl } = useMdkApp();
-  const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const run = useCallback(async () => {
-    const url = apiUrl(API_ROUTES.MINERS);
-    const refreshUrl = `${url}?refresh=true`;
-    setRefreshing(true);
-    setError(null);
-    try {
-      client.setQueryData([QUERY_ROOT, url], await getParsed(refreshUrl, minersSnapshotSchema));
-      // Every other report: the snapshot query was just filled with the fresh body.
-      await client.invalidateQueries({
-        queryKey: [QUERY_ROOT],
-        predicate: (q) => q.queryKey[1] !== url,
-      });
-    } catch (err) {
-      setError(describeRequestError(err, refreshUrl, { unreachableHint: UNREACHABLE_HINT }));
-    } finally {
-      setRefreshing(false);
-    }
-  }, [client, apiUrl]);
-
-  const refresh = useCallback(() => {
-    void run();
-  }, [run]);
-  return { refresh, refreshing, error };
+  const url = apiUrl(API_ROUTES.MINERS);
+  return useRefreshAction({
+    url: `${url}?refresh=true`,
+    parse: (body) => minersSnapshotSchema.parse(body),
+    queryKey: [QUERY_ROOT, url],
+    invalidate: [QUERY_ROOT],
+    unreachableHint: UNREACHABLE_HINT,
+  });
 };

@@ -1,7 +1,8 @@
 "use strict";
 
 // Which data sources are wired, for /site. A source counts as wired once its
-// device is discovered, or once the store holds data from it.
+// device is discovered, or once the store holds data from it. `errors` says why
+// a wired pool or market has no data: its last sync failed.
 
 const RECENT_PAYOUTS = 10;
 
@@ -23,6 +24,7 @@ function sources(store, config, collector) {
     meters: config.meters.some((m) => !m.siteMeter && devices.has(m.device)),
     siteMeter: config.meters.some((m) => m.siteMeter && devices.has(m.device)),
     costs: store.hasCosts(),
+    errors: { ...collector.state.sourceErrors },
   };
 }
 

@@ -1,7 +1,7 @@
 # Reporting Tool Lite: operations and financial reports for one mining site,
 # read from its MDK workers. plugin/mdk-plugin.json holds the route table.
 id: io.tether.reporting-tool-lite
-version: 0.14.0
+version: 0.15.0
 displayName: Reporting Tool Lite
 description: "Operations and financial reports for one mining site, read from its MDK workers."
 # Read-only Kernel access: list workers, pull device telemetry and state

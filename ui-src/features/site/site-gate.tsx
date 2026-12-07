@@ -1,44 +1,30 @@
+import { createQueryGate } from "@tetherto/mdk-react-adapter";
 import { ErrorCard, Loader } from "@tetherto/mdk-react-devkit";
-import type { ComponentType, ReactNode } from "react";
-import { createContext, useContext } from "react";
 
-import type { SiteInfo } from "../../api/contract";
 import { useSite } from "./use-site";
 
-const SiteContext = createContext<SiteInfo | null>(null);
+/**
+ * The site, loaded once before any page renders, on MDK's `createQueryGate`: a loader while
+ * it loads, an error if the app doesn't answer. Cached across pages.
+ */
+const site = createQueryGate(useSite, {
+  name: "Site",
+  // Both states in the same centred block.
+  loading: (
+    <div className="reporting-center">
+      <Loader />
+    </div>
+  ),
+  error: (message) => (
+    <div className="reporting-center">
+      <ErrorCard title="The reporting app is not reachable" error={message} />
+    </div>
+  ),
+});
 
-/** Loads the site for a page; the page renders only once it is known. Cached across pages. */
-export const SiteGate = ({ children }: { children: ReactNode }) => {
-  const view = useSite();
-  if (view.status === "loading")
-    return (
-      <div className="reporting-center">
-        <Loader />
-      </div>
-    );
-  if (view.status === "error")
-    return (
-      <div className="reporting-center">
-        <ErrorCard title="The reporting app is not reachable" error={view.message} />
-      </div>
-    );
-  return <SiteContext.Provider value={view.data}>{children}</SiteContext.Provider>;
-};
-
+/** Renders its children once the site is known. */
+export const SiteGate = site.Gate;
 /** The site, inside a SiteGate. */
-export function useSiteInfo(): SiteInfo {
-  const site = useContext(SiteContext);
-  if (site === null) throw new Error("useSiteInfo outside SiteGate");
-  return site;
-}
-
+export const useSiteInfo = site.useGated;
 /** A page that reads the site first. */
-export const withSite = (Page: ComponentType): ComponentType => {
-  const WithSite = () => (
-    <SiteGate>
-      <Page />
-    </SiteGate>
-  );
-  WithSite.displayName = `WithSite(${Page.displayName ?? Page.name})`;
-  return WithSite;
-};
+export const withSite = site.withGate;

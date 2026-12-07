@@ -1,21 +1,12 @@
 // Cost Input: the year's twelve months as editable rows. Inputs are strings
 // while being typed; a row is saved as numbers, or null where left blank.
+import { formatFixed, MONTHS } from "@tetherto/mdk-react-devkit";
+import { zonedDayOf } from "@tetherto/mdk-ui-foundation";
+
 import type { CostsUpdate, YearCosts } from "../../api/contract";
 
-export const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-] as const;
+/** A month's name from its number (1 = January), by MDK's MONTHS. */
+export const monthName = (month: number): string => MONTHS[month - 1]?.label ?? String(month);
 
 /** The two costs a month holds: its field, the column header, and the word an input's label uses. */
 export const COST_FIELDS = [
@@ -26,7 +17,7 @@ export type CostField = (typeof COST_FIELDS)[number]["key"];
 
 /** The calendar year `ts` falls in, in `timezone`. */
 export const yearIn = (ts: number, timezone: string): number =>
-  Number(new Intl.DateTimeFormat("en-US", { timeZone: timezone, year: "numeric" }).format(ts));
+  Number(zonedDayOf(ts, timezone).slice(0, 4));
 
 /**
  * The years Cost Input offers, newest first: from the first year with history
@@ -42,13 +33,8 @@ export const yearsFor = (firstTs: number | null, timezone: string, now = Date.no
 /** One month as typed: the two inputs as strings. */
 export type CostDraftRow = { month: number; energyUsd: string; operationsUsd: string };
 
-const AMOUNT = new Intl.NumberFormat("en-US", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
 /** A saved amount as the input shows it: "92,627.57", or blank. */
-export const formatAmount = (v: number | null): string => (v === null ? "" : AMOUNT.format(v));
+export const formatAmount = (v: number | null): string => (v === null ? "" : formatFixed(v, 2));
 
 export const toDraft = (costs: YearCosts): CostDraftRow[] =>
   costs.months.map((m) => ({

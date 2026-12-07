@@ -7,6 +7,8 @@
     "dev/apps",
     "dev/.mdk",
     "dev/mdk.yaml",
+    "dev/edge/mdk.yaml",
+    "dev/short/mdk.yaml",
     "ui",
     "coverage",
     "**/package-lock.json",

@@ -19,7 +19,17 @@ module.exports = async function site() {
     collector: {
       kernelConnected: collector.state.kernelConnected,
       lastSampleAt: collector.state.lastSampleAt,
+      // error: the last sample failed. degraded: it read devices offline that
+      // their worker's list left out.
+      status:
+        collector.state.lastError !== null
+          ? "error"
+          : collector.state.missingDevices > 0
+            ? "degraded"
+            : "ok",
       lastError: collector.state.lastError,
+      missingDevices: collector.state.missingDevices,
+      warning: collector.state.warning,
       sampleIntervalSec: config.sampleIntervalSec,
     },
   };

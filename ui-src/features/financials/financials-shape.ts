@@ -1,7 +1,7 @@
 // What every Financials page shares: which sources a figure needs, tiles, and
 // charts over the report's buckets. Pure functions, run once per response.
 import type { FinancialBucket, FinancialsReport, Sources } from "../../api/contract";
-import type { MissingSource } from "../../components/widget";
+import type { MissingSource, WiredSource } from "../../components/widget";
 import type { ChartSeries, ChartView } from "../../lib/chart-view";
 import { bucketLabels } from "../operations/operations-shape";
 
@@ -13,7 +13,6 @@ import { bucketLabels } from "../operations/operations-shape";
 /** The USD / BTC toggle of Hash Balance and Energy Balance. */
 export const CURRENCIES = ["USD", "BTC"] as const;
 export type Currency = (typeof CURRENCIES)[number];
-export const isCurrency = (v: string): v is Currency => CURRENCIES.some((c) => c === v);
 
 /** Decimals for a per-unit figure in `currency`: cents, or BTC to the satoshi. */
 export const digitsFor = (currency: Currency): number => (currency === "USD" ? 2 : 8);
@@ -40,30 +39,35 @@ export const withCostsMissing = (tiles: Tile[], missing: MissingSource | null): 
 
 /**
  * The first source in `needs` this site or report lacks, or null. The split is
- * missing when there are payouts but none could be split.
+ * missing when there are payouts but none could be split. A pool or market
+ * that is wired but failing to sync reads as unreachable, not unwired.
  */
 export const missingOf = (
-  needs: readonly MissingSource[],
+  needs: readonly WiredSource[],
   sources: Sources,
   report?: FinancialsReport,
 ): MissingSource | null => {
   for (const need of needs) {
-    if (need === "pool" && !sources.pool) return "pool";
-    if (need === "market" && !sources.market) return "market";
+    if (need === "pool" && !sources.pool)
+      return sources.errors.pool === null ? "pool" : "poolUnreachable";
+    if (need === "market" && !sources.market)
+      return sources.errors.market === null ? "market" : "marketUnreachable";
     if (need === "costs" && !sources.costs) return "costs";
     // Both need payouts to split: a period without any shows as empty instead.
     const paid = report !== undefined && (report.summary?.payouts ?? 0) > 0;
     if (need === "poolSplit" && paid && report.split !== "pool") return "poolSplit";
     if (need === "split" && paid && report.split === null) return "split";
   }
-  // Costs entered, but not for every month of the period.
+  // The period's totals are never partial: without costs for every month they say why.
+  // No month with costs reads as none entered; some months with costs, as some missing
+  // (a chart still shows those). No samples at all is the empty state, not missing costs.
   if (
     needs.includes("costs") &&
     report !== undefined &&
     report.summary !== null &&
     report.summary.allInCostUsd === null
   )
-    return "costs";
+    return report.buckets.some((b) => b.allInCostUsd !== null) ? "costsPartial" : "costs";
   return null;
 };
 

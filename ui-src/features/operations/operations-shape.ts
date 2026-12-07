@@ -1,12 +1,13 @@
 // What the operations charts render, shaped from the report: pure functions,
 // run once per response by the feature hooks.
+import { scaleSeriesToUnit } from "@tetherto/mdk-react-devkit";
+
 import type { MinerStatus, OperationsReport, ReportRange } from "../../api/contract";
 import { MINER_STATUSES } from "../../api/contract";
 import type { ChartSeries, ChartView } from "../../lib/chart-view";
 import { COLORS, seriesColor } from "../../lib/colors";
 import { bucketLabel } from "../../lib/format";
 import type { Metric } from "../../lib/metrics";
-import { maxOf, scaleAll } from "../../lib/metrics";
 
 /** Filter value meaning every miner type or every mining unit. */
 export const ALL = "all";
@@ -38,20 +39,32 @@ export function metricTrend(
     const figures = b.nominal.byModel[model];
     return figures === undefined ? null : metric.nominal(figures);
   });
-  const { unit, factor } = metric.unitFor(maxOf(withNominal ? [...actual, ...nominal] : actual));
+  // One unit for both lines, picked from the larger of them.
+  const scaled = scaleSeriesToUnit(withNominal ? [...actual, ...nominal] : actual, metric.scales);
+  const unit = scaled.unit;
 
   const series: ChartSeries[] = [
-    { label: title, values: scaleAll(actual, factor), color: COLORS.actual, type: "line" },
+    {
+      label: title,
+      values: scaled.values.slice(0, actual.length),
+      color: COLORS.actual,
+      type: "line",
+    },
   ];
   if (withNominal)
     series.push({
       label: `Nominal ${title}`,
-      values: scaleAll(nominal, factor),
+      values: scaled.values.slice(actual.length),
       color: COLORS.nominal,
       type: "line",
       dashed: true,
     });
-  return { labels: bucketLabels(report), unit, series, empty: report.buckets.length === 0 };
+  return {
+    labels: bucketLabels(report),
+    unit,
+    series,
+    empty: report.buckets.length === 0,
+  };
 }
 
 /** The metric's period average per miner type or per mining unit (`only` keeps one unit). */
@@ -72,11 +85,17 @@ export function metricBreakdown(
     if (cut === null) return null;
     return (by === "model" ? cut.byModel[i.id] : cut.byUnit[i.id]) ?? null;
   });
-  const { unit, factor } = metric.unitFor(maxOf(values));
+  const { unit, values: scaledValues } = scaleSeriesToUnit(values, metric.scales);
   return {
     labels: items.map((i) => i.label),
     unit,
-    series: [{ label: metric.label, values: scaleAll(values, factor), color: seriesColor(0) }],
+    series: [
+      {
+        label: metric.label,
+        values: scaledValues,
+        color: seriesColor(0),
+      },
+    ],
     empty: report.summary === null,
   };
 }
@@ -114,7 +133,8 @@ export const statusTrend = (
   only: readonly MinerStatus[] = MINER_STATUSES,
 ): ChartView => ({
   labels: bucketLabels(report),
-  unit: "miners",
+  // No unit over the axis; the tooltip still counts miners.
+  valueUnit: "miners",
   series: only.map((s) => ({
     label: STATUS_LABELS[s],
     values: report.buckets.map((b) => b.status[s]),

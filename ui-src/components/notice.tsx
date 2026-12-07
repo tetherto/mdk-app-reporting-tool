@@ -18,26 +18,17 @@ type NoticeProps = {
   size?: NoticeSize;
 };
 
-/** The app's one empty or "not available" state, on MDK's EmptyState: an icon, a message, an optional action. */
-export const Notice = ({ icon, message, action, size = "block" }: NoticeProps) =>
-  size === "inline" ? (
-    <div className="reporting-notice reporting-notice--inline">
-      <span className="reporting-notice__message">
-        {icon}
-        {message}
-      </span>
-      {action}
-    </div>
-  ) : (
-    <EmptyState
-      className="reporting-notice"
-      image={icon ?? "simple"}
-      size="md"
-      description={
-        <>
-          <span>{message}</span>
-          {action}
-        </>
-      }
-    />
-  );
+/**
+ * The app's one empty or "not available" state: MDK's EmptyState, with the app's
+ * defaults (the simple icon, and room for a chart when it stands in for one).
+ */
+export const Notice = ({ icon, message, action, size = "block" }: NoticeProps) => (
+  <EmptyState
+    className={size === "inline" ? "reporting-notice reporting-notice--inline" : "reporting-notice"}
+    image={icon ?? "simple"}
+    size={size === "inline" ? "sm" : "md"}
+    layout={size}
+    description={message}
+    action={action}
+  />
+);

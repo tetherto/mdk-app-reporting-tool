@@ -5,9 +5,11 @@
 //   - meters: on the same tick, one power reading per meter
 //   Both come from each worker's cache: one `list` request (with `status`)
 //   per worker, answered from the snaps the worker collects on its own timer,
-//   so a sample never reaches a device. A worker without that cache leaves
-//   its devices offline, unless `liveFallback` is set: then they are pulled
-//   one by one (`metrics`), as a stack of plain contract workers needs.
+//   so a sample never reaches a device. A device its worker's list leaves out
+//   reads offline, and the sample is degraded: logged, and counted on /site.
+//   A worker without that cache leaves its devices offline, unless
+//   `liveFallback` is set: then they are pulled one by one (`metrics`), as a
+//   stack of plain contract workers needs.
 //   - pool payouts and market data: every SYNC_INTERVAL_MS, backfilled as far
 //     back as the worker answers (historyDays at most)
 // Read-only against MDK: it only pulls telemetry, never sends a command.
@@ -60,17 +62,26 @@ function createCollector({ client, store, config, logger }) {
     kernelConnected: false,
     lastSampleAt: null,
     lastError: null,
+    // Devices the last sample read offline because their worker's cached list
+    // left them out, and a line saying which workers: the sample is degraded.
+    missingDevices: 0,
+    warning: null,
     // deviceId -> workerId, and workerId -> deviceIds, from the last discovery
     devices: new Map(),
     workers: new Map(),
     lastSyncAt: 0,
     sources: { pool: false, market: false },
+    // The last sync's error for a source whose device is discovered, else null:
+    // wired but failing, as opposed to not wired.
+    sourceErrors: { pool: null, market: null },
   };
   const readers = new Map();
   // Devices two mining units both claim, warned about once.
   const warnedTwice = new Set();
   // Workers already reported as serving no cache, so the warning is logged once.
   const uncached = new Set();
+  // workerId -> the ids its list left out in the last sample, so a change is logged once.
+  const omitted = new Map();
   let timer = null;
   let syncing = null;
   let sampling = null;
@@ -156,17 +167,18 @@ function createCollector({ client, store, config, logger }) {
   /**
    * One worker's cached things by device id, or null when it does not serve
    * the worker-infra `list` built-in (a plain contract worker) or the
-   * request fails.
+   * request fails. Asked of the worker, with no device addressed: a list
+   * addressed to one of its devices answers that device only.
    */
   async function readCache(workerId) {
     const deviceIds = state.workers.get(workerId) || [];
     let reply;
     try {
-      reply = await client.pullTelemetry(
-        deviceIds[0] ?? workerId,
-        { type: "list", limit: Math.max(deviceIds.length, 1), status: true },
+      const res = await client.pullWorkerQuery(
+        { workers: [workerId], type: "list", limit: Math.max(deviceIds.length, 1), status: true },
         { timeout: 30000 },
       );
+      reply = res && res.workers ? res.workers[workerId] : null;
     } catch {
       return null;
     }
@@ -181,21 +193,29 @@ function createCollector({ client, store, config, logger }) {
   /**
    * Reads devices for one sample: each worker's cache is listed once and
    * shared by its miners and meters. `read(kind, id)` answers a miner's
-   * figures, a meter's power in W, or null (offline).
+   * figures, a meter's power in W, or null (offline). `missing` collects, by
+   * worker, the devices its list left out; `listed` the workers whose list answered.
    */
   function sampleReader() {
     const caches = new Map();
+    const missing = new Map();
+    const listed = new Set();
     const cacheOf = (workerId) => {
       if (!caches.has(workerId)) caches.set(workerId, readCache(workerId));
       return caches.get(workerId);
     };
-    return async (kind, id) => {
+    const read = async (kind, id) => {
       const workerId = state.devices.get(id);
       const things = await cacheOf(workerId);
       if (things !== null) {
         uncached.delete(workerId);
+        listed.add(workerId);
         const thing = things.get(id);
-        if (thing === undefined) return null;
+        if (thing === undefined) {
+          if (!missing.has(workerId)) missing.set(workerId, []);
+          missing.get(workerId).push(id);
+          return null;
+        }
         return kind === "miner" ? minerFromSnap(thing) : meterFromSnap(thing);
       }
       if (!uncached.has(workerId)) {
@@ -211,6 +231,50 @@ function createCollector({ client, store, config, logger }) {
       const metrics = await pullMetrics(id);
       return metrics ? (await reader(kind, id))(metrics) : null;
     };
+    return { read, missing, listed };
+  }
+
+  /**
+   * Records the devices a sample read offline because their worker's list
+   * left them out, and logs each worker's change once: when it starts leaving
+   * devices out, when the set changes, and when it stops (it lists them all
+   * again, serves no list, or is gone).
+   */
+  function noteMissing(missing, listed) {
+    const parts = [];
+    let count = 0;
+    for (const [workerId, ids] of [...missing].sort(([a], [b]) => a.localeCompare(b))) {
+      ids.sort();
+      count += ids.length;
+      const total = (state.workers.get(workerId) || []).length;
+      const shown = ids.slice(0, 5).join(", ") + (ids.length > 5 ? ", ..." : "");
+      parts.push(`worker ${workerId} left out ${ids.length} of ${total} (${shown})`);
+      const key = ids.join(",");
+      if (omitted.get(workerId) !== key) {
+        omitted.set(workerId, key);
+        logger.warn(
+          "worker %s's list left out %d of its %d devices, read offline: %s",
+          workerId,
+          ids.length,
+          total,
+          shown,
+        );
+      }
+    }
+    for (const workerId of omitted.keys()) {
+      if (missing.has(workerId)) continue;
+      omitted.delete(workerId);
+      if (listed.has(workerId)) logger.info("worker %s lists all its devices again", workerId);
+      else if (!state.workers.has(workerId))
+        logger.info(
+          "worker %s is no longer discovered: its left-out devices are no longer counted",
+          workerId,
+        );
+      // Else it served no list this sample, which the no-cache warning reports.
+    }
+    state.missingDevices = count;
+    state.warning =
+      count > 0 ? `${count} devices missing from their worker's list: ${parts.join("; ")}` : null;
   }
 
   async function sampleMiners(ts, read) {
@@ -279,7 +343,8 @@ function createCollector({ client, store, config, logger }) {
       { timeout: 30000 },
     );
     if (!tel || tel.error) throw new Error((tel && tel.error) || "ERR_NO_RESPONSE");
-    // The Kernel answers an empty body when it cannot reach the worker yet.
+    // Since 0.14 the Kernel answers `{ error }` when it cannot reach the worker
+    // (above); a worker that answers without a value is still refused here.
     if (!("value" in tel)) throw new Error("ERR_POOL_NO_RESPONSE");
     if (!Array.isArray(tel.value)) throw new Error("ERR_POOL_BAD_TRANSACTIONS");
     return tel.value
@@ -385,9 +450,11 @@ function createCollector({ client, store, config, logger }) {
       try {
         // oxlint-disable-next-line no-await-in-loop -- one source at a time, each failing on its own
         await fn();
+        state.sourceErrors[name] = null;
       } catch (err) {
         failed = true;
         state.sources[name] = false;
+        state.sourceErrors[name] = err.message;
         logger.error("%s sync failed: %s", name, err.message);
       }
     }
@@ -402,14 +469,18 @@ function createCollector({ client, store, config, logger }) {
       const ts = Math.floor(Date.now() / intervalMs) * intervalMs;
       try {
         await discover();
-        const read = sampleReader();
+        const { read, missing, listed } = sampleReader();
         await sampleMiners(ts, read);
         await sampleMeters(ts, read);
+        noteMissing(missing, listed);
         state.lastSampleAt = Date.now();
         state.lastError = null;
       } catch (err) {
         state.kernelConnected = !String(err.message).startsWith("ERR_MDK_CLIENT_UNAVAILABLE");
         state.lastError = err.message;
+        // The failed sample read nothing: the last one's missing devices no longer apply.
+        state.missingDevices = 0;
+        state.warning = null;
         logger.error("sample failed: %s", err.message);
       }
       if (state.kernelConnected && !syncing && Date.now() - state.lastSyncAt >= SYNC_INTERVAL_MS) {

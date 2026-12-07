@@ -14,7 +14,12 @@ import { toEnergyBalance } from "./energy-balance-shape";
 import { missingOf, withCostsMissing } from "./financials-shape";
 import { toHashBalance } from "./hash-balance-shape";
 import { figures, report, sources } from "./report-fixture";
-import { isUsdChartUnit, revenueChart, toRevenueSummary } from "./revenue-summary-shape";
+import {
+  isUsdChartUnit,
+  revenueChart,
+  splitIsEmpty,
+  toRevenueSummary,
+} from "./revenue-summary-shape";
 import { feeRateChart, subsidyFeeChart } from "./subsidy-fee-shape";
 
 describe("missingOf", () => {
@@ -22,6 +27,16 @@ describe("missingOf", () => {
     expect(missingOf(["pool", "market"], sources({ pool: false, market: false }))).toBe("pool");
     expect(missingOf(["pool", "market"], sources({ market: false }))).toBe("market");
     expect(missingOf(["pool", "market"], sources())).toBeNull();
+  });
+
+  it("tells a wired source that fails to sync apart from one that isn't wired", () => {
+    const failing = { pool: "ERR_POOL_NO_RESPONSE", market: "ERR_MEMPOOL_UNREACHABLE" };
+    expect(missingOf(["pool"], sources({ pool: false, errors: failing }))).toBe("poolUnreachable");
+    expect(missingOf(["market"], sources({ market: false, errors: failing }))).toBe(
+      "marketUnreachable",
+    );
+    // Data already stored still renders, whatever the last sync did.
+    expect(missingOf(["pool", "market"], sources({ errors: failing }))).toBeNull();
   });
 
   it("marks the split missing only when there are payouts to split", () => {
@@ -48,15 +63,49 @@ describe("missingOf", () => {
     ).toBe("pool");
   });
 
-  it("marks costs missing when a month of the period has none", () => {
+  it("tells no costs at all from costs missing for some months of the period", () => {
     expect(missingOf(["costs"], sources({ costs: false }))).toBe("costs");
-    const partial = report({ summary: figures({ allInCostUsd: null }) });
-    expect(missingOf(["costs"], sources(), partial)).toBe("costs");
-    expect(withCostsMissing(toCostSummary(partial).tiles, "costs")[0]?.missing).toBe("costs");
+    const withCosts = figures();
+    const without = figures({ allInCostUsd: null });
+    const partial = report({
+      summary: without,
+      buckets: [
+        { ...withCosts, ts: 1 },
+        { ...without, ts: 2 },
+      ],
+    });
+    expect(missingOf(["costs"], sources(), partial)).toBe("costsPartial");
+    const none = report({ summary: without, buckets: [{ ...without, ts: 1 }] });
+    expect(missingOf(["costs"], sources(), none)).toBe("costs");
+    // No samples in the period: the empty state, not missing costs.
+    expect(missingOf(["costs"], sources(), report({ summary: null, buckets: [] }))).toBeNull();
+    // Without the report (a chart, whose months stand on their own), wired costs aren't missing.
+    expect(missingOf(["costs"], sources())).toBeNull();
+    expect(withCostsMissing(toCostSummary(partial).tiles, "costsPartial")[0]?.missing).toBe(
+      "costsPartial",
+    );
   });
 });
 
 describe("Revenue Summary", () => {
+  it("calls the split empty when there is none, or when subsidy and fees are both zero", () => {
+    expect(splitIsEmpty(toRevenueSummary(report(), sources(), "BTC"))).toBe(false);
+    expect(splitIsEmpty({ split: null })).toBe(true);
+    const zero = toRevenueSummary(
+      report({ summary: figures({ subsidyBtc: 0, feesBtc: 0 }) }),
+      sources(),
+      "BTC",
+    );
+    expect(zero.split?.slices.map((s) => s.value)).toEqual([0, 0]);
+    expect(splitIsEmpty(zero)).toBe(true);
+    const feesOnly = toRevenueSummary(
+      report({ summary: figures({ subsidyBtc: 0, feesBtc: 0.01 }) }),
+      sources(),
+      "BTC",
+    );
+    expect(splitIsEmpty(feesOnly)).toBe(false);
+  });
+
   it("totals the payouts, values them at receipt and report price, and splits them", () => {
     const summary = toRevenueSummary(report(), sources(), "sats");
     expect(summary.totals.map((t) => t.value)).toEqual(["90,000,000 sats", "$90,000", "$99,000"]);

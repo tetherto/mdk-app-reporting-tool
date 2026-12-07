@@ -3,7 +3,7 @@
 Revenue, costs and hashprice against the network: five report pages on the `/financials` route, and Cost Input on `/costs`. Which figures show depends on what the site has wired: pool, market data, costs (see [Run it on a real site](../../../README.md#run-it-on-a-real-site)).
 
 - [use-financials.ts](use-financials.ts): one financials report shaped per page: `useRevenueSummary`, `useCostSummary`, `useSubsidyFee`, `useHashBalance`, `useEnergyBalance`.
-- [use-costs.ts](use-costs.ts): `useYearCosts` and `useSaveCosts`, which saves with `putParsed` and reloads every report.
+- [use-costs.ts](use-costs.ts): `useYearCosts` and `useSaveCosts`, which saves with MDK's `mdkFetchParsed` and reloads every report.
 - [financials-shape.ts](financials-shape.ts): what the pages share: the `Tile` type, the USD / BTC `Currency`, `financialChart`, and `missingOf`, which names the source a figure is missing.
 - One `*-shape.ts` and `*-page.tsx` per page: revenue summary, cost summary, subsidy / fee, hash balance, energy balance, cost input.
 - [report-fixture.ts](report-fixture.ts): a report for the shape tests.

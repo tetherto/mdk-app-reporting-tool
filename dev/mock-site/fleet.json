@@ -4,17 +4,17 @@
   "units": [
     {
       "worker": "mu-1",
-      "model": "bitmain-antminer-s23",
-      "package": "antminer-mdk-worker",
-      "miners": 25,
+      "model": "bitdeer-sealminer-a3-air",
+      "package": "sealminer-mdk-worker",
+      "miners": 200,
       "meter": "pm-01",
-      "mockPortBase": 14100
+      "mockPortBase": 14000
     },
     {
       "worker": "mu-2",
       "model": "bitmain-antminer-s23",
       "package": "antminer-mdk-worker",
-      "miners": 25,
+      "miners": 200,
       "meter": "pm-02",
       "mockPortBase": 14200
     },
@@ -22,17 +22,17 @@
       "worker": "mu-3",
       "model": "microbt-whatsminer-m70s",
       "package": "whatsminer-mdk-worker",
-      "miners": 25,
+      "miners": 200,
       "meter": "pm-03",
-      "mockPortBase": 14300
+      "mockPortBase": 14400
     },
     {
       "worker": "mu-4",
-      "model": "microbt-whatsminer-m70s",
-      "package": "whatsminer-mdk-worker",
-      "miners": 25,
+      "model": "bitmain-antminer-s23",
+      "package": "antminer-mdk-worker",
+      "miners": 200,
       "meter": "pm-04",
-      "mockPortBase": 14400
+      "mockPortBase": 14600
     }
   ],
   "siteMeter": "pm-site",
@@ -40,5 +40,8 @@
   "meterMockPortBase": 15020,
   "pool": "ocean",
   "poolMockPort": 15100,
-  "market": "mempool"
+  "market": "mempool",
+  "marketMockPort": 15200,
+  "marketLive": false,
+  "dht": { "host": "127.0.0.1", "port": 49737 }
 }

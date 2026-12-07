@@ -70,5 +70,6 @@ export const sources = (overrides: Partial<Sources> = {}): Sources => ({
   meters: true,
   siteMeter: true,
   costs: true,
+  errors: { pool: null, market: null },
   ...overrides,
 });

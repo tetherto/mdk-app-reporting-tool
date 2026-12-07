@@ -1,16 +1,15 @@
 // The Financials pages' hooks: one financials report per period, shaped per page.
 import type { QueryView } from "@tetherto/mdk-react-adapter";
-import { useMdkApp } from "@tetherto/mdk-react-adapter";
+import { useMappedView, useMdkApp } from "@tetherto/mdk-react-adapter";
+import { periodSearchParams } from "@tetherto/mdk-ui-foundation";
 import type { BitcoinUnit } from "@tetherto/mdk-react-devkit";
 import { useCallback } from "react";
 
 import type { FinancialsReport, RangeQuery } from "../../api/contract";
 import { financialsReportSchema } from "../../api/contract";
-import { withRange } from "../../api/request";
 import { API_ROUTES } from "../../api/routes";
 import type { ChartView } from "../../lib/chart-view";
 import { useParsedQuery } from "../../lib/use-parsed-query";
-import { useShaped } from "../../lib/view";
 import { useSiteInfo } from "../site/site-gate";
 import type { CostSummary } from "./cost-summary-shape";
 import { toCostSummary } from "./cost-summary-shape";
@@ -27,9 +26,13 @@ import { feeRateChart, subsidyFeeChart } from "./subsidy-fee-shape";
 /** The financials report for a period. The last report stays on screen while the next period loads. */
 export const useFinancials = (query: RangeQuery): QueryView<FinancialsReport> => {
   const { apiUrl } = useMdkApp();
-  return useParsedQuery(withRange(apiUrl(API_ROUTES.FINANCIALS), query), financialsReportSchema, {
-    keepPrevious: true,
-  });
+  return useParsedQuery(
+    `${apiUrl(API_ROUTES.FINANCIALS)}?${periodSearchParams(query)}`,
+    financialsReportSchema,
+    {
+      keepPrevious: true,
+    },
+  );
 };
 
 export const useRevenueSummary = (
@@ -38,7 +41,7 @@ export const useRevenueSummary = (
   chartUnit: RevenueChartUnit,
 ): QueryView<RevenueSummary & { chart: ChartView }> => {
   const { site, sources } = useSiteInfo();
-  return useShaped(
+  return useMappedView(
     useFinancials(query),
     useCallback(
       (r: FinancialsReport) => ({
@@ -54,7 +57,7 @@ export const useSubsidyFee = (
   query: RangeQuery,
   unit: BitcoinUnit,
 ): QueryView<{ chart: ChartView; feeRate: ChartView; report: FinancialsReport }> =>
-  useShaped(
+  useMappedView(
     useFinancials(query),
     useCallback(
       (r: FinancialsReport) => ({
@@ -69,7 +72,7 @@ export const useSubsidyFee = (
 export const useCostSummary = (
   query: RangeQuery,
 ): QueryView<CostSummary & { report: FinancialsReport }> =>
-  useShaped(
+  useMappedView(
     useFinancials(query),
     useCallback((r: FinancialsReport) => ({ ...toCostSummary(r), report: r }), []),
   );
@@ -79,7 +82,7 @@ export const useHashBalance = (
   currency: Currency,
   withCost: boolean,
 ): QueryView<HashBalance & { report: FinancialsReport }> =>
-  useShaped(
+  useMappedView(
     useFinancials(query),
     useCallback(
       (r: FinancialsReport) => ({ ...toHashBalance(r, currency, withCost), report: r }),
@@ -93,7 +96,7 @@ export const useEnergyBalance = (
   withCost: boolean,
 ): QueryView<EnergyBalance & { report: FinancialsReport }> => {
   const { sources } = useSiteInfo();
-  return useShaped(
+  return useMappedView(
     useFinancials(query),
     useCallback(
       (r: FinancialsReport) => ({

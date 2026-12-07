@@ -1,38 +1,26 @@
 import type { DataTableColumnDef } from "@tetherto/mdk-react-devkit";
-import {
-  DataTable,
-  ErrorCard,
-  Loader,
-  POWER_W_SCALES,
-  scaleToUnit,
-} from "@tetherto/mdk-react-devkit";
-import type { CSSProperties } from "react";
+import { DataTable, POWER_W_SCALES, scaleToUnit, Tag } from "@tetherto/mdk-react-devkit";
 
-import type { ModelSnapshot, SnapshotCount } from "../../api/contract";
-import { Notice } from "../../components/notice";
+import type { MinersSnapshot, ModelSnapshot, SnapshotCount } from "../../api/contract";
+import { Widget, widgetState } from "../../components/widget";
 import { COLORS } from "../../lib/colors";
-import { formatNumber, formatScaled } from "../../lib/format";
-import { SnapshotBar } from "./snapshot-bar";
+import { formatNumber, formatScaled, snapshotTime } from "../../lib/format";
+import { SnapshotRefresh } from "./snapshot-bar";
 import { useMinersSnapshot } from "./use-miners-snapshot";
 
 type ModeCount = Exclude<SnapshotCount, "total">;
-
-/** A count as a chip tinted in its status or power mode's colour, as in the design. */
-const Chip = ({ value, color }: { value: number; color: string }) => {
-  const style: CSSProperties & Record<"--chip", string> = { "--chip": color };
-  return (
-    <span className="reporting-chip" style={style}>
-      {formatNumber(value, 0)}
-    </span>
-  );
-};
 
 const count = (key: ModeCount, header: string): DataTableColumnDef<ModelSnapshot> => ({
   id: key,
   header,
   size: 104,
   accessorFn: (row) => row[key],
-  cell: ({ row }) => <Chip value={row.original[key]} color={COLORS[key]} />,
+  // A count tinted in its status or power mode's colour, as in the design.
+  cell: ({ row }) => (
+    <Tag className="reporting-count" color={COLORS[key]}>
+      {formatNumber(row.original[key], 0)}
+    </Tag>
+  ),
 });
 
 const COLUMNS: Array<DataTableColumnDef<ModelSnapshot>> = [
@@ -59,30 +47,34 @@ const COLUMNS: Array<DataTableColumnDef<ModelSnapshot>> = [
   count("maintenance", "Maintenance"),
 ];
 
-/** Miners per type by power mode, as of the latest snapshot: only types present in the fleet. */
+const noModels = (s: MinersSnapshot): boolean => s.models.length === 0;
+
+/**
+ * Miners per type by power mode, as of the latest snapshot: only types present in the fleet.
+ * A Widget like the charts around it, with Refresh in its header and when the snapshot was
+ * taken in Refresh's tooltip.
+ */
 export const PowerModeTable = ({ timezone }: { timezone: string }) => {
   const view = useMinersSnapshot();
+  const taken =
+    view.status === "ready" && typeof view.data.ts === "number"
+      ? `Snapshot as of ${snapshotTime(view.data.ts, timezone)}`
+      : undefined;
   return (
-    <section className="reporting-section">
-      <h2 className="reporting-section__title">Power Mode by Miner Type</h2>
-      <SnapshotBar
-        ts={view.status === "ready" ? view.data.ts : undefined}
-        timezone={timezone}
-        subject="Miner power modes"
-      />
-      {view.status === "loading" ? <Loader /> : null}
-      {view.status === "error" ? <ErrorCard title="Could not load" error={view.message} /> : null}
-      {view.status === "ready" && view.data.models.length === 0 ? (
-        <Notice message="No miners in the latest snapshot." />
-      ) : null}
-      {view.status === "ready" && view.data.models.length > 0 ? (
+    <Widget
+      title="Power Mode by Miner Type"
+      className="reporting-power-modes"
+      state={widgetState(view, noModels)}
+      emptyMessage="No miners in the latest snapshot."
+      headerAction={<SnapshotRefresh takenAt={taken} />}
+    >
+      {view.status === "ready" ? (
         <DataTable<ModelSnapshot>
           data={view.data.models}
           columns={COLUMNS}
           getRowId={(r) => r.id}
-          fullWidth
         />
       ) : null}
-    </section>
+    </Widget>
   );
 };

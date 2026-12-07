@@ -1,11 +1,36 @@
 // Shared by the setup and dev scripts: where the repo, the MDK CLI and the dev
 // stack are, and how to run a command.
+import { existsSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const DEV = join(ROOT, "dev");
+// MDK built from a GitHub branch, for a release not on npm yet
+// (scripts/vendor-mdk.mjs). Absent when MDK comes from npm.
+export const VENDOR = join(ROOT, "vendor", "mdk");
+
+/** What vendor/mdk/ was built from (its SOURCE.json), or null when MDK comes from npm. */
+export function vendoredMdk() {
+  const file = join(VENDOR, "SOURCE.json");
+  if (!existsSync(file)) return null;
+  const source = JSON.parse(readFileSync(file, "utf8"));
+  const missing = ["repo", "ref", "commit"].filter(
+    (key) => typeof source[key] !== "string" || source[key] === "",
+  );
+  const { packages } = source;
+  if (
+    typeof packages !== "object" ||
+    packages === null ||
+    !Object.values(packages).every((file) => typeof file === "string")
+  )
+    missing.push("packages");
+  if (missing.length)
+    throw new Error(`ERR_VENDOR_SOURCE_INVALID: ${file} has no valid ${missing.join(", ")}`);
+  return source;
+}
 // MDK's SATEC meter worker, which isn't on npm: the files it needs from the
 // MDK release the CLI is at (scripts/setup.mjs fetches them).
 export const SATEC = join(DEV, ".mdk-satec");
@@ -46,3 +71,17 @@ export function runTogether(commands) {
 }
 
 export const step = (msg) => console.log(`\n▸ ${msg}`);
+
+/**
+ * The dev stack this command's flags pick (dev/mock-site/stacks.js), with
+ * `args`, the flag to hand on, and `rest`, the arguments other than it.
+ */
+export function selectedStack(argv = process.argv.slice(2)) {
+  const { stackFromArgs } = createRequire(import.meta.url)("../dev/mock-site/stacks.js");
+  const stack = stackFromArgs(argv);
+  return {
+    ...stack,
+    args: stack.flag === null ? [] : [stack.flag],
+    rest: argv.filter((a) => a !== stack.flag),
+  };
+}

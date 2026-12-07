@@ -1,5 +1,6 @@
 import { useMdkApp } from "@tetherto/mdk-react-adapter";
 import { ErrorCard, Loader, SingleStatCard } from "@tetherto/mdk-react-devkit";
+import { buildAppPagePath } from "@tetherto/mdk-ui-foundation";
 import { Link } from "react-router";
 
 import { useSiteFigures } from "./use-site-figures";
@@ -23,7 +24,7 @@ export const SiteFiguresHomePanel = () => {
         />
       </div>
       {/* Home is the dashboard's page, not the app's: link by the installed name. */}
-      <Link className="reporting-home__link" to={`/app/${name}`}>
+      <Link className="reporting-home__link" to={buildAppPagePath(name)}>
         Open the reports
       </Link>
     </div>

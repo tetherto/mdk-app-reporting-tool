@@ -26,8 +26,11 @@ type Collector = {
     kernelConnected: boolean;
     lastSampleAt: number | null;
     lastError: string | null;
+    missingDevices: number;
+    warning: string | null;
     devices: Map<string, string>;
     sources: Record<string, boolean>;
+    sourceErrors: Record<string, string | null>;
   };
   sampleNow: () => Promise<void>;
   refresh: () => Promise<void>;
@@ -85,21 +88,24 @@ beforeAll(async () => {
       kernelConnected: true,
       lastSampleAt: Date.now(),
       lastError: null,
+      missingDevices: 0,
+      warning: null,
       devices: new Map([["pm-01", "meters"]]),
       sources: { pool: false, market: false },
+      sourceErrors: { pool: null, market: null },
     },
     sampleNow: async () => {},
     refresh: async () => {},
   };
   setContext({ config, store, collector });
 
-  // A pool and a market-data worker as the collector writes them: two payouts
-  // a day, with the pool's fee; one price and one network row a day.
+  // A market-data worker as the collector writes it: one price and one network
+  // row a day, from the day of the oldest payout the seed writes (the pool's,
+  // with its 2% fee).
   const now = Date.now();
-  const payouts = [];
   const prices = [];
   const network = [];
-  for (let d = 0; d < HISTORY_DAYS; d++) {
+  for (let d = 0; d <= HISTORY_DAYS; d++) {
     const day = Math.floor((now - d * DAY) / DAY) * DAY;
     prices.push({ ts: day, usd: 100_000 + d * 1_000 });
     network.push({
@@ -110,20 +116,9 @@ beforeAll(async () => {
       feeShare: 0.01,
       feeRateSatsVb: 4,
     });
-    for (const h of [3, 15])
-      payouts.push({
-        id: `p-${d}-${h}`,
-        ts: day + h * 3_600_000,
-        amountBtc: 0.002,
-        poolFeeBtc: 0.00004,
-      });
   }
   storeCall("writePrices", prices);
   storeCall("writeNetwork", network);
-  storeCall(
-    "writePayouts",
-    payouts.filter((p) => p.ts < now),
-  );
 }, 60_000);
 
 afterAll(() => {
@@ -212,14 +207,15 @@ describe("financials match the contract and reconcile", () => {
     // Totals are the sums of the buckets.
     const sum = (read: (b: (typeof report.buckets)[number]) => number | null): number =>
       report.buckets.reduce((acc, b) => acc + (read(b) ?? 0), 0);
+    expect(summary.btc).toBeGreaterThan(0);
     expect(sum((b) => b.btc)).toBeCloseTo(summary.btc, 8);
     expect(sum((b) => b.energyMWh)).toBeCloseTo(summary.energyMWh, 2);
     expect(sum((b) => b.allInCostUsd)).toBeCloseTo(summary.allInCostUsd ?? NaN, 0);
     // The split comes from the network's fee share; subsidy and fees add up to the payouts.
     expect(report.split).toBe("network");
     expect((summary.subsidyBtc ?? 0) + (summary.feesBtc ?? 0)).toBeCloseTo(summary.btc, 8);
-    // Gross is net plus the pool's fee.
-    expect(summary.grossBtc).toBeCloseTo(summary.btc * 1.02, 8);
+    // Gross is net plus the pool's 2% fee, which Ocean takes from the gross.
+    expect(summary.grossBtc).toBeCloseTo(summary.btc / 0.98, 7);
     // The network's fee rate is the mean of its days, in every bucket with a known day too.
     expect(summary.networkFeeRateSatsVb).toBe(4);
     const rates = report.buckets.map((b) => b.networkFeeRateSatsVb).filter((v) => v !== null);

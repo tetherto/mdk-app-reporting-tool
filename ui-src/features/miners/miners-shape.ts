@@ -30,9 +30,6 @@ export const MINERS_TAB_SPECS: Record<MinersTab, TabSpec> = {
   },
 };
 
-export const isMinersTab = (value: string): value is MinersTab =>
-  MINERS_TABS.some((t) => t === value);
-
 /** One doughnut slice per miner type: how many of its miners `count` counts, as of the snapshot. */
 export type MinerSlices = {
   slices: Array<{ label: string; value: number; color: string }>;

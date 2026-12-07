@@ -1,8 +1,10 @@
 import type { QueryView } from "@tetherto/mdk-react-adapter";
+import type { HighlightedValueProps } from "@tetherto/mdk-react-devkit";
 import {
   Button,
   ChartContainer,
-  ErrorCard,
+  CollapseIcon,
+  ExpandIcon,
   ExternalLinkIcon,
   PlugIcon,
   RightArrowIcon,
@@ -20,7 +22,12 @@ import { Notice } from "./notice";
  * a pool that doesn't report its own (the network's estimate doesn't count).
  */
 export const WIRED_SOURCES = ["pool", "market", "poolSplit", "split", "costs"] as const;
-export type MissingSource = (typeof WIRED_SOURCES)[number];
+export type WiredSource = (typeof WIRED_SOURCES)[number];
+/**
+ * Why a figure is missing: a source not wired, one wired but failing to sync, or
+ * (`costsPartial`) costs entered for some months of the period but not all.
+ */
+export type MissingSource = WiredSource | "poolUnreachable" | "marketUnreachable" | "costsPartial";
 
 const README_URL = "https://github.com/tetherto/mdk-app-reporting-tool#";
 
@@ -39,10 +46,22 @@ const MISSING_SOURCES: Record<
     link: "Wire your pool",
     anchor: "wire-your-pool",
   },
+  poolUnreachable: {
+    text: "Your pool is wired but not answering. The app retries every few minutes.",
+    short: "Pool not answering",
+    link: "Check your pool",
+    anchor: "wire-your-pool",
+  },
   market: {
     text: "No market data is wired.",
     short: "No market data wired",
     link: "Wire market data",
+    anchor: "market-data",
+  },
+  marketUnreachable: {
+    text: "Market data is wired but not loading. The app retries every few minutes; the market worker needs to reach its API.",
+    short: "Market data not loading",
+    link: "Check market data",
     anchor: "market-data",
   },
   poolSplit: {
@@ -62,6 +81,12 @@ const MISSING_SOURCES: Record<
   costs: {
     text: "No costs entered for this period.",
     short: "No costs entered",
+    link: "Open Cost Input",
+    page: APP_PATHS.COST_INPUT,
+  },
+  costsPartial: {
+    text: "Costs aren't entered for every month of this period, so its totals can't be worked out.",
+    short: "Costs missing for some months",
     link: "Open Cost Input",
     page: APP_PATHS.COST_INPUT,
   },
@@ -155,34 +180,17 @@ type WidgetProps = {
   expandable?: boolean;
   /** How much of the not-wired message fits: `short` for a small card. */
   notWiredSize?: Exclude<NotWiredSize, "inline">;
+  /** A figure over the chart, e.g. the period's average with its label. */
+  highlightedValue?: HighlightedValueProps;
+  /** What the empty state says; by default, that the period has no data. */
+  emptyMessage?: string;
   className?: string;
   children?: ReactNode;
 };
 
-/**
- * Four diagonal arrows, out to the corners to expand a chart and in to the
- * centre to collapse it. The devkit has no such icon.
- */
-const EXPAND_PATH =
-  "M6.5 6.5 2 2m0 4V2h4M9.5 6.5 14 2m-4 0h4v4M6.5 9.5 2 14m0-4v4h4M9.5 9.5 14 14m0-4v4h-4";
-const COLLAPSE_PATH =
-  "M2 2l4.5 4.5m0-4v4h-4M14 2 9.5 6.5m0-4v4h4M2 14l4.5-4.5m-4 0h4v4M14 14l-4.5-4.5m4 0h-4v4";
-
-const ExpandIcon = ({ collapse }: { collapse: boolean }) => (
-  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-    <path
-      d={collapse ? COLLAPSE_PATH : EXPAND_PATH}
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
 const EMPTY_MESSAGE = "No data in this period. Pick another range above.";
 
-/** MDK's ChartContainer, with its loading and empty states, plus the error and not-wired states. */
+/** MDK's ChartContainer, with its loading, error and empty states, plus the not-wired state. */
 export const Widget = ({
   title,
   state,
@@ -190,6 +198,8 @@ export const Widget = ({
   headerAction,
   expandable = false,
   notWiredSize = "block",
+  highlightedValue,
+  emptyMessage = EMPTY_MESSAGE,
   className,
   children,
 }: WidgetProps) => {
@@ -205,10 +215,10 @@ export const Widget = ({
         {headerAction}
         {expandable ? (
           <Button
-            variant="icon"
+            variant="ghost"
             aria-label={expanded ? `Collapse ${title}` : `Expand ${title}`}
             title={expanded ? "Collapse" : "Expand"}
-            icon={<ExpandIcon collapse={expanded} />}
+            icon={expanded ? <CollapseIcon /> : <ExpandIcon />}
             onClick={() => setExpanded((v) => !v)}
           />
         ) : null}
@@ -223,6 +233,10 @@ export const Widget = ({
       titleExtra={titleExtra}
       headerAction={actions}
       loading={state.kind === "loading"}
+      error={state.kind === "error" ? state.message : undefined}
+      empty={state.kind === "empty"}
+      highlightedValue={highlightedValue}
+      emptyMessage={<Notice message={emptyMessage} />}
     >
       <WidgetBody state={state} notWiredSize={notWiredSize}>
         {children}
@@ -237,16 +251,11 @@ type WidgetBodyProps = {
   children?: ReactNode;
 };
 
-const WidgetBody = ({ state, notWiredSize, children }: WidgetBodyProps) => {
-  switch (state.kind) {
-    case "error":
-      return <ErrorCard title="Could not load" error={state.message} />;
-    case "not-wired":
-      return <NotWired source={state.source} size={notWiredSize} />;
-    case "empty":
-      return <Notice message={EMPTY_MESSAGE} />;
-    default:
-      // loading is drawn by ChartContainer, which hides its children then.
-      return <>{children}</>;
-  }
-};
+// Loading, error and empty are drawn by ChartContainer, which hides its children
+// then; not wired is the app's own state, drawn in their place.
+const WidgetBody = ({ state, notWiredSize, children }: WidgetBodyProps) =>
+  state.kind === "not-wired" ? (
+    <NotWired source={state.source} size={notWiredSize} />
+  ) : (
+    <>{children}</>
+  );

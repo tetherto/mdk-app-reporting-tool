@@ -4,11 +4,12 @@
 // time), so the mock workers serving live telemetry and the history seed that
 // backfills the app's store agree on what the fleet did at any moment.
 //
-// Nothing here is MDK code or app code: it stands in for real hardware and a
-// real pool. The app never imports it, only the mock workers and the seed do.
+// Nothing here is MDK code or app code: it stands in for real hardware, a real
+// pool and the market. The app never imports it, only the mocks and the seed do.
 
 const fleet = require("./fleet.json");
 const catalogue = require("../config/hardware-catalogue.json");
+const { within, unitOf } = require("./presets");
 
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
@@ -19,8 +20,8 @@ const BLOCKS_PER_DAY = 144;
 const POOL_FEE = 0.02;
 
 // Reference point for the mock network hashrate: 1,100 EH/s on 1 October 2026,
-// growing about 2% a month. Deterministic on purpose: BTC figures must not move
-// with the live market (only USD figures do).
+// growing about 2% a month. The mock market API serves it as the network's, so
+// network hashprice and the pool's payouts come from the same figures.
 const NETWORK_REF_TS = Date.UTC(2026, 9, 1);
 const NETWORK_REF_EHS = 1100;
 const NETWORK_DAILY_GROWTH = 0.00066;
@@ -59,29 +60,69 @@ function minerIds(unit) {
   return ids;
 }
 
+// The active preset's edges (presets.js), or null: the mock site as it is.
+// Only withPreset sets them, for one call; the live mocks never do.
+let edges = null;
+
+/** `fn()` under a preset's edges (null for none), then the edges it found. */
+function withPreset(presetEdges, fn) {
+  const before = edges;
+  const use = (e) => {
+    if (e !== edges) payoutCache.clear();
+    edges = e;
+  };
+  use(presetEdges);
+  try {
+    return fn();
+  } finally {
+    use(before);
+  }
+}
+
+const idle = (status, powerW) => ({ status, powerMode: null, hashrateThs: 0, powerW });
+const faulted = (model) => idle("error", Math.round(model.nominalPowerW * 0.1));
+
 /**
- * What one miner is doing at `ts`.
- * @returns {{ status: string, powerMode: string|null, hashrateThs: number, powerW: number }}
+ * A miner's state under the preset's edges: null before its unit was
+ * commissioned, the edge's state inside one, else undefined.
+ */
+function edgeState(deviceId, model, ts) {
+  const unit = unitOf(deviceId);
+  if (unit === edges.commissioned.unit && ts < edges.commissioned.at) return null;
+  if (unit === edges.unitDark.unit && within(edges.unitDark, ts)) return idle("offline", 0);
+  if (within(edges.curtailment, ts)) return idle("sleeping", 20);
+  if (
+    unit === edges.massError.unit &&
+    within(edges.massError, ts) &&
+    rand(deviceId, "edge-error") < edges.massError.share
+  )
+    return faulted(model);
+  return undefined;
+}
+
+/**
+ * What one miner is doing at `ts`; null when it isn't there yet (a preset's
+ * unit commissioned later).
+ * @returns {{ status: string, powerMode: string|null, hashrateThs: number, powerW: number }|null}
  */
 function minerState(deviceId, modelId, ts) {
   const model = modelsById.get(modelId);
   if (!model) throw new Error(`ERR_MOCK_UNKNOWN_MODEL: ${modelId}`);
 
+  if (edges !== null) {
+    const edged = edgeState(deviceId, model, ts);
+    if (edged !== undefined) return edged;
+  }
+
   // A few miners spend three-day stretches in maintenance.
   if (rand(deviceId, "maintenance", Math.floor(ts / (3 * DAY))) < 0.008) {
-    return { status: "maintenance", powerMode: null, hashrateThs: 0, powerW: 0 };
+    return idle("maintenance", 0);
   }
 
   const roll = rand(deviceId, "status", Math.floor(ts / HOUR));
-  if (roll < 0.012) return { status: "offline", powerMode: null, hashrateThs: 0, powerW: 0 };
-  if (roll < 0.02)
-    return {
-      status: "error",
-      powerMode: null,
-      hashrateThs: 0,
-      powerW: Math.round(model.nominalPowerW * 0.1),
-    };
-  if (roll < 0.032) return { status: "sleeping", powerMode: null, hashrateThs: 0, powerW: 20 };
+  if (roll < 0.012) return idle("offline", 0);
+  if (roll < 0.02) return faulted(model);
+  if (roll < 0.032) return idle("sleeping", 20);
 
   const modeRoll = rand(deviceId, "mode", Math.floor(ts / DAY));
   const powerMode = modeRoll < 0.1 ? "low" : modeRoll < 0.85 ? "normal" : "high";
@@ -100,7 +141,7 @@ function minerState(deviceId, modelId, ts) {
 
 function unitPowerW(unit, ts) {
   let sum = 0;
-  for (const id of minerIds(unit)) sum += minerState(id, unit.model, ts).powerW;
+  for (const id of minerIds(unit)) sum += minerState(id, unit.model, ts)?.powerW ?? 0;
   return sum;
 }
 
@@ -125,13 +166,31 @@ function networkHashrateEhs(ts) {
   return NETWORK_REF_EHS * Math.exp(NETWORK_DAILY_GROWTH * days) * wobble;
 }
 
+/** Transaction fees per block on the UTC day starting at `dayStart`, in BTC. */
+function feePerBlockBtc(dayStart) {
+  return 0.015 + 0.035 * rand("fees", Math.floor(dayStart / DAY));
+}
+
+// The mock BTC price: around $100k with a yearly and a monthly swing and
+// hourly noise. Served by the mock market API, so USD figures are as
+// deterministic as the rest of the site.
+const PRICE_REF_USD = 100000;
+
+function btcPriceUsd(ts) {
+  const days = (ts - NETWORK_REF_TS) / DAY;
+  const swing =
+    1 + 0.2 * Math.sin((2 * Math.PI * days) / 365) + 0.05 * Math.sin((2 * Math.PI * days) / 29);
+  const noise = 1 + 0.01 * (rand("price", Math.floor(ts / HOUR)) - 0.5);
+  return Math.round(PRICE_REF_USD * swing * noise * 100) / 100;
+}
+
 // Fleet hashrate over one UTC day, sampled every six hours.
 function fleetDayHashrateThs(dayStart) {
   let sum = 0;
   for (let k = 0; k < 4; k++) {
     const ts = dayStart + k * 6 * HOUR + 3 * HOUR;
     for (const unit of fleet.units) {
-      for (const id of minerIds(unit)) sum += minerState(id, unit.model, ts).hashrateThs;
+      for (const id of minerIds(unit)) sum += minerState(id, unit.model, ts)?.hashrateThs ?? 0;
     }
   }
   return sum / 4;
@@ -147,9 +206,8 @@ const payoutCache = new Map();
 function dailyPayout(dayStart) {
   if (payoutCache.has(dayStart)) return payoutCache.get(dayStart);
   const share = fleetDayHashrateThs(dayStart) / (networkHashrateEhs(dayStart) * 1e6);
-  const feePerBlockBtc = 0.015 + 0.035 * rand("fees", Math.floor(dayStart / DAY));
   const subsidyBtc = share * BLOCKS_PER_DAY * SUBSIDY_BTC * (1 - POOL_FEE);
-  const feeBtc = share * BLOCKS_PER_DAY * feePerBlockBtc * (1 - POOL_FEE);
+  const feeBtc = share * BLOCKS_PER_DAY * feePerBlockBtc(dayStart) * (1 - POOL_FEE);
   const date = new Date(dayStart).toISOString().slice(0, 10);
   const payout = {
     id: `ocean-mock-${date}`,
@@ -184,9 +242,15 @@ module.exports = {
   DAY,
   minerIds,
   minerState,
+  withPreset,
   meterPowerW,
   unitMeterW,
   siteMeterW,
   networkHashrateEhs,
+  feePerBlockBtc,
+  btcPriceUsd,
   payouts,
+  POOL_FEE,
+  SUBSIDY_BTC,
+  BLOCKS_PER_DAY,
 };

@@ -5,9 +5,14 @@
 //
 // For day-to-day work, run the pieces in their own terminals instead:
 // npm run dev:stack, npm run dev:dashboard, npm run dev:ui.
+//
+// `--edge-cases` or `--short-history` runs that stack (dev/mock-site/stacks.js)
+// instead of the mock site's.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { DEV, ROOT, SATEC, mdkBin, run, runTogether, step } from "./lib.mjs";
+import { DEV, ROOT, SATEC, mdkBin, run, runTogether, selectedStack, step } from "./lib.mjs";
+
+const stack = selectedStack();
 
 const ready =
   existsSync(mdkBin()) &&
@@ -23,9 +28,9 @@ if (!ready) {
   await run("npm", ["run", "build:ui"]);
 }
 
-step("Starting the mock site devices, the dev stack and the dashboard");
+step(`Starting the mock site devices, the dev stack (${stack.preset}) and the dashboard`);
 runTogether([
-  ["node", [join(DEV, "mock-site", "devices.js")]],
-  [mdkBin(), ["run", "--dir", DEV]],
+  ["node", [join(DEV, "mock-site", "devices.js"), ...stack.args]],
+  [mdkBin(), ["run", "--dir", join(DEV, stack.dir)]],
   [mdkBin(), ["run", "dashboard", "--dir", DEV]],
 ]);

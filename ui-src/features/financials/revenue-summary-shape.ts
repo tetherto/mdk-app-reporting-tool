@@ -2,22 +2,22 @@
 // revenue per bucket, the subsidy / fee split, and the per-MWh and per-PH/s/day
 // figures, net (as the pool paid) and gross (before its fee).
 import type { BitcoinUnit } from "@tetherto/mdk-react-devkit";
-import { HASHRATE_TH_S_SCALES, POWER_W_SCALES, scaleToUnit } from "@tetherto/mdk-react-devkit";
+import {
+  BITCOIN_UNIT_LABELS,
+  BTC_SATS,
+  CURRENCY,
+  HASHRATE_TH_S_SCALES,
+  isBitcoinUnit,
+  POWER_W_SCALES,
+  scaleToUnit,
+  UNITS,
+} from "@tetherto/mdk-react-devkit";
 
 import type { FinancialBucket, FinancialsReport, Sources } from "../../api/contract";
 import type { MissingSource } from "../../components/widget";
 import type { ChartView } from "../../lib/chart-view";
 import { COLORS } from "../../lib/colors";
-import {
-  BITCOIN_UNIT_LABELS,
-  formatBitcoin,
-  formatScaled,
-  formatUsd,
-  formatWith,
-  isBitcoinUnit,
-  MONEY_UNITS,
-  SATS_PER_BTC,
-} from "../../lib/format";
+import { formatBitcoin, formatScaled, formatUsd, formatWith } from "../../lib/format";
 import type { Tile } from "./financials-shape";
 import { financialChart, missingOf, per } from "./financials-shape";
 
@@ -114,7 +114,7 @@ export function toRevenueSummary(
       "At Prod. Date Price",
       s?.revenueUsdPerMWh ?? null,
       s?.grossRevenueUsdPerMWh ?? null,
-      MONEY_UNITS.USD_PER_MWH,
+      UNITS.USD_PER_MWH,
       2,
       usdMissing,
     ),
@@ -123,7 +123,7 @@ export function toRevenueSummary(
       "At Prod. Date Price",
       s?.hashRevenueUsdPerPhsDay ?? null,
       s?.grossHashRevenueUsdPerPhsDay ?? null,
-      MONEY_UNITS.USD_PER_PHS_DAY,
+      UNITS.USD_PER_PH_S_DAY,
       2,
       usdMissing,
     ),
@@ -132,7 +132,7 @@ export function toRevenueSummary(
       "In Bitcoin Terms",
       s?.revenueSatsPerMWh ?? null,
       s?.grossRevenueSatsPerMWh ?? null,
-      MONEY_UNITS.SATS_PER_MWH,
+      UNITS.SATS_PER_MWH,
       0,
       poolMissing,
     ),
@@ -141,7 +141,7 @@ export function toRevenueSummary(
       "In Bitcoin Terms",
       s?.hashRevenueSatsPerPhsDay ?? null,
       s?.grossHashRevenueSatsPerPhsDay ?? null,
-      MONEY_UNITS.SATS_PER_PHS_DAY,
+      UNITS.SATS_PER_PH_S_DAY,
       0,
       poolMissing,
     ),
@@ -153,10 +153,10 @@ export function toRevenueSummary(
       name: "Avg Hashrate",
       value: scaled(s?.hashrateThs, (ths) => formatScaled(scaleToUnit(ths, HASHRATE_TH_S_SCALES))),
     },
-    { name: "Mining Uptime", value: formatWith(s?.uptimePercent ?? null, MONEY_UNITS.PERCENT, 1) },
+    { name: "Mining Uptime", value: formatWith(s?.uptimePercent ?? null, UNITS.PERCENT, 1) },
     {
       name: "Hashrate Capacity Factor",
-      value: formatWith(s?.capacityFactorPercent ?? null, MONEY_UNITS.PERCENT, 1),
+      value: formatWith(s?.capacityFactorPercent ?? null, UNITS.PERCENT, 1),
     },
   ];
 
@@ -178,14 +178,21 @@ const REVENUE_READS: Record<
   RevenueChartUnit,
   { unit: string; read: (b: FinancialBucket, latestPriceUsd: number | null) => number | null }
 > = {
-  BTC: { unit: MONEY_UNITS.BTC, read: (b) => b.btc },
-  sats: { unit: MONEY_UNITS.SATS, read: (b) => b.btc * SATS_PER_BTC },
-  receipt: { unit: MONEY_UNITS.USD, read: (b) => b.revenueUsd },
+  BTC: { unit: CURRENCY.BTC_LABEL, read: (b) => b.btc },
+  sats: { unit: UNITS.SATS, read: (b) => b.btc * BTC_SATS },
+  receipt: { unit: CURRENCY.USD_LABEL, read: (b) => b.revenueUsd },
   report: {
-    unit: MONEY_UNITS.USD,
+    unit: CURRENCY.USD_LABEL,
     read: (b, price) => (price === null ? null : b.btc * price),
   },
 };
+
+/**
+ * Whether the Subsidy / Fees doughnut has nothing to draw: no split, or one whose slices are all
+ * zero (a period without payouts), which would draw an empty ring over a 0 BTC legend.
+ */
+export const splitIsEmpty = (summary: Pick<RevenueSummary, "split">): boolean =>
+  summary.split === null || summary.split.slices.every((slice) => slice.value === 0);
 
 /** Mining revenue per bucket in the chosen unit, one series named after the site. */
 export function revenueChart(

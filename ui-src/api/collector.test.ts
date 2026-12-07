@@ -67,12 +67,22 @@ function stubClient(
         return { metrics: { hashrate_rt: 100_000, power: 3000, status: "mining" } };
       }
       if (isRecord(channel) && channel.type === "list") {
+        // As MDK's worker answers it: addressed to a device, the list is that device only.
         calls.lists += 1;
         if (_device === "ocean" || options.things === undefined)
           throw new Error("ERR_TELEMETRY_TYPE_UNKNOWN: list");
-        return { things: options.things };
+        return { things: options.things.filter((t) => isRecord(t) && t.id === _device) };
       }
       return options.pool ?? {};
+    },
+    // A worker-scoped query, no device addressed: the worker's whole list, by worker.
+    pullWorkerQuery: async (query: { workers: string[]; type: string }) => {
+      if (query.type !== "list") throw new Error(`ERR_UNEXPECTED_QUERY: ${query.type}`);
+      calls.lists += 1;
+      const workerId = query.workers[0] ?? "";
+      if (workerId !== "w1" || options.things === undefined)
+        return { workers: {}, errors: { [workerId]: "ERR_TELEMETRY_TYPE_UNKNOWN: list" } };
+      return { workers: { [workerId]: { things: options.things } } };
     },
   };
   return { client, calls };
@@ -147,6 +157,87 @@ describe("collector, worker cache", () => {
 
     await callOn(collector, "sampleNow");
     expect(latest(store)[0]).toMatchObject({ total: 2, hashrate_ths: 290 });
+  });
+
+  it("counts a miner its worker's list leaves out as offline, logs it once and marks /site degraded", async () => {
+    const things = [snapThing("d1", 290_000_000)];
+    const { client } = stubClient({ things });
+    const { store, collector, logs } = collectorFor(client, [unit("mu-1", ["w1"])], null, false);
+    const site = exportOf("plugin/controllers/site.js");
+    const setContext = exportOf("plugin/lib/context.js", "set");
+    const collectorOf = z.object({
+      collector: z.object({
+        status: z.string(),
+        lastError: z.string().nullable(),
+        missingDevices: z.number(),
+        warning: z.string().nullable(),
+      }),
+    });
+
+    await callOn(collector, "sampleNow");
+    await callOn(collector, "sampleNow");
+    expect(latest(store)[0]).toMatchObject({ total: 2, hashrate_ths: 290 });
+    expect(logs.filter((l) => l.includes("list left out") && l.endsWith("w1 1 2 d2")).length).toBe(
+      1,
+    );
+
+    setContext({
+      config: {
+        site: { name: "s", timezone: "UTC" },
+        miningUnits: [],
+        meters: [],
+        catalogue: parseCatalogue({ models: [] }),
+        sampleIntervalSec: 60,
+      },
+      store,
+      collector,
+    });
+    const degraded = collectorOf.parse(await site({})).collector;
+    expect(degraded).toMatchObject({ status: "degraded", lastError: null, missingDevices: 1 });
+    expect(degraded.warning).toContain("worker w1 left out 1 of 2 (d2)");
+
+    things.push(snapThing("d2", 300_000_000));
+    await callOn(collector, "sampleNow");
+    expect(logs.filter((l) => l.includes("lists all its devices again")).length).toBe(1);
+    expect(collectorOf.parse(await site({})).collector).toMatchObject({
+      status: "ok",
+      missingDevices: 0,
+      warning: null,
+    });
+
+    // A failed sample is an error, not a degraded one: the last sample's missing devices are cleared.
+    things.pop();
+    await callOn(collector, "sampleNow");
+    expect(collectorOf.parse(await site({})).collector).toMatchObject({ status: "degraded" });
+    const getStatus = client.getStatus;
+    client.getStatus = async () => {
+      throw new Error("ERR_MDK_CLIENT_UNAVAILABLE: CHANNEL_DESTROYED");
+    };
+    await callOn(collector, "sampleNow");
+    expect(collectorOf.parse(await site({})).collector).toMatchObject({
+      status: "error",
+      missingDevices: 0,
+      warning: null,
+    });
+    client.getStatus = getStatus;
+  });
+
+  it("does not say a worker lists all its devices again when it stops serving a list", async () => {
+    const things = [snapThing("d1", 290_000_000)];
+    const { client } = stubClient({ things });
+    const { collector, logs } = collectorFor(client, [unit("mu-1", ["w1"])], null, false);
+
+    await callOn(collector, "sampleNow");
+    expect(logs.some((l) => l.includes("list left out"))).toBe(true);
+
+    const pullWorkerQuery = client.pullWorkerQuery;
+    client.pullWorkerQuery = async () => {
+      throw new Error("ERR_TIMEOUT");
+    };
+    await callOn(collector, "sampleNow");
+    expect(logs.some((l) => l.includes("lists all its devices again"))).toBe(false);
+    expect(logs.some((l) => l.includes("serves no cached readings"))).toBe(true);
+    client.pullWorkerQuery = pullWorkerQuery;
   });
 
   it("leaves a worker without a cache offline unless liveFallback is on, and says so once", async () => {
@@ -262,5 +353,41 @@ describe("collector, live fallback", () => {
     const sources = isRecord(state) ? state.sources : undefined;
     expect(isRecord(sources) && sources.pool).toBe(false);
     expect(logs.some((l) => l.includes("ERR_POOL_NO_RESPONSE"))).toBe(true);
+  });
+
+  it("keeps a wired pool's sync error until it answers again", async () => {
+    const { client } = stubClient({ pool: { value: [] } });
+    const pull = client.pullTelemetry;
+    let failing = true;
+    client.pullTelemetry = async (device: string, channel: unknown) => {
+      if (device === "ocean" && failing)
+        throw new Error("ERR_MDK_CLIENT_UNAVAILABLE: CHANNEL_DESTROYED");
+      return pull(device, channel);
+    };
+    const { collector } = collectorFor(client, [unit("mu-1", ["w1"])], { device: "ocean" });
+    const state = isRecord(collector) && isRecord(collector.state) ? collector.state : {};
+    const errors = () => (isRecord(state.sourceErrors) ? state.sourceErrors : {});
+
+    await callOn(collector, "sampleNow");
+    await callOn(collector, "settled");
+    expect(errors().pool).toBe("ERR_MDK_CLIENT_UNAVAILABLE: CHANNEL_DESTROYED");
+    expect(errors().market).toBeNull();
+
+    failing = false;
+    // Due now rather than after the retry delay.
+    state.lastSyncAt = 0;
+    await callOn(collector, "sampleNow");
+    await callOn(collector, "settled");
+    expect(errors().pool).toBeNull();
+  });
+
+  it("reports no sync error for a pool whose worker isn't discovered: that is unwired", async () => {
+    const { client } = stubClient();
+    const { collector } = collectorFor(client, [unit("mu-1", ["w1"])], { device: "absent" });
+
+    await callOn(collector, "sampleNow");
+    await callOn(collector, "settled");
+    const state = isRecord(collector) && isRecord(collector.state) ? collector.state : {};
+    expect(state.sourceErrors).toEqual({ pool: null, market: null });
   });
 });

@@ -1,10 +1,12 @@
 // Hash Balance: the site's revenue and cost per PH/s per day beside the
 // network's hashprice. All three share one unit, $/PH/s/day (or BTC/PH/s/day),
 // so they land in the same order of magnitude.
+import { BTC_SATS, UNITS } from "@tetherto/mdk-react-devkit";
+
 import type { FinancialBucket, FinancialFigures, FinancialsReport } from "../../api/contract";
 import type { ChartView } from "../../lib/chart-view";
 import { COLORS } from "../../lib/colors";
-import { formatWith, MONEY_UNITS, SATS_PER_BTC } from "../../lib/format";
+import { formatWith } from "../../lib/format";
 import type { Currency, SeriesSpec, Tile } from "./financials-shape";
 import { digitsFor, financialChart } from "./financials-shape";
 
@@ -20,7 +22,7 @@ type Figures = Pick<
   | "networkHashpriceBtcPerPhsDay"
 >;
 
-const fromSats = (v: number | null): number | null => (v === null ? null : v / SATS_PER_BTC);
+const fromSats = (v: number | null): number | null => (v === null ? null : v / BTC_SATS);
 
 /** Hash revenue, hash cost and network hashprice of a bucket or the period, in `currency`. */
 export const hashFigures = (f: Figures, currency: Currency) =>
@@ -37,7 +39,7 @@ export const hashFigures = (f: Figures, currency: Currency) =>
       };
 
 export const hashUnit = (currency: Currency): string =>
-  currency === "USD" ? MONEY_UNITS.USD_PER_PHS_DAY : MONEY_UNITS.BTC_PER_PHS_DAY;
+  currency === "USD" ? UNITS.USD_PER_PH_S_DAY : UNITS.BTC_PER_PH_S_DAY;
 
 export type HashBalance = {
   revenueTiles: Tile[];
@@ -82,7 +84,7 @@ export function toHashBalance(
     siteRevenue: financialChart(report, unit, [
       { label: "Site Hash Revenue", color: COLORS.hashRevenue, read: read("revenue") },
     ]),
-    networkHashrate: financialChart(report, "EH/s", [
+    networkHashrate: financialChart(report, UNITS.HASHRATE_EH_S, [
       {
         label: "Network Hashrate",
         color: COLORS.price,

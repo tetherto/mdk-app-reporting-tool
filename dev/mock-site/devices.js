@@ -1,36 +1,39 @@
 "use strict";
 
-// The mock site's hardware: one mock device server per miner and meter and a
-// mock Ocean pool API, kept in step with the simulation, plus the MDK worker
-// `mdk run` cannot host.
+// The mock site's hardware: one mock device server per miner and meter, a
+// mock Ocean pool API and a mock market API, kept in step with the simulation,
+// plus the MDK worker `mdk run` cannot host.
 //
-// Miners and the pool are reached by the public Antminer, Whatsminer and Ocean
-// workers that `mdk run` hosts from mdk.yaml; this process only plays the
+// Miners and the pool are reached by the public SealMiner, Antminer, Whatsminer
+// and Ocean workers that `mdk run` hosts from mdk.yaml; this process only plays the
 // devices, using the mock servers those packages ship. MDK's SATEC meter worker
-// predates the contract-first runtime `mdk run` hosts, so it is booted here
-// with its own boot function (startSatecWorker), as MDK's run-a-site tutorial
-// and examples/mvp-site do, and registers with the Kernel through the project's
-// local discovery dir. It isn't on npm: `npm run setup` fetches it from the
-// MDK release into dev/.mdk-satec.
+// isn't on npm, so `mdk run` can't resolve it by package name: `npm run setup`
+// puts it in dev/.mdk-satec, and it is hosted here on WorkerRuntimeV2, and
+// registers with the Kernel through the project's local discovery dir. It joins
+// the stack's private DHT (fleet.json's `dht`, mdk.yaml's spec.network.dht)
+// itself, since only what `mdk run` hosts reads mdk.yaml.
 //
 // Every minute each mock is set to what sim.js says the device is doing, so the
-// live telemetry agrees with the history seed.js backfills.
+// live telemetry agrees with the history seed.js backfills. Which mock plays a
+// unit's miners, and how its state is written, is in drivers.js.
 //
-// `npm run dev:stack` runs it next to `mdk run --dir dev`.
+// `npm run dev:stack` runs it next to `mdk run --dir dev`, or with a stack's
+// flag (stacks.js) next to that stack's `mdk run`.
 
 const fs = require("fs");
 const path = require("path");
 const { once } = require("events");
 const sim = require("./sim");
 const { HOST, OCEAN_ACCOUNT, fleet, minerDevices, meterDevices } = require("./layout");
+const { stackFromArgs } = require("./stacks");
 
 const DEV = path.join(__dirname, "..");
 const SATEC_ROOT = path.join(DEV, ".mdk-satec");
 if (!fs.existsSync(path.join(SATEC_ROOT, "node_modules")))
   throw new Error("ERR_SATEC_MISSING: run `npm run setup` first");
 
-// The dirs `mdk run --dir dev` discovers workers and publishes the Kernel's key in.
-const MDK_DIR = path.join(DEV, ".mdk");
+// The dirs the stack's `mdk run` discovers workers and publishes the Kernel's key in.
+const MDK_DIR = path.join(DEV, stackFromArgs(process.argv.slice(2)).dir, ".mdk");
 const WORKER_KEYS_DIR = path.join(MDK_DIR, "keys");
 const TRUSTED_KEYS_DIR = path.join(MDK_DIR, "trusted-keys");
 const KERNEL_KEY_WAIT_MS = 120 * 1000;
@@ -39,76 +42,30 @@ const DAY = sim.DAY;
 
 const satecDir = path.join(SATEC_ROOT, "backend/workers/power-meter/satec");
 const satecMock = require(path.join(satecDir, "mock/server"));
-const { startSatecWorker } = require(satecDir);
+// The runtime from the same MDK tree as the worker it hosts.
+const { WorkerRuntimeV2 } = require(path.join(SATEC_ROOT, "node_modules/@tetherto/mdk-worker"));
 const { POWER_MULTIPLIER, ENG_LO, RAW_HI } = require(path.join(satecDir, "lib/utils/constants"));
 const oceanMock = require("ocean-mdk-worker/mock/server");
 const discovery = require("@tetherto/mdk-core/lib/local-discovery");
 
-const MOCKS = {
-  "antminer-mdk-worker": require("antminer-mdk-worker/mock/cgi-server"),
-  "whatsminer-mdk-worker": require("whatsminer-mdk-worker/mock/api-v3-server"),
-};
+const { MOCKS, APPLY, MOCK_OPTS } = require("./drivers");
+const { createMarketServer } = require("./market");
 
-// Antminer firmware work modes (bitmain-work-mode).
-const ANTMINER_MODE = { normal: 0, sleep: 1, high: 2, low: 3 };
 const SATEC_POWER_REGISTER = 276;
 // The Ocean mock pays each account 98% (pool fee) of 0.1% (its share) of a block.
-const OCEAN_POOL_FEE = 0.02;
+const OCEAN_POOL_FEE = sim.POOL_FEE;
 const OCEAN_MOCK_NET_SHARE = (1 - OCEAN_POOL_FEE) * 0.001;
 // The Ocean mock's earnings routes, whose fee restateFee fixes.
 const OCEAN_EARNPAY_ROUTE = "/v1/earnpay/";
 
 // --- miners -----------------------------------------------------------------
 
-function applyAntminer(state, s) {
-  const ghs = s.hashrateThs * 1000;
-  for (const block of [state.summary, state.stats]) {
-    block.rate_5s = ghs;
-    block.rate_30m = ghs;
-    block.rate_avg = ghs;
-  }
-  state.stats.watt = s.powerW;
-  state.stats["miner-mode"] =
-    s.status === "sleeping" ? ANTMINER_MODE.sleep : ANTMINER_MODE[s.powerMode || "normal"];
-  state.warnings =
-    s.status === "error"
-      ? [{ code: "R:1", cause: "Simulated fault", suggestion: "None: mock site" }]
-      : [];
-}
-
-function applyWhatsminer(state, s) {
-  const summary = state.summary;
-  for (const key of ["hash-average", "hash-1min", "hash-15min", "hash-realtime"])
-    summary[key] = s.hashrateThs;
-  summary["power-realtime"] = s.powerW;
-  summary["power-5min"] = s.powerW;
-  state.setting["power-mode"] = s.powerMode || "normal";
-  state.deviceInfo["error-code"] = s.status === "error" ? [{ 2010: "Simulated fault" }] : [];
-}
-
-const APPLY = { "antminer-mdk-worker": applyAntminer, "whatsminer-mdk-worker": applyWhatsminer };
-
-// The Whatsminer mock merges its default state shallowly, so without copies
-// every mock would share (and overwrite) one summary and one setting.
-const ownState = {
-  "antminer-mdk-worker": () => undefined,
-  "whatsminer-mdk-worker": () => {
-    const { DEFAULT_STATE } = MOCKS["whatsminer-mdk-worker"];
-    return {
-      summary: structuredClone(DEFAULT_STATE.summary),
-      setting: { ...DEFAULT_STATE.setting },
-    };
-  },
-};
-
 async function startMiner(device) {
   const { unit, opts } = device;
   const mock = MOCKS[unit.package].createServer({
     host: HOST,
     port: opts.port,
-    username: opts.username,
-    password: opts.password,
-    state: ownState[unit.package](),
+    ...MOCK_OPTS[unit.package](opts),
   });
   await mock.ready;
   return { device, mock, listening: true };
@@ -234,22 +191,26 @@ const kernelKeys = async () => [
   await discovery.waitForKernelKey(TRUSTED_KEYS_DIR, { timeoutMs: KERNEL_KEY_WAIT_MS }),
 ];
 
+// The SATEC worker is a contract-first plugin since MDK 0.14 (mdk-contract.json
+// + src/), hosted by WorkerRuntimeV2 as its README shows. Each device's config
+// is its Modbus address, port and unit id. It joins the bootstrap `mdk run`
+// starts for spec.network.dht, as every component `mdk run` hosts does.
 async function startMeterWorker(meters) {
   const workerId = fleet.meterWorker;
-  const handle = await startSatecWorker({
+  const runtime = new WorkerRuntimeV2(satecDir, {
     workerId,
-    model: "pm180",
     storeDir: path.join(MDK_DIR, "workers", workerId),
-    // Every mock meter listens on 127.0.0.1, on its own port.
-    conf: { allowDuplicateIPs: true },
     allowedKeys: await kernelKeys(),
-    seedDevices: meters.map((m) => ({
-      id: m.device.id,
+    bootstrap: [`${fleet.dht.host}:${fleet.dht.port}`],
+    dhtHost: fleet.dht.host,
+    devices: meters.map((m) => ({
+      deviceId: m.device.id,
+      config: m.device.opts,
       info: { serialNum: m.device.id },
-      opts: m.device.opts,
     })),
   });
-  return register(workerId, handle);
+  await runtime.start();
+  return register(workerId, { runtime, stop: () => runtime.stop() });
 }
 
 // --- process ----------------------------------------------------------------
@@ -261,6 +222,7 @@ async function main() {
     miners: [],
     meters: [],
     poolMock: null,
+    marketMock: null,
     workers: [],
   };
   let stopping = false;
@@ -273,6 +235,7 @@ async function main() {
     for (const m of up.miners) if (m.listening) m.mock.server.close();
     for (const m of up.meters) m.mock.exit();
     if (up.poolMock) await up.poolMock.stop();
+    if (up.marketMock) await up.marketMock.close();
     process.exit(0);
   };
   process.on("SIGINT", stop);
@@ -282,6 +245,10 @@ async function main() {
   up.miners = await Promise.all(minerDevices().map(startMiner));
   up.meters = await Promise.all(meterDevices().map((d) => startMeter(d, now)));
   up.poolMock = await startPoolMock(now);
+  if (!fleet.marketLive) {
+    up.marketMock = createMarketServer();
+    await up.marketMock.listen({ host: HOST, port: fleet.marketMockPort });
+  }
   const tick = () => {
     const ts = Date.now();
     for (const m of up.miners) updateMiner(m, ts);
@@ -291,7 +258,8 @@ async function main() {
   tick();
   up.timers.push(setInterval(tick, TICK_MS));
   console.log(
-    `Mock devices up: ${up.miners.length} miners, ${up.meters.length} meters, Ocean pool API on :${fleet.poolMockPort}`,
+    `Mock devices up: ${up.miners.length} miners, ${up.meters.length} meters, Ocean pool API on :${fleet.poolMockPort}` +
+      (fleet.marketLive ? ", live market data" : `, market API on :${fleet.marketMockPort}`),
   );
 
   up.workers.push(await startMeterWorker(up.meters));
@@ -305,4 +273,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { applyAntminer, applyWhatsminer, oceanBlocks };
+module.exports = { oceanBlocks };

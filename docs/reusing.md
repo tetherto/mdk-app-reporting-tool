@@ -17,20 +17,17 @@ The app is Apache-2.0. Copy files rather than importing from this package, which
 
 ## UI building blocks
 
-| Part                               | File                                                                           | Needs                                                     |
-| ---------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| `getParsed`, `putParsed`           | [api/request.ts](../ui-src/api/request.ts)                                     | `mdkFetch`, zod                                           |
-| `useParsedQuery`                   | [lib/use-parsed-query.ts](../ui-src/lib/use-parsed-query.ts)                   | `getParsed`, react-adapter's `useQuery` and `toQueryView` |
-| `useShaped`                        | [lib/view.ts](../ui-src/lib/view.ts)                                           | react-adapter's `QueryView`                               |
-| `ChartView`, `ChartSeries`         | [lib/chart-view.ts](../ui-src/lib/chart-view.ts)                               | nothing                                                   |
-| Number, unit and bucket formatting | [lib/format.ts](../ui-src/lib/format.ts)                                       | devkit units                                              |
-| Series colours                     | [lib/colors.ts](../ui-src/lib/colors.ts)                                       | devkit palettes                                           |
-| `useMinute`                        | [lib/use-minute.ts](../ui-src/lib/use-minute.ts)                               | nothing                                                   |
-| `SiteGate`, `withSite`             | [features/site/site-gate.tsx](../ui-src/features/site/site-gate.tsx)           | a `/site` route and its schema                            |
-| `SnapshotBar`                      | [features/miners/snapshot-bar.tsx](../ui-src/features/miners/snapshot-bar.tsx) | a refreshable snapshot route                              |
-| Page frame, charts, widgets, tiles | [components/](../ui-src/components/README.md)                                  | see that README                                           |
+| Part                               | File                                                                           | Needs                                                             |
+| ---------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `useParsedQuery`                   | [lib/use-parsed-query.ts](../ui-src/lib/use-parsed-query.ts)                   | react-adapter's `useQueryView`, zod                               |
+| `ChartView`, `ChartSeries`         | [lib/chart-view.ts](../ui-src/lib/chart-view.ts)                               | nothing                                                           |
+| Number, unit and bucket formatting | [lib/format.ts](../ui-src/lib/format.ts)                                       | devkit units                                                      |
+| Series colours                     | [lib/colors.ts](../ui-src/lib/colors.ts)                                       | devkit palettes                                                   |
+| `SiteGate`, `withSite`             | [features/site/site-gate.tsx](../ui-src/features/site/site-gate.tsx)           | react-adapter's `createQueryGate`, a `/site` route and its schema |
+| `SnapshotBar`                      | [features/miners/snapshot-bar.tsx](../ui-src/features/miners/snapshot-bar.tsx) | a refreshable snapshot route                                      |
+| Page frame, charts, widgets, tiles | [components/](../ui-src/components/README.md)                                  | see that README                                                   |
 
-Together they give a page the same pipeline: `getParsed` checks the body against the contract, `useParsedQuery` turns it into a `loading | error | ready` view, `useShaped` maps it to what a component renders (often a `ChartView`), and `Widget` shows each state. Any of the features is a worked example; [features/site-figures/](../ui-src/features/site-figures/README.md) is the smallest.
+Together with MDK they give a page the same pipeline: `useParsedQuery` reads a route through MDK's `useQueryView`, checks the body against the contract and turns it into a `loading | error | ready` view, MDK's `useMappedView` maps it to what a component renders (often a `ChartView`), and `Widget` shows each state. Writes use foundation's `mdkFetchParsed` with the same schema. Any of the features is a worked example; [features/site-figures/](../ui-src/features/site-figures/README.md) is the smallest.
 
 ## Plugin
 

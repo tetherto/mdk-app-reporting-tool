@@ -1,6 +1,6 @@
 import type { PeriodState } from "@tetherto/mdk-react-adapter";
 import type { DataTableColumnDef } from "@tetherto/mdk-react-devkit";
-import { DataTable, ExportButton } from "@tetherto/mdk-react-devkit";
+import { DataTable, ExportButton, Typography } from "@tetherto/mdk-react-devkit";
 import { useMemo, useState } from "react";
 
 import { TimeChart } from "../../components/time-chart";
@@ -46,7 +46,9 @@ export const ConsumptionPanel = ({ period }: { period: PeriodState }) => {
   const state = widgetState(view, isEmpty);
   return (
     <>
-      <p className="reporting-note">Energy per power meter, in MWh.</p>
+      <Typography variant="secondary" color="muted">
+        Energy per power meter, in MWh.
+      </Typography>
       <Widget
         title="Energy per Meter"
         state={state}
@@ -67,7 +69,6 @@ export const ConsumptionPanel = ({ period }: { period: PeriodState }) => {
             data={table.rows}
             columns={columns}
             getRowId={(r) => String(r.ts)}
-            enablePagination
             pagination={page}
             onPaginationChange={setPage}
           />

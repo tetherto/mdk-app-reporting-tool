@@ -1,5 +1,5 @@
 import { usePeriod } from "@tetherto/mdk-react-adapter";
-import { PeriodControl } from "@tetherto/mdk-react-devkit";
+import { PeriodControl, SegmentedControl } from "@tetherto/mdk-react-devkit";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 
@@ -7,14 +7,12 @@ import { Page } from "../../components/page";
 import { SetMonthlyCost } from "../../components/set-monthly-cost";
 import { Tiles } from "../../components/tiles";
 import { TimeChart } from "../../components/time-chart";
-import { CurrencyToggle } from "../../components/unit-toggles";
-import { ViewTabs } from "../../components/view-tabs";
 import { NotWired, Widget, widgetState } from "../../components/widget";
 import type { ChartView } from "../../lib/chart-view";
 import { formatNumber } from "../../lib/format";
 import { useSiteInfo } from "../site/site-gate";
 import type { Currency } from "./financials-shape";
-import { digitsFor, missingOf, withCostsMissing } from "./financials-shape";
+import { CURRENCIES, digitsFor, missingOf, withCostsMissing } from "./financials-shape";
 import type { HashBalance } from "./hash-balance-shape";
 import { useHashBalance } from "./use-financials";
 
@@ -40,7 +38,7 @@ export const HashBalancePage = () => {
   const periodCostsMissing = missingOf(["costs"], sources, data?.report);
   const digits = digitsFor(currency);
   const format = (v: number): string => formatNumber(v, digits);
-  const toggle = <CurrencyToggle value={currency} onChange={setCurrency} />;
+  const toggle = <SegmentedControl options={CURRENCIES} value={currency} onChange={setCurrency} />;
 
   return (
     <Page
@@ -48,7 +46,13 @@ export const HashBalancePage = () => {
       headerAction={<SetMonthlyCost />}
       actions={<PeriodControl state={period} timezone={site.timezone} />}
     >
-      <ViewTabs tabs={TABS} value={tab} onChange={setTab} />
+      <SegmentedControl
+        fullWidth
+        options={TABS}
+        value={tab}
+        onChange={setTab}
+        itemAriaLabel={(label) => `Show ${label}`}
+      />
       {tab === "revenue" ? (
         <>
           <Widget

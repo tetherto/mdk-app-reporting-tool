@@ -1,12 +1,11 @@
 import { usePeriod } from "@tetherto/mdk-react-adapter";
 import type { BitcoinUnit } from "@tetherto/mdk-react-devkit";
-import { PeriodControl } from "@tetherto/mdk-react-devkit";
+import { BitcoinUnitToggle, PeriodControl } from "@tetherto/mdk-react-devkit";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 
 import { Page } from "../../components/page";
 import { TimeChart } from "../../components/time-chart";
-import { BitcoinUnitField } from "../../components/unit-toggles";
 import { Widget, widgetState } from "../../components/widget";
 import { formatNumber } from "../../lib/format";
 import { useSiteInfo } from "../site/site-gate";
@@ -32,10 +31,9 @@ export const SubsidyFeePage = () => {
     <Page
       title="Subsidy / Fee"
       actions={
-        <>
-          <PeriodControl state={period} timezone={site.timezone} />
-          <BitcoinUnitField value={unit} onChange={setUnit} />
-        </>
+        <PeriodControl state={period} timezone={site.timezone}>
+          <BitcoinUnitToggle label="Bitcoin Unit" value={unit} onChange={setUnit} />
+        </PeriodControl>
       }
     >
       <Widget title="Subsidy / Fees" state={widgetState(view, splitEmpty, missing)}>

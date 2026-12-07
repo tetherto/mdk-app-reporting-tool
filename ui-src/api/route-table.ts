@@ -8,6 +8,8 @@
 import { z } from "zod";
 
 import {
+  COST_YEAR_MAX,
+  COST_YEAR_MIN,
   consumptionReportSchema,
   costYearSchema,
   costsUpdateSchema,
@@ -34,20 +36,36 @@ export type RouteDefinition = {
   /** What a successful answer is: the OpenAPI description of the `200` response. */
   answers: string;
   /**
-   * Error codes the route can return, besides Gateway validation errors, as
-   * `"<status>: <when>"`. The status is the one the plugin sets on the error
-   * (`err.statusCode`); a test raises each code and checks it.
+   * Error codes the route can return, besides Gateway validation errors. The
+   * status is the one the plugin sets on the error (`err.statusCode`); a test
+   * raises each code and checks it.
    */
-  errors?: Record<string, string>;
+  errors?: Record<string, RouteError>;
+};
+
+/** One error code a route declares: its status, when it fires, and what the caller does about it. */
+export type RouteError = {
+  status: number;
+  when: string;
+  fix: string;
 };
 
 /** Every route reads the app's store, which main.js opens before the routes serve. */
-const NOT_READY = { ERR_APP_NOT_READY: "503: the app's store is not open yet" };
+const NOT_READY: Record<string, RouteError> = {
+  ERR_APP_NOT_READY: {
+    status: 503,
+    when: "the app's store is not open yet",
+    fix: "Retry in a few seconds: the app opens its store as the Gateway loads it",
+  },
+};
 
-const RANGE_ERRORS = {
+const RANGE_ERRORS: Record<string, RouteError> = {
   ...NOT_READY,
-  ERR_BAD_RANGE:
-    "400: `start` is not before `end`, or the range is too long for the granularity (hour: 93 days, others: 3 years)",
+  ERR_BAD_RANGE: {
+    status: 400,
+    when: "`start` is not before `end`, or the range is too long for the granularity (hour: 93 days, others: 3 years)",
+    fix: "Send a `start` before `end`, and shorten the range or ask for a coarser `granularity`",
+  },
 };
 
 const granularity = granularitySchema.optional().describe("Bucket size in the site's timezone");
@@ -58,15 +76,22 @@ const rangeQuery = z.object({
   granularity,
 });
 
-const COST_YEAR_ERRORS = {
+const COST_YEAR_ERRORS: Record<string, RouteError> = {
   ...NOT_READY,
-  ERR_BAD_COSTS: "400: `year` is outside the years Cost Input covers",
+  ERR_BAD_COSTS: {
+    status: 400,
+    when: "`year` is outside the years Cost Input covers",
+    fix: `Ask for a year from ${COST_YEAR_MIN} to ${COST_YEAR_MAX}, or leave \`year\` out for this year`,
+  },
 };
 
-const COSTS_ERRORS = {
+const COSTS_ERRORS: Record<string, RouteError> = {
   ...NOT_READY,
-  ERR_BAD_COSTS:
-    "400: `year` is missing or outside the years Cost Input covers, `months` is empty, a month is outside 1 to 12 or appears twice, or a cost is not a non-negative number or null",
+  ERR_BAD_COSTS: {
+    status: 400,
+    when: "`year` is missing or outside the years Cost Input covers, `months` is empty, a month is outside 1 to 12 or appears twice, or a cost is not a non-negative number or null",
+    fix: `Send a \`year\` from ${COST_YEAR_MIN} to ${COST_YEAR_MAX} and at least one month, each from 1 to 12 and only once, with each cost a non-negative number or null`,
+  },
 };
 
 export const ROUTE_TABLE: RouteDefinition[] = [
@@ -261,25 +286,15 @@ const ERROR_BODY = {
   },
 };
 
-/** `"<status>: <when>"` as its parts; a malformed entry fails generation. */
-export const parseError = (code: string, entry: string): { status: number; when: string } => {
-  const match = /^([45]\d\d): (.+)$/s.exec(entry);
-  const [, status, when] = match ?? [];
-  if (status === undefined || when === undefined)
-    throw new Error(`${code}: expected "<status>: <when>", got "${entry}"`);
-  return { status: Number(status), when };
-};
-
 /**
  * One OpenAPI response per error status, each naming its codes in
  * `x-mdk-errors`: the shape the MDK schema and the Gateway's own routes use.
  */
-const errorResponses = (errors: Record<string, string>) => {
-  const byStatus = new Map<number, { code: string; description: string }[]>();
-  for (const [code, entry] of Object.entries(errors)) {
-    const { status, when } = parseError(code, entry);
+const errorResponses = (errors: Record<string, RouteError>) => {
+  const byStatus = new Map<number, { code: string; description: string; fix: string }[]>();
+  for (const [code, { status, when, fix }] of Object.entries(errors)) {
     const codes = byStatus.get(status) ?? [];
-    codes.push({ code, description: when });
+    codes.push({ code, description: when, fix });
     byStatus.set(status, codes);
   }
   const out: Record<string, unknown> = {};

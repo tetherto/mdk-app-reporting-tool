@@ -2,9 +2,11 @@ import { usePeriod } from "@tetherto/mdk-react-adapter";
 import type { BitcoinUnit } from "@tetherto/mdk-react-devkit";
 import {
   BITCOIN_UNITS,
-  CurrencyToggler,
+  BitcoinUnitToggle,
   DoughnutChart,
+  isBitcoinUnit,
   PeriodControl,
+  SegmentedControl,
 } from "@tetherto/mdk-react-devkit";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
@@ -12,17 +14,16 @@ import { useSearchParams } from "react-router";
 import { Page } from "../../components/page";
 import { Tiles } from "../../components/tiles";
 import { TimeChart } from "../../components/time-chart";
-import { BitcoinUnitField } from "../../components/unit-toggles";
 import { Widget, widgetState } from "../../components/widget";
-import { formatBitcoin, formatNumber, isBitcoinUnit } from "../../lib/format";
+import { DONUT_MIN_SLICE_DEGREES } from "../../lib/chart-view";
+import { formatBitcoin, formatNumber } from "../../lib/format";
 import { useSiteInfo } from "../site/site-gate";
 import { missingOf } from "./financials-shape";
-import type { RevenueChartUnit, RevenueSummary, UsdChartUnit } from "./revenue-summary-shape";
-import { isUsdChartUnit, REVENUE_CHART_UNITS } from "./revenue-summary-shape";
+import type { RevenueChartUnit, UsdChartUnit } from "./revenue-summary-shape";
+import { isUsdChartUnit, REVENUE_CHART_UNITS, splitIsEmpty } from "./revenue-summary-shape";
 import { useRevenueSummary } from "./use-financials";
 
 const chartEmpty = (d: { chart: { empty: boolean } }): boolean => d.chart.empty;
-const splitEmpty = (d: RevenueSummary): boolean => d.split === null;
 
 export const RevenueSummaryPage = () => {
   const { site, sources } = useSiteInfo();
@@ -36,7 +37,7 @@ export const RevenueSummaryPage = () => {
     setUnit(u);
     setUsd(null);
   };
-  const onChartUnit = (v: string) => {
+  const onChartUnit = (v: RevenueChartUnit) => {
     if (isBitcoinUnit(v)) onUnit(v);
     else if (isUsdChartUnit(v)) setUsd(v);
   };
@@ -51,10 +52,9 @@ export const RevenueSummaryPage = () => {
     <Page
       title="Revenue Summary"
       actions={
-        <>
-          <PeriodControl state={period} timezone={site.timezone} />
-          <BitcoinUnitField value={unit} onChange={onUnit} />
-        </>
+        <PeriodControl state={period} timezone={site.timezone}>
+          <BitcoinUnitToggle label="Bitcoin Unit" value={unit} onChange={onUnit} />
+        </PeriodControl>
       }
     >
       {data === undefined ? null : <Tiles columns={3} tiles={data.totals} />}
@@ -62,8 +62,8 @@ export const RevenueSummaryPage = () => {
         title="Mining Revenue"
         state={widgetState(view, chartEmpty, poolMissing)}
         headerAction={
-          <CurrencyToggler
-            currencies={REVENUE_CHART_UNITS.map((u) => ({ value: u.value, label: u.label }))}
+          <SegmentedControl
+            options={REVENUE_CHART_UNITS}
             value={chartUnit}
             onChange={onChartUnit}
           />
@@ -74,13 +74,14 @@ export const RevenueSummaryPage = () => {
         )}
       </Widget>
       <div className="reporting-split">
-        <Widget title="Subsidy / Fees" state={widgetState(view, splitEmpty, splitMissing)}>
+        <Widget title="Subsidy / Fees" state={widgetState(view, splitIsEmpty, splitMissing)}>
           {data?.split == null ? null : (
-            // A 1px gap, not the devkit's 4px: the border is drawn over each
-            // slice, and covered a small one (fees at 0.5% of revenue) whole.
+            // Fees can be 0.5% of revenue: drawn at a minimum angle, with a
+            // 1px gap rather than the devkit's 4px, as the border is drawn over each slice.
             <DoughnutChart
               data={data.split.slices}
               borderWidth={1}
+              minSliceAngle={DONUT_MIN_SLICE_DEGREES}
               legendPosition="bottom"
               formatValue={(btc: number) => formatBitcoin(btc, data.split?.unit ?? unit)}
             />

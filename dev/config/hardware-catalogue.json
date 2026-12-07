@@ -1,6 +1,15 @@
 {
   "models": [
     {
+      "id": "bitdeer-sealminer-a3-air",
+      "vendor": "Bitdeer",
+      "model": "SEALMINER A3 Pro Air",
+      "displayName": "SEALMINER A3 Pro Air",
+      "nominalHashrateThs": 290,
+      "nominalPowerW": 3625,
+      "aliases": ["A3 Air", "A3"]
+    },
+    {
       "id": "bitmain-antminer-s23",
       "vendor": "Bitmain",
       "model": "Antminer S23",

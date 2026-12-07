@@ -1,5 +1,7 @@
+import type { DataTableColumnDef } from "@tetherto/mdk-react-devkit";
 import {
   Button,
+  DataTable,
   ErrorCard,
   Input,
   Loader,
@@ -21,7 +23,7 @@ import {
   COST_FIELDS,
   isEdited,
   isRowValid,
-  MONTH_NAMES,
+  monthName,
   parseAmount,
   tidyAmount,
   toDraft,
@@ -75,8 +77,38 @@ const CostTable = ({ year, saved }: { year: number; saved: YearCosts }) => {
   const changes = useMemo(() => changesOf(year, saved, draft), [year, saved, draft]);
   const allValid = draft.every(isRowValid);
 
-  const setField = (month: number, field: CostField, text: string) =>
-    setDraft((rows) => rows.map((r) => (r.month === month ? { ...r, [field]: text } : r)));
+  // Once: a cell reads its row's current text, and setDraft never changes. Rows are keyed by
+  // month, so an input stays mounted, and keeps focus, as its row's text changes.
+  const columns = useMemo<Array<DataTableColumnDef<CostDraftRow>>>(() => {
+    const setField = (month: number, field: CostField, text: string) =>
+      setDraft((rows) => rows.map((r) => (r.month === month ? { ...r, [field]: text } : r)));
+    return [
+      {
+        id: "month",
+        header: "Month",
+        enableSorting: false,
+        cell: ({ row }) => monthName(row.original.month),
+      },
+      ...COST_FIELDS.map(({ key: field, header, label }): DataTableColumnDef<CostDraftRow> => ({
+        id: field,
+        header,
+        enableSorting: false,
+        cell: ({ row: { original: row } }) => (
+          <Input
+            inputMode="decimal"
+            prefix="$"
+            wrapperClassName="reporting-costs__input"
+            aria-label={`${monthName(row.month)} ${label} cost`}
+            aria-invalid={parseAmount(row[field]) === undefined}
+            value={row[field]}
+            placeholder="Cost in USD"
+            onChange={(e) => setField(row.month, field, e.target.value)}
+            onBlur={() => setField(row.month, field, tidyAmount(row[field]))}
+          />
+        ),
+      })),
+    ];
+  }, []);
 
   const edited = isEdited(saved, draft);
 
@@ -84,46 +116,25 @@ const CostTable = ({ year, saved }: { year: number; saved: YearCosts }) => {
     <>
       {/* Scrolls sideways rather than squeezing its columns on a narrow page. */}
       <div className="reporting-costs__scroll">
-        <table className="reporting-costs">
-          <thead>
-            <tr>
-              <th>Month</th>
-              {COST_FIELDS.map((f) => (
-                <th key={f.key}>{f.header}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {draft.map((row) => (
-              <tr key={row.month}>
-                <td>{MONTH_NAMES[row.month - 1]}</td>
-                {COST_FIELDS.map(({ key: field, label }) => (
-                  <td key={field}>
-                    <Input
-                      inputMode="decimal"
-                      prefix="$"
-                      wrapperClassName="reporting-costs__input"
-                      aria-label={`${MONTH_NAMES[row.month - 1]} ${label} cost`}
-                      aria-invalid={parseAmount(row[field]) === undefined}
-                      value={row[field]}
-                      placeholder="Cost in USD"
-                      onChange={(e) => setField(row.month, field, e.target.value)}
-                      onBlur={() => setField(row.month, field, tidyAmount(row[field]))}
-                    />
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <DataTable<CostDraftRow>
+          data={draft}
+          columns={columns}
+          getRowId={(r) => String(r.month)}
+          enablePagination={false}
+          bordered
+        />
       </div>
       <div className="reporting-costs__footer">
         {allValid ? null : (
-          <span className="reporting-snapshot__error">
+          <Typography variant="secondary" size="xs" color="error" className="reporting-error">
             Enter amounts as non-negative numbers, or leave them blank.
-          </span>
+          </Typography>
         )}
-        {error === null ? null : <span className="reporting-snapshot__error">{error}</span>}
+        {error === null ? null : (
+          <Typography variant="secondary" size="xs" color="error" className="reporting-error">
+            {error}
+          </Typography>
+        )}
         {edited ? (
           <Button variant="secondary" disabled={saving} onClick={() => setDraft(toDraft(saved))}>
             Discard changes

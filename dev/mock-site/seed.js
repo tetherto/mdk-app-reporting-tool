@@ -9,11 +9,22 @@
 // hours before. Later runs: only the gap since the last stored sample, so a
 // restart leaves no hole.
 //
+// Pool payouts are seeded too, over the whole history: the Ocean worker keeps
+// only the earnings it has fetched since it started, so the collector's own
+// backfill finds one day. Each is stored as the collector stores what the pool
+// reports (net amount, the pool's fee, no subsidy / fee split) under the same
+// id, so the live pool's re-reads replace them rather than add to them.
+//
 // It also enters example costs on Cost Input, once, for every month of the
 // seeded history, so Cost Summary and the cost tabs render for every period
 // preset; they stay editable like any other entry.
+//
+// With a preset (presets.js; the dev/edge stack's seed-edge-cases.js names
+// one), the history also holds that preset's edges, placed before an anchor
+// the first seed records. A store keeps the preset it was first seeded with.
 
 const sim = require("./sim");
+const presets = require("./presets");
 const { eachMonth } = require("../../plugin/lib/time");
 
 const FINE_DAYS = 30;
@@ -21,11 +32,11 @@ const FINE_STEP = sim.HOUR;
 const COARSE_STEP = 3 * sim.HOUR;
 const MIN_INTERVAL = 60 * 1000;
 
-function* steps(from, to) {
+function* steps(from, to, coarseStep) {
   const fineFrom = to - FINE_DAYS * sim.DAY;
   let ts = from;
   while (ts < to) {
-    const step = ts < fineFrom ? COARSE_STEP : FINE_STEP;
+    const step = ts < fineFrom ? coarseStep : FINE_STEP;
     const interval = Math.min(step, to - ts);
     if (interval < MIN_INTERVAL) return;
     yield { ts, interval };
@@ -33,7 +44,11 @@ function* steps(from, to) {
   }
 }
 
-function sampleAt(ts, interval) {
+function sampleAt(ts, interval, edges) {
+  return sim.withPreset(edges, () => sampleWith(ts, interval, edges));
+}
+
+function sampleWith(ts, interval, edges) {
   // Each row stands for its interval; read the fleet halfway through it.
   const at = ts + interval / 2;
   const intervalS = Math.round(interval / 1000);
@@ -60,6 +75,7 @@ function sampleAt(ts, interval) {
     };
     for (const id of sim.minerIds(unit)) {
       const s = sim.minerState(id, unit.model, at);
+      if (s === null) continue;
       r.total += 1;
       r.powerW += s.powerW;
       if (s.status === "mining") {
@@ -70,10 +86,13 @@ function sampleAt(ts, interval) {
         r[s.status === "sleeping" ? "sleep" : s.status] += 1;
       }
     }
+    // A unit not commissioned yet has neither miners nor a meter.
+    if (r.total === 0) continue;
     minerRows.push(r);
     const meterW = sim.unitMeterW(r.powerW);
     unitMetersW.push(meterW);
-    meterRows.push({ ts, meter: unit.meter, intervalS, powerW: meterW });
+    if (edges === null || !presets.meterMissing(edges, unit.meter, at))
+      meterRows.push({ ts, meter: unit.meter, intervalS, powerW: meterW });
   }
   meterRows.push({
     ts,
@@ -86,8 +105,9 @@ function sampleAt(ts, interval) {
 
 /**
  * @param {{ store: object, config: { historyDays: number, miningUnits: Array<{ id: string }> } }} app
+ * @param {{ preset?: string, now?: number }} [options] `now` fixes the present, for tests
  */
-async function seed({ store, config }) {
+async function seed({ store, config }, { preset = "default", now = Date.now() } = {}) {
   const units = new Set(config.miningUnits.map((u) => u.id));
   const missing = sim.fleet.units.filter((u) => !units.has(u.worker));
   if (missing.length)
@@ -95,8 +115,20 @@ async function seed({ store, config }) {
       `ERR_SEED_UNITS: mining units ${missing.map((u) => u.worker).join(", ")} are not in the site config`,
     );
 
-  const now = Date.now();
   const last = store.getMeta("seed.lastTs");
+  // A store seeded before presets existed holds the mock site's history.
+  const seededAs = store.getMeta("seed.preset") ?? (last ? "default" : null);
+  if (seededAs !== null && seededAs !== preset)
+    throw new Error(
+      `ERR_SEED_PRESET_MISMATCH: the store holds the ${seededAs} history, not ${preset}: move the app's store aside to reseed`,
+    );
+  store.setMeta("seed.preset", preset);
+  let edges = null;
+  if (preset !== "default") {
+    const anchor = Number(store.getMeta("seed.anchor")) || presets.anchorFor(now);
+    store.setMeta("seed.anchor", anchor);
+    edges = presets.presetEdges(preset, anchor);
+  }
   const lastSample = store.lastMinerSampleTs();
   const historyStart = Math.floor((now - config.historyDays * sim.DAY) / COARSE_STEP) * COARSE_STEP;
   // Resume after whatever is newest: the seed's own end or a live sample.
@@ -116,8 +148,11 @@ async function seed({ store, config }) {
     minerRows = [];
     meterRows = [];
   };
-  for (const { ts, interval } of steps(from, to)) {
-    const sample = sampleAt(ts, interval);
+  // A preset's site keeps a timezone whose midnights are not on the three-hour
+  // grid; the app counts a sample on the day it starts, so seed it hourly.
+  for (const { ts, interval } of steps(from, to, edges === null ? COARSE_STEP : FINE_STEP)) {
+    if (edges !== null && presets.inSampleGap(edges, ts)) continue;
+    const sample = sampleAt(ts, interval, edges);
     minerRows.push(...sample.minerRows);
     meterRows.push(...sample.meterRows);
     samples += 1;
@@ -130,8 +165,50 @@ async function seed({ store, config }) {
   }
   flush();
   store.setMeta("seed.lastTs", to);
-  if (!store.hasCosts()) seedCosts(store, config.site.timezone, historyStart, now);
-  return { from: new Date(from).toISOString(), to: new Date(to).toISOString(), samples };
+  const payouts = seedPayouts(store, historyStart, to, edges);
+  if (!store.hasCosts()) seedCosts(store, config.site.timezone, historyStart, now, edges);
+  return {
+    from: new Date(from).toISOString(),
+    to: new Date(to).toISOString(),
+    samples,
+    payouts,
+  };
+}
+
+// The fee Ocean reports for an account: its own, on top of the net it paid
+// (devices.js restates the mock's fee the same way).
+const poolFee = (btc) => Math.round(((btc * sim.POOL_FEE) / (1 - sim.POOL_FEE)) * 1e8) / 1e8;
+
+/**
+ * The payouts in [from, to] as the collector stores what the pool reports
+ * (net amount, the pool's fee, no subsidy / fee split), under a preset's edges.
+ */
+function seededPayouts(from, to, edges) {
+  return sim
+    .withPreset(edges, () => sim.payouts(from, to))
+    .map((p) => ({
+      id: p.id,
+      ts: p.ts,
+      amountBtc: p.amountBtc,
+      subsidyBtc: null,
+      feeBtc: null,
+      poolFeeBtc: poolFee(p.amountBtc),
+    }))
+    .map((p) => (edges === null ? p : presets.edgePayout(edges, p)))
+    .filter((p) => p !== null);
+}
+
+/**
+ * The simulation's payouts from where the last seed left off (or the start of
+ * the history) to `to`. Tracked apart from the samples, so a store seeded
+ * before payouts were gets its whole history once.
+ */
+function seedPayouts(store, historyStart, to, edges) {
+  const from = Math.max(historyStart, Number(store.getMeta("seed.payoutsTs")) || 0);
+  const rows = seededPayouts(from, to, edges);
+  store.writePayouts(rows);
+  store.setMeta("seed.payoutsTs", to);
+  return rows.length;
 }
 
 // Example rates: energy at a typical hosting tariff, operations as a share of it.
@@ -139,7 +216,7 @@ const ENERGY_USD_PER_MWH = 45;
 const OPERATIONS_USD_PER_MWH = 12;
 
 /** Each month from `from` to now: its simulated energy at the example rates. */
-function seedCosts(store, timezone, from, now) {
+function seedCosts(store, timezone, from, now, edges) {
   const rows = [];
   for (const { year, month, start, end } of eachMonth(from, now, timezone)) {
     const samples = store.minerSamples(start, Math.min(end, now));
@@ -158,7 +235,9 @@ function seedCosts(store, timezone, from, now) {
       operationsUsd: round100(mwh * OPERATIONS_USD_PER_MWH),
     });
   }
-  store.writeCosts(rows);
+  store.writeCosts(
+    edges === null ? rows : rows.map((r) => presets.edgeCost(edges, r)).filter((r) => r !== null),
+  );
 }
 
-module.exports = { seed };
+module.exports = { seed, sampleAt, seededPayouts };

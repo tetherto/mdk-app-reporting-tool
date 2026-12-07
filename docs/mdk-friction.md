@@ -1,27 +1,32 @@
 # MDK friction log
 
-Where building on MDK (npm `@tetherto/mdk-*` 0.13.0) needed a workaround, and what would remove it. Each entry names the workaround in this repo.
+Where building on MDK (`@tetherto/mdk-*` 0.15.0, from npm) needed a workaround, and what would remove it. Each entry names the workaround in this repo.
 
 ## Packaging
 
-- **The UI side and RBAC came later to npm than to `develop`.** npm 0.12.2 lacked the report helpers, sidebar sections, the shell fixes, RBAC with sign-in and the runtime's `config.mdkClient`, so the app took its UI packages and dashboard from an MDK `develop` checkout, ran without RBAC and built its own Kernel client.
-  - Fixed upstream: 0.13.0 ships them all. The app takes all of MDK from npm (bar SATEC, below), the checkout is gone, and `spec.rbac`, the dev users and `config.mdkClient` are back.
-- **The npm UI packages don't load in Node.** `@tetherto/mdk-ui-foundation` and `@tetherto/mdk-react-devkit` ship ESM whose `dist/index.js` imports directories (`export * from './primitives'`), which Node's ESM loader refuses (`ERR_UNSUPPORTED_DIR_IMPORT`). Bundlers resolve them, so the dashboard is fine, but a test runner that hands `node_modules` to Node fails to import them. With the old `file:` links Vitest compiled them itself and never hit it.
-  - Workaround: `ui-src/vitest.config.ts` inlines `@tetherto/mdk-*` (`server.deps.inline`), so Vite transforms them.
-  - Would remove it: full specifiers (`./primitives/index.js`) in the published `dist`.
+- **An unpublished MDK release can't be installed.** A `file:` link or a GitHub spec can't take a package out of the monorepo, and every MDK package pins its siblings, so the CLI alone needs ten of them. A standalone CLI can't scaffold the dashboard either: it fetches the template from the public `tetherto/mdk` tag, which doesn't exist before the release.
+  - Workaround: `npm run mdk:vendor` (`scripts/vendor-mdk.mjs`) commits `npm pack` tarballs of the release, the SATEC worker and the dashboard template to `vendor/mdk/`, and `npm run setup` scaffolds the dashboard from the vendored template. Its `scaffoldVendoredDashboard` re-implements the CLI's `finalizeShell`, so it drifts when the scaffold changes, and retries its install with `--legacy-peer-deps` past npm 11's `Cannot read properties of null (reading 'edgesOut')` crash.
+  - Would remove it: `mdk create dashboard --template <tarball>`.
 - **SATEC isn't published.** MDK's power-meter workers are only in the monorepo, and SATEC requires MDK core files by relative path.
-  - Workaround: `npm run setup` downloads the `tetherto/mdk` release tag that matches the installed CLI, extracts SATEC with the core packages it requires into `dev/.mdk-satec/`, and installs their dependencies (with dev dependencies: its mock's Modbus server is one).
+  - Workaround: `npm run setup` downloads the `tetherto/mdk` release tag that matches the installed CLI, and extracts SATEC with the core packages it requires into `dev/.mdk-satec/`, and installs their dependencies (with dev dependencies: its mock's Modbus server is one). While MDK is vendored (`vendor/mdk/`), it takes `vendor/mdk/mdk-satec.tgz` instead.
   - Would remove it: `@tetherto/mdk-worker-satec` on npm, or a v2 port.
 
 ## Workers
 
-- **`mdk run` can't host legacy workers.** SATEC, ABB, Schneider, F2Pool and Avalon are boot.js workers (`WorkerRuntime`, handlers read `ctx.device`). `mdk run` only hosts contract-first plugins on `WorkerRuntimeV2`, and `mdk.yaml` has no entry for a custom host process.
-  - Workaround: `dev/mock-site/devices.js` boots SATEC and publishes its key to `dev/.mdk/keys`. The pool runs on the public contract-first Ocean worker, which `mdk run` hosts.
-  - Would remove it: v2 ports of these workers, or a CLI host for boot.js workers.
+- **`mdk run` can't host SATEC.** Up to 0.13 it was a boot.js worker (`startSatecWorker`), and `mdk run` only hosts contract-first plugins. 0.14 ports it to a contract-first plugin (`mdk-contract.json` + `src/`) and drops `startSatecWorker`, but it still isn't on npm, so `mdk.yaml` can't name its package.
+  - Workaround: `dev/mock-site/devices.js` hosts SATEC on `WorkerRuntimeV2` from `dev/.mdk-satec` and publishes its key to `dev/.mdk/keys`. The pool runs on the public contract-first Ocean worker, which `mdk run` hosts.
+  - The port gives the worker a new identity, and the Kernel keeps the name bound to the old key ("the Kernel refused worker \"meters\""): after moving to 0.14, stop the stack, move `dev/.mdk/kernel` aside and add the dev users again.
+  - A worker hosted outside `mdk run` doesn't get the stack's `spec.network.dht`: it joins the public DHT unless told otherwise, so with the stack on a private bootstrap its devices never register. `devices.js` passes `bootstrap` and `dhtHost` from fleet.json's `dht`, the same block the generator writes to `spec.network.dht`. 0.14 adds `dhtFromProject(projectDir)` to `@tetherto/mdk-core`, reading what the Kernel's process writes to `.mdk/network.json`; `devices.js` still reads fleet.json, because it starts alongside the Kernel, before that file exists.
+  - Fixed upstream in part: 0.14's `mdk run` hosts any contract-first worker under `spec.workers`, but only one it can resolve as an installed package. A `file:` dependency on `dev/.mdk-satec` would break `npm ci` in CI, which doesn't fetch SATEC.
+  - Would remove it: SATEC on npm, so `mdk run` hosts it.
 - **Public miner workers can't use `config.mock: true`.** `antminer-mdk-worker` and `whatsminer-mdk-worker` ship their mocks as `mock/cgi-server.js` and `mock/api-v3-server.js`, but `mdk run` looks for `mock/server.js`.
-  - Workaround: `devices.js` starts the mocks itself.
+  - Fixed upstream: 0.14's `config.mock` also takes the path of a mock module file.
+  - Workaround, still needed: `devices.js` starts the mocks itself. It would anyway for `sealminer-mdk-worker`, whose mock is at the name `mdk run` expects: a mock the Kernel starts answers with canned data, and the mock site needs every device driven by the simulation.
+- **MDK's Canaan Avalon worker can't be installed.** `@tetherto/mdk-worker-avalon` is `private` and unpublished, and MDK's own [Run an Avalon Worker](https://github.com/tetherto/mdk-prv/blob/release/0.14.0/docs/guides/miners/run-avalon-worker.md) guide says the package "resolves only through the workspace of an MDK repository clone after `npm install` at its root: keep the project or script inside that clone". An app in its own repo can't, so the scope's fourth manufacturer has no worker to run on.
+  - Workaround: none that keeps the app outside the MDK repo. Mining Unit 4 doubles the Antminer model, so the mock site has three manufacturers, not four.
+  - Would remove it: the Avalon worker on npm, as the public vendor workers are on GitHub.
 - **The Ocean worker keeps only what it fetched since it started.** The public worker's `transactions` channel answers from memory, and it only fetches the previous day's earnings, so it has no history before it started and loses it on restart.
-  - Workaround: none in the app (the collector stores every payout it pulls). The mock site's history comes from `seed.js`.
+  - Workaround: none in the app (the collector stores every payout it pulls). On the mock site `seed.js` writes the whole history's payouts into the store, as the collector stores the pool's (same block ids, net amount, Ocean's fee, no split), so the live pool's re-reads replace them; until it did, a fresh stack had one payout in 400 days.
   - Would remove it: a backfill in the worker, or `transactions` answering a range from the pool's API.
 - **The Whatsminer mock shares state between instances.** `createServer` merges its default state shallowly, so every mock shares one `summary` and one `setting` object.
   - Workaround: `devices.js` passes each mock its own copies.
@@ -43,46 +48,29 @@ Where building on MDK (npm `@tetherto/mdk-*` 0.13.0) needed a workaround, and wh
 ## Kernel and client
 
 - **The Kernel silently rejects a re-bound device.** A device id stays bound to the worker that first registered it, across restarts. A new worker claiming it is rejected, but only in a debug log. The worker still starts, and pulls for that device answer an empty body.
-  - Workaround: documented in `docs/mock-site.md`, and the collector reports `ERR_POOL_NO_RESPONSE` and retries after a minute.
+  - Fixed upstream: 0.14.0 refuses it with `ERR_WORKER_DEVICE_CONFLICT` (or `ERR_WORKER_KEY_CONFLICT` for a re-keyed worker), and `mdk run` reports the refusal, naming the binding to release. The collector still retries a failed pool read after a minute.
 - **The Gateway coerces request bodies, and turns a nullable's `null` into `0`.** Routes are validated by Fastify's Ajv with its default `coerceTypes: "array"`. A nullable number written as `anyOf: [{ type: "number", … }, { type: "null" }]` (what `z.toJSONSchema` emits once the number has bounds) has `null` coerced to `0` by the first branch, so the body reaches the controller changed: a cleared Cost Input month was saved as $0.
   - Workaround: `collapseNullable` in `ui-src/api/route-table.ts` writes each such anyOf as `type: ["number", "null"]`, which Ajv leaves alone; `route-table.test.ts` keeps request bodies free of them.
-  - Would remove it: the Gateway validating without type coercion (bodies are JSON, already typed), or documenting the trap for route authors.
-- **An unreachable worker answers `{}`, not an error.** `pullTelemetry` resolves to an empty object when the Kernel has no channel to the worker.
-  - Workaround: the collector checks for the expected field.
-- **`mdk rbac init` can't run offline.** After writing `spec.rbac` it applies the policy to a running Kernel, and with none up it waits before giving up. A generated `mdk.yaml` needs that block on every run, in CI too. Still so at 0.13.0.
+  - Fixed upstream in part: 0.14's `mdk validate app` warns about a request body schema that would lose a JSON `null` to coercion. The Gateway still coerces.
+  - Would remove it: the Gateway validating without type coercion (bodies are JSON, already typed).
+- **A stack without `spec.network.dht` needs the public DHT.** `mdk run` joins the public `*.hyperdht.org` bootstrap unless `mdk.yaml` names a private one. Where outbound UDP to it is blocked, every worker fails with `ERR_WORKER_IDENTITY_UNAVAILABLE` while the Kernel, the app and the Gateway report ready, so the stack looks healthy with no data. 0.14's `mdk init` writes a loopback bootstrap into new projects; an existing `mdk.yaml` keeps the public one.
+  - Workaround: the dev stack runs on a loopback bootstrap (`spec.network.dht`, from fleet.json's `dht`; `mdk run` starts it in the Kernel's process).
+  - Fixed upstream in part: tetherto/mdk-prv#852 (0.14.0) has `mdk run` follow an unreachable worker's `ERR_WORKER_IDENTITY_UNAVAILABLE` with a hint naming the public DHT and the `spec.network.dht` fix. 0.14.0 also has the Kernel report every peer it can't reach, for a worker hosted in another process too. The stack still reports ready.
+- **An unreachable worker answers `{}`, not an error.** `pullTelemetry` resolved to an empty object when the Kernel had no channel to the worker.
+  - Fixed upstream: 0.14.0 answers `{ error }` with `ERR_DEVICE_NOT_FOUND`, `ERR_WORKER_NOT_ROUTABLE` or `ERR_WORKER_UNREACHABLE`, which the collector reports. It still refuses a pool answer with no `value`.
+- **A worker whose API hangs fails as a destroyed channel.** When `workers/mempool`'s requests to its `baseUrl` hang (a network that drops them, so each waits for its timeout), the app's pull fails with `ERR_MDK_CLIENT_UNAVAILABLE: CHANNEL_DESTROYED: channel destroyed`, which reads like the Kernel being down, instead of the worker's `ERR_MEMPOOL_UNREACHABLE`. A refused connection fails fast and the worker's own error comes through. Seen on 0.14.0 with mempool.space blocked.
+  - Workaround: the collector keeps a failing source's error whatever its code (`sources.errors` in `/site`), and the Financials pages say the source is wired but not loading rather than not wired. The standalone stack doesn't depend on mempool.space any more (the mock market).
+  - Would remove it: the Kernel passing a handler's error code through to the caller.
+- **`mdk rbac init` can't run offline.** After writing `spec.rbac` it applies the policy to a running Kernel, and with none up it waits before giving up. A generated `mdk.yaml` needs that block on every run, in CI too. Still so at 0.14.0, though it now gives up after 5 s a try.
   - Workaround: `dev/mock-site/generate.mjs` calls the CLI's own `bindSubject`, `planAppGrant` and `writeAppGrant` (from `node_modules/@tetherto/mdk-cli/dist/lib`) and skips the apply. The file is identical to what `mdk rbac init` writes.
   - Would remove it: an `--offline` / `--no-apply` flag on `mdk rbac init`, or a public export of its write step.
 
 ## Dashboard
 
-- **An app's sidebar was one flat group.** `MdkAppRoute` had no section, so an app couldn't show the design's two-level navigation (Operations / Financials).
-  - Fixed upstream: tetherto/mdk-prv#648 adds `section` on `MdkAppRoute` and `sections` (label + icon) on the app UI module. `ui-src/index.tsx` uses both. A dashboard created before it lists the pages flat; recreate it (`mdk create dashboard`) to get the sections.
-- **The dashboard template's install can crash npm.** Since the template gained `vitest`, `mdk create dashboard` can fail with npm 11's `Cannot read properties of null (reading 'edgesOut')` while it resolves peer dependencies. `mdk create` carries on regardless and leaves the dashboard without `node_modules`. Still so at 0.12.1, and on `develop` at 05802123 (27 Oct 2026).
-  - Workaround: `npm run setup` installs `dev/apps/dashboard` with `npm install --legacy-peer-deps` when the scaffold left no Vite behind.
-  - Would remove it: a lockfile, or a pinned Vitest, in the scaffolded template, and `mdk create` failing when its install fails.
 - **A dashboard scaffolded before 0.12.1 breaks on an SDK at 0.12.1, after a clean install.** 0.12.1 removed `@tetherto/mdk-fonts` (JetBrains Mono now comes from `@fontsource-variable/jetbrains-mono`, declared in the template's `src/fonts.css`). An older dashboard still lists it as a `file:` link into the SDK and imports its CSS. npm installs the missing link as a dangling symlink without an error, so the break only shows when Vite fails to resolve the import.
   - Workaround: `npm run setup` records the CLI version it set up (`node_modules/.mdk-setup`); when it has moved, it creates the dashboard again.
   - Would remove it: a migration note in the release notes, or `mdk` noticing a scaffold older than its template.
-- **The shell ranked the app CSS layer lowest.** `main.tsx` loaded `App.scss` (`@layer app {…}`) through the router before `index.scss` declared `@layer base, mdk, app`, so every devkit rule beat the app's own styles.
-  - Fixed upstream: tetherto/mdk-prv#650 imports a `layers.css` with only the order first. `ui-src/styles.css` now styles devkit components directly, with no token overrides or `!important`. A dashboard created before it needs recreating (`mdk create dashboard`).
-- **The shell's sidebar loses the active page when the URL has a query.** `App.tsx` passes `activeId={location.pathname + location.search}`, but sidebar item ids are bare paths, so a page that keeps its state in the URL (the period, `?granularity=week`, and the metric pages' `?view=`) shows no active item.
-  - Fixed upstream: tetherto/mdk-prv#670 adds `sidebarActiveId` to the shell template (in 0.13.0). A dashboard created before it needs recreating (`mdk create dashboard`). The active item is the page's path, whatever its own query; an item keyed by a query (`/pools?view=sites`) stays active while the URL has those params.
 - **The header brand is the dashboard's.** "Reporting Tool Lite" at the top of the design is set by whoever ships the dashboard, not by the app.
-
-## UI helpers
-
-- **Report helpers were missing from MDK.** The app wrote its own request-error lines and query views, reporting periods (helpers, URL hook, control), unit scaling, bitcoin formatting, CSV export, a full-width toggle and stat tiles with caption, tag and detail.
-  - Fixed upstream: tetherto/mdk-prv#650 adds `describeRequestError`, `toQueryView`, the period helpers, `usePeriod`, `PeriodControl`, `pickUnitScale` / `scaleToUnit`, `formatBitcoin` with `BITCOIN_UNITS` / `BitcoinUnit`, `toCsv` / `downloadCsv`, `CurrencyToggler`'s `fullWidth` and `itemAriaLabel`, `SingleStatCard`'s `caption` / `tag` / `detail`, and `buildBarChartOptions`' `yUnit` / `yRightUnit` / `categoryTicksPadding`. The app uses them and keeps only its contract check, the en dash for a missing value and the "not wired" tile state.
-- **The efficiency unit read `W/TH/S`.** `UNITS.EFFICIENCY_W_PER_TH_S` had a capital S.
-  - Fixed upstream: tetherto/mdk-prv#650 spells it `W/TH/s`; the app's override is gone.
-- **`buildBarChartOptions` lets category labels rotate.** The devkit's default chart options keep x labels level (`maxRotation: 0`), but the builder doesn't, so dates slant once they get close.
-  - Fixed upstream: tetherto/mdk-prv#671 sets `maxRotation: 0` on the builder's category axis, on either orientation. The app's `levelLabels` override is gone.
-- **`formatBitcoin` wrote sats as "Sats".** It wrote the unit as `UNITS.SATS`, while the unit it is asked for (`BITCOIN_UNITS.SATS`, `'sats'`), and the app's toggles and per-unit figures (`sats/MWh`), are lowercase.
-  - Fixed upstream: tetherto/mdk-prv#671 writes the unit as `BITCOIN_UNITS.SATS`. `UNITS.SATS` keeps its spelling.
-- **`SingleStatCard`'s `color` didn't colour the value on most variants.** It only coloured `highlighted` and `tertiary`.
-  - Fixed upstream: tetherto/mdk-prv#701 colours the value on every variant. The accent tile passes `color` instead of a class.
-- **The devkit had no plug or external-link icon.** The not-wired states need a plug for a source that isn't connected, and an arrow out of a box for a link that opens in a new tab.
-  - Fixed upstream: tetherto/mdk-prv#701 adds `PlugIcon` and `ExternalLinkIcon`. `ui-src/components/widget.tsx` uses them instead of its inline SVGs.
 
 ## Docs
 

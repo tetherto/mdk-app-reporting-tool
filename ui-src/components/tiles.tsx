@@ -20,7 +20,7 @@ const linesOf = (t: Tile) => {
 };
 
 /**
- * Stat tiles as the design draws them, on MDK's SingleStatCard: name and
+ * Stat tiles as the design draws them, on MDK's flat SingleStatCard: name and
  * caption, the value with an optional tag, detail lines. A tile whose source
  * isn't wired shows no value and says what's missing.
  */
@@ -33,7 +33,7 @@ export const Tiles = ({ tiles, columns, className }: TilesProps) => {
       {tiles.map((t) => {
         // What every tile shows, wired or not.
         const common = {
-          variant: "secondary" as const,
+          variant: "flat" as const,
           name: t.name,
           ...(t.caption === undefined ? {} : { caption: t.caption }),
         };

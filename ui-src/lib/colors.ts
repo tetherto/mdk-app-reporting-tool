@@ -1,10 +1,11 @@
-// Chart colours, all from one palette: MDK's chart colours (CHART_COLORS).
+// Chart colours, all from MDK: its chart colours (CHART_COLORS) and, for the
+// miner statuses, its status chart colours (MINER_STATUS_CHART_COLORS).
 // Each name is a series kind, and a kind keeps its colour wherever it is drawn,
 // except where the design gives a chart its own (Hash Balance's site revenue
 // chart: see hashRevenue). Within one chart every series has its own colour
-// (features/chart-colors.test.ts). Actual against nominal is blue against
-// dashed red, as in the design.
-import { CHART_COLORS } from "@tetherto/mdk-react-devkit";
+// (features/chart-colors.test.ts). Actual against nominal is metallic blue
+// against dashed red.
+import { CHART_COLORS, MINER_STATUS_CHART_COLORS } from "@tetherto/mdk-react-devkit";
 
 /** The palette every chart takes its colours from, in the order a breakdown uses them. */
 export const PALETTE = [
@@ -21,14 +22,14 @@ export const PALETTE = [
 ] as const;
 
 export const COLORS = {
-  actual: CHART_COLORS.blue,
+  actual: CHART_COLORS.METALLIC_BLUE,
   nominal: CHART_COLORS.red,
-  // Miner statuses.
-  online: CHART_COLORS.green,
-  error: CHART_COLORS.red,
-  offline: CHART_COLORS.grey,
-  sleep: CHART_COLORS.blue,
-  maintenance: CHART_COLORS.orange,
+  // Miner statuses, as MDK's chart colours name them (mining, sleeping).
+  online: MINER_STATUS_CHART_COLORS.mining,
+  error: MINER_STATUS_CHART_COLORS.error,
+  offline: MINER_STATUS_CHART_COLORS.offline,
+  sleep: MINER_STATUS_CHART_COLORS.sleeping,
+  maintenance: MINER_STATUS_CHART_COLORS.maintenance,
   // Power modes.
   low: CHART_COLORS.yellow,
   normal: CHART_COLORS.green,
@@ -50,8 +51,9 @@ export const COLORS = {
   feePercent: CHART_COLORS.red,
   feeRate: CHART_COLORS.purple,
   price: CHART_COLORS.orange,
-  energyCost: CHART_COLORS.blue,
-  operationsCost: CHART_COLORS.purple,
+  // Cost Summary's operations / energy split.
+  energyCost: CHART_COLORS.SKY_BLUE,
+  operationsCost: CHART_COLORS.VIOLET,
 } as const;
 
 /** A stable colour for the i-th series of a breakdown, round the palette. */

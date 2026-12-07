@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { MinersSnapshot } from "../../api/contract";
-import { isMinersTab, toMinerSlices } from "./miners-shape";
+import { toMinerSlices } from "./miners-shape";
 
 const counts = {
   total: 0,
@@ -42,12 +42,5 @@ describe("toMinerSlices", () => {
   it("is empty before the first snapshot", () => {
     const slices = toMinerSlices({ ts: null, models: [], units: [], site: null }, "total");
     expect(slices).toEqual({ slices: [], total: 0, empty: true, ts: null });
-  });
-});
-
-describe("isMinersTab", () => {
-  it("accepts the tabs only", () => {
-    expect(isMinersTab("offline")).toBe(true);
-    expect(isMinersTab("sleep")).toBe(false);
   });
 });

@@ -31,6 +31,10 @@ export const SNAPSHOT_COUNTS = [
   "maintenance",
 ] as const;
 
+/** The collector's health on /site: its last sample failed (error) or read devices offline that their worker's list left out (degraded). */
+export const COLLECTOR_STATUSES = ["ok", "degraded", "error"] as const;
+export type CollectorStatus = (typeof COLLECTOR_STATUSES)[number];
+
 /** Where a report's subsidy / fee split comes from: the pool, or the network's daily fee share. */
 export const SPLIT_SOURCES = ["pool", "network"] as const;
 
@@ -94,6 +98,8 @@ export const sourcesSchema = z.object({
   siteMeter: z.boolean(),
   /** At least one month has a cost on Cost Input. */
   costs: z.boolean(),
+  /** The pool's or market's last sync error while its device is discovered: wired but failing. Else null. */
+  errors: z.object({ pool: z.string().nullable(), market: z.string().nullable() }),
 });
 export type Sources = z.infer<typeof sourcesSchema>;
 
@@ -108,7 +114,12 @@ export const siteInfoSchema = z.object({
   collector: z.object({
     kernelConnected: z.boolean(),
     lastSampleAt: epochMs.nullable(),
+    status: z.enum(COLLECTOR_STATUSES),
     lastError: z.string().nullable(),
+    /** Devices the last sample read offline because their worker's cached list left them out. */
+    missingDevices: z.number().int().nonnegative(),
+    /** Which workers left devices out, while any did. Else null. */
+    warning: z.string().nullable(),
     sampleIntervalSec: z.number().positive(),
   }),
 });
