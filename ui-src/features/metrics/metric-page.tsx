@@ -46,6 +46,8 @@ type MetricPageProps = {
   /** Rendered under the Site View chart, e.g. Energy's Power Mode table. */
   siteViewExtra?: (period: PeriodState) => ReactNode;
   extraTabs?: ExtraTab[];
+  /** Whether the Site View chart shows the period's average; only Efficiency's design has it. */
+  showAverage?: boolean;
 };
 
 type Option = { value: string; label: string };
@@ -88,6 +90,7 @@ export const MetricPage = ({
   titleExtra,
   siteViewExtra,
   extraTabs = [],
+  showAverage = true,
 }: MetricPageProps) => {
   const tz = useSiteInfo().site.timezone;
   const searchParams = useSearchParams();
@@ -152,7 +155,13 @@ export const MetricPage = ({
           </PeriodControl>
         </Toolbar>
         <TabsContent value="site">
-          <SiteView metric={metric} query={period.query} model={model} titleExtra={titleExtra} />
+          <SiteView
+            metric={metric}
+            query={period.query}
+            model={model}
+            titleExtra={titleExtra}
+            showAverage={showAverage}
+          />
           {siteViewExtra?.(period)}
         </TabsContent>
         <TabsContent value="type">
@@ -169,7 +178,7 @@ export const MetricPage = ({
   );
 };
 
-/** The period's average, as the design highlights it over the Site View chart; none without one. */
+/** The period's average, labelled, under the Site View chart's title; none without one. */
 const averageOf = (
   metric: Metric,
   summary: MetricSummary | null,
@@ -185,11 +194,13 @@ const SiteView = ({
   query,
   model,
   titleExtra,
+  showAverage,
 }: {
   metric: Metric;
   query: RangeQuery;
   model: string;
   titleExtra?: ReactNode;
+  showAverage: boolean;
 }) => {
   const view = useSiteMetric(query, metric, model);
   return (
@@ -197,7 +208,9 @@ const SiteView = ({
       title={`Site ${metric.label}`}
       titleExtra={titleExtra}
       state={widgetState(view, isChartEmpty)}
-      highlightedValue={view.status === "ready" ? averageOf(metric, view.data.summary) : undefined}
+      highlightedValue={
+        showAverage && view.status === "ready" ? averageOf(metric, view.data.summary) : undefined
+      }
     >
       {view.status === "ready" ? <TimeChart {...view.data.chart} /> : null}
     </Widget>

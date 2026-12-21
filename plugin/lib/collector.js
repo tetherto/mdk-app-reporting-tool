@@ -10,6 +10,9 @@
 //   A worker without that cache leaves its devices offline, unless
 //   `liveFallback` is set: then they are pulled one by one (`metrics`), as a
 //   stack of plain contract workers needs.
+//   A miner the operator has put in maintenance (MDK's device metadata
+//   `container: maintenance`, which the Kernel keeps) counts as maintenance,
+//   whatever its worker reads: its worker stops polling it, so it reads offline.
 //   - pool payouts and market data: every SYNC_INTERVAL_MS, backfilled as far
 //     back as the worker answers (historyDays at most)
 // Read-only against MDK: it only pulls telemetry, never sends a command.
@@ -26,6 +29,8 @@ const PULL_CONCURRENCY = 64;
 // any viewer can ask for one, and each pulls the whole fleet.
 const REFRESH_MIN_AGE_MS = 15 * 1000;
 const BACKFILL_CHUNK_MS = 90 * DAY;
+// MDK's device metadata marks a miner in maintenance with this container.
+const MAINTENANCE_CONTAINER = "maintenance";
 
 async function mapLimit(items, limit, fn) {
   const out = Array.from({ length: items.length });
@@ -80,6 +85,8 @@ function createCollector({ client, store, config, logger }) {
   const warnedTwice = new Set();
   // Workers already reported as serving no cache, so the warning is logged once.
   const uncached = new Set();
+  // The device metadata query failing is logged once, until it answers again.
+  let warnedMaintenance = false;
   // workerId -> the ids its list left out in the last sample, so a change is logged once.
   const omitted = new Map();
   let timer = null;
@@ -277,31 +284,73 @@ function createCollector({ client, store, config, logger }) {
       count > 0 ? `${count} devices missing from their worker's list: ${parts.join("; ")}` : null;
   }
 
+  /**
+   * The devices the operator has put in maintenance, from the device metadata
+   * the Kernel keeps (a read, `devices: read`). Empty when the Kernel can't
+   * answer: those miners then read offline, as their workers report them.
+   * No `limit`: `queryDevices` applies MDK's own cap, so the app doesn't pin it.
+   */
+  async function maintenanceDevices() {
+    if (typeof client.queryDevices !== "function") {
+      if (!warnedMaintenance) {
+        warnedMaintenance = true;
+        logger.warn("the Kernel client has no queryDevices: maintenance reads offline");
+      }
+      return new Set();
+    }
+    try {
+      const res = await client.queryDevices({
+        query: { "metadata.container": MAINTENANCE_CONTAINER },
+        fields: { deviceId: 1 },
+      });
+      if (res && typeof res.error === "string") throw new Error(res.error);
+      const devices = res && Array.isArray(res.devices) ? res.devices : [];
+      warnedMaintenance = false;
+      return new Set(devices.map((d) => d && d.deviceId).filter((id) => typeof id === "string"));
+    } catch (err) {
+      if (!warnedMaintenance) {
+        warnedMaintenance = true;
+        logger.warn("device metadata unavailable, maintenance reads offline: %s", err.message);
+      }
+      return new Set();
+    }
+  }
+
   async function sampleMiners(ts, read) {
     const rows = [];
+    const maintenance = await maintenanceDevices();
     for (const { unit, ids } of unitDevices()) {
       const rollups = new Map();
       // oxlint-disable-next-line no-await-in-loop -- one unit at a time keeps at most PULL_CONCURRENCY pulls in flight
       const results = await mapLimit(ids, PULL_CONCURRENCY, (id) => read("miner", id));
-      for (const m of results) {
+      for (const [i, m] of results.entries()) {
         // A miner that does not answer is offline; its model falls back to the unit's.
         const modelKey = (m && m.model) || unit.model || "unknown";
         const model = config.catalogue.find(modelKey);
         const id = model ? model.id : modelKey;
+        const deviceId = ids[i];
         if (!rollups.has(id)) rollups.set(id, emptyRollup(unit.id, id));
         const r = rollups.get(id);
         r.total += 1;
+        const inMaintenance = maintenance.has(deviceId);
         if (!m) {
-          r.offline += 1;
+          r[inMaintenance ? "maintenance" : "offline"] += 1;
           continue;
         }
         const status = m.status || (m.hashrateThs > 0 ? "online" : "offline");
         r.powerW += m.powerW;
         if (status === "online") {
-          const mode = m.powerMode === "low" || m.powerMode === "high" ? m.powerMode : "normal";
-          r[mode] += 1;
+          // What a miner reads still counts when the operator marked it maintenance: one that
+          // still hashes adds its hashrate and its mining power with its power, so Energy,
+          // Hashrate and Efficiency agree.
           r.hashrateThs += m.hashrateThs;
           r.miningPowerW += m.powerW;
+        }
+        // The operator's mark wins over the miner's status and power mode.
+        if (inMaintenance) r.maintenance += 1;
+        else if (status === "online") {
+          const mode = m.powerMode === "low" || m.powerMode === "high" ? m.powerMode : "normal";
+          r[mode] += 1;
         } else {
           r[status] += 1;
         }

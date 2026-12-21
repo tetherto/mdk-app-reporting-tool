@@ -9,8 +9,8 @@ import type { ChartView } from "../../lib/chart-view";
 import { QUERY_ROOT, UNREACHABLE_HINT, useParsedQuery } from "../../lib/use-parsed-query";
 import { statusTrend } from "../operations/operations-shape";
 import { useOperations } from "../operations/use-operations";
-import type { MinerSlices, MinersTab } from "./miners-shape";
-import { MINERS_TAB_SPECS, toMinerSlices } from "./miners-shape";
+import type { MinerSlices, MinersTab, UnitPowerSummaries } from "./miners-shape";
+import { MINERS_TAB_SPECS, toMinerSlices, toUnitPowerSummaries } from "./miners-shape";
 
 /** The latest fleet snapshot. */
 export const useMinersSnapshot = (): QueryView<MinersSnapshot> => {
@@ -24,6 +24,10 @@ export const useMinerSlices = (tab: MinersTab): QueryView<MinerSlices> =>
     useMinersSnapshot(),
     useCallback((s: MinersSnapshot) => toMinerSlices(s, MINERS_TAB_SPECS[tab].count), [tab]),
   );
+
+/** Each mining unit's miners by power mode and its power, as of the latest snapshot. */
+export const useUnitPowerSummaries = (): QueryView<UnitPowerSummaries> =>
+  useMappedView(useMinersSnapshot(), toUnitPowerSummaries);
 
 /** Miners per status over the period, stacked, for the statuses a Miners tab shows. */
 export const useMinerStatusTrend = (

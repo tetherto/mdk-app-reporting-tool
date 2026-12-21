@@ -1,6 +1,6 @@
 # MDK friction log
 
-Where building on MDK (`@tetherto/mdk-*` 0.15.0, from npm) needed a workaround, and what would remove it. Each entry names the workaround in this repo.
+Where building on MDK (`@tetherto/mdk-*` 1.0.0, from npm) needed a workaround, and what would remove it. Each entry names the workaround in this repo.
 
 ## Packaging
 
@@ -25,6 +25,11 @@ Where building on MDK (`@tetherto/mdk-*` 0.15.0, from npm) needed a workaround, 
 - **MDK's Canaan Avalon worker can't be installed.** `@tetherto/mdk-worker-avalon` is `private` and unpublished, and MDK's own [Run an Avalon Worker](https://github.com/tetherto/mdk-prv/blob/release/0.14.0/docs/guides/miners/run-avalon-worker.md) guide says the package "resolves only through the workspace of an MDK repository clone after `npm install` at its root: keep the project or script inside that clone". An app in its own repo can't, so the scope's fourth manufacturer has no worker to run on.
   - Workaround: none that keeps the app outside the MDK repo. Mining Unit 4 doubles the Antminer model, so the mock site has three manufacturers, not four.
   - Would remove it: the Avalon worker on npm, as the public vendor workers are on GitHub.
+- **1.0 warns about every worker that doesn't fill its telemetry store.** `mdk run` warns "stores no telemetry" for each worker with no `telemetryPollIntervalMs` in its contract or `mdk.yaml` entry. The public vendor workers set none, and the app reads each worker's `list` (its snaps), not `snapshot` or `aggregate`, so turning polling on would start a second sweep of every device for data nothing reads (MDK's README: the two pollers "do not share data").
+  - Workaround: the generator writes `telemetryPollIntervalMs: null` on every worker entry, which tells `mdk run` polling is off on purpose.
+  - Would remove it: moving the collector's sample read from `list` to `snapshot` once the vendor workers' contracts set a poll interval. Then the app could drop `liveFallback` too.
+- **1.0 deprecates a device's `info` block (`MDK-DEP-0006`).** `devices.js` labelled each SATEC meter with `info: { serialNum }`, and the runtime logs a deprecation warning when any device carries one.
+  - Done: `devices.js` passes `metadataSchema: { serialNum }` and each meter's `metadata` instead. Nothing in the app reads the label.
 - **The Ocean worker keeps only what it fetched since it started.** The public worker's `transactions` channel answers from memory, and it only fetches the previous day's earnings, so it has no history before it started and loses it on restart.
   - Workaround: none in the app (the collector stores every payout it pulls). On the mock site `seed.js` writes the whole history's payouts into the store, as the collector stores the pool's (same block ids, net amount, Ocean's fee, no split), so the live pool's re-reads replace them; until it did, a fresh stack had one payout in 400 days.
   - Would remove it: a backfill in the worker, or `transactions` answering a range from the pool's API.
@@ -71,6 +76,15 @@ Where building on MDK (`@tetherto/mdk-*` 0.15.0, from npm) needed a workaround, 
   - Workaround: `npm run setup` records the CLI version it set up (`node_modules/.mdk-setup`); when it has moved, it creates the dashboard again.
   - Would remove it: a migration note in the release notes, or `mdk` noticing a scaffold older than its template.
 - **The header brand is the dashboard's.** "Reporting Tool Lite" at the top of the design is set by whoever ships the dashboard, not by the app.
+
+## UI devkit
+
+- **`DoughnutChart` keeps hidden slices while the labels stay the same.** Its legend state resets only when the slice labels change, so a chart fed other values under the same labels (the Miners tabs: one doughnut per tab, the same miner types) starts with the last data's hidden slices, and can open on "All slices hidden".
+  - Workaround: `miners-page.tsx` keys the doughnut by tab, so each tab mounts a fresh one.
+  - Would remove it: `DoughnutChart`'s `resetKey` prop, added in tetherto/mdk-prv#1159.
+- **`MinersActivityChart` can't show maintenance.** Its `tiles` variant is MOS's per-unit status row, but it always renders the without-maintenance list (offline, error, sleep, low, normal, high, `disconnected` as "empty"); `MINERS_ACTIVITY_ITEMS` has a with-maintenance list no prop selects, and its tile colours aren't exported.
+  - Workaround: the Mining Unit Power Summary (`unit-power-summary.tsx`) draws its own row of `Tag`s in the app's status colours, with maintenance last.
+  - Would remove it: `MinersActivityChart`'s `withMaintenance` prop, added in tetherto/mdk-prv#1159; the summary can then render `<MinersActivityChart withMaintenance showLabel={false} />` per unit, as MOS does, and drop its `Tag` row and CSS.
 
 ## Docs
 

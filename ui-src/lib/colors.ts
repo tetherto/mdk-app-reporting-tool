@@ -46,6 +46,14 @@ export const COLORS = {
   // same figures as revenue green and network blue.
   hashRevenue: CHART_COLORS.red,
   hashprice: CHART_COLORS.purple,
+  // Hash Balance's Cost / Revenue / Network Hashprice chart, in its design:
+  // hash cost blue, the site's hash revenue red, the network's hashprice green.
+  hashCost: CHART_COLORS.blue,
+  networkHashprice: CHART_COLORS.green,
+  // Energy Balance's charts, in their design: Site Energy Revenue red, and on
+  // Site Revenue vs Cost the all-in cost orange beside revenue green.
+  energyRevenue: CHART_COLORS.red,
+  allInCost: CHART_COLORS.orange,
   subsidy: CHART_COLORS.VIOLET,
   fees: CHART_COLORS.SKY_BLUE,
   feePercent: CHART_COLORS.red,

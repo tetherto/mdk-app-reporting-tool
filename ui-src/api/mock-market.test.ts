@@ -129,12 +129,13 @@ describe("the market worker on the mock market", () => {
 });
 
 describe("the simulation's pool payouts", () => {
-  // Pinned before feePerBlockBtc was extracted for the mock market: the seeded
-  // history must not move.
+  // The seeded history must not move by accident. Re-pinned when maintenance
+  // became a fixed set of miners (declared in mdk.yaml), which moved the
+  // fleet's hashrate and so its payouts.
   it.each([
-    [Date.UTC(2026, 0, 15), 0.10659287, 0.10606758, 0.00052528],
-    [Date.UTC(2026, 5, 1), 0.09637939, 0.09488421, 0.00149518],
-    [Date.UTC(2026, 9, 20), 0.08788002, 0.08710951, 0.0007705],
+    [Date.UTC(2026, 0, 15), 0.10725307, 0.10672453, 0.00052853],
+    [Date.UTC(2026, 5, 1), 0.0967445, 0.09524366, 0.00150084],
+    [Date.UTC(2026, 9, 20), 0.08832614, 0.08755173, 0.00077441],
   ])("are unchanged on %i", (day, amountBtc, subsidyBtc, feeBtc) => {
     const [p] = payoutsSchema.parse(payouts(day, day + DAY));
     expect(p).toMatchObject({ amountBtc, subsidyBtc, feeBtc });

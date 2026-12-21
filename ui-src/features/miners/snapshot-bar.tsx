@@ -6,38 +6,29 @@ import { useSnapshotRefresh } from "./use-miners-snapshot";
 type SnapshotBarProps = {
   ts: number | null | undefined;
   timezone: string;
+  /** The banner's title; the Data Update Feed by default. */
+  title?: string;
+  /** What it says, from when the shown data was taken (null before the first sample). */
+  message?: (takenAt: string | null) => string;
 };
 
-/**
- * Refresh, to sample the site now, and why the last refresh failed, if it did. `takenAt` says when
- * the shown snapshot was taken, as the button's tooltip.
- */
-export const SnapshotRefresh = ({ takenAt }: { takenAt?: string }) => {
-  const { refresh, refreshing, error } = useSnapshotRefresh();
-  return (
-    <div className="reporting-snapshot-refresh">
-      {error === null ? null : (
-        <Typography variant="secondary" size="xs" color="error">
-          Refresh failed: {error}
-        </Typography>
-      )}
-      <Button variant="secondary" size="sm" onClick={refresh} loading={refreshing} title={takenAt}>
-        Refresh
-      </Button>
-    </div>
-  );
-};
+const feedMessage = (takenAt: string | null): string =>
+  takenAt === null
+    ? "No data yet, please click in Refresh to load it."
+    : `Last data updated at ${takenAt}, please click in Refresh to update the data.`;
 
 /**
  * The Data Update Feed banner, on MDK's accent CoreAlert with its LiveIcon: when the shown data
  * was taken, and Refresh to sample the site now. Part of the page, so announced politely.
  */
-export const SnapshotBar = ({ ts, timezone }: SnapshotBarProps) => {
+export const SnapshotBar = ({
+  ts,
+  timezone,
+  title = "Data Update Feed",
+  message: describeTaken = feedMessage,
+}: SnapshotBarProps) => {
   const { refresh, refreshing, error } = useSnapshotRefresh();
-  const message =
-    typeof ts === "number"
-      ? `Last data updated at ${snapshotTime(ts, timezone)}, please click in Refresh to update the data.`
-      : "No data yet, please click in Refresh to load it.";
+  const message = describeTaken(typeof ts === "number" ? snapshotTime(ts, timezone) : null);
   return (
     <CoreAlert
       className="reporting-snapshot"
@@ -46,7 +37,7 @@ export const SnapshotBar = ({ ts, timezone }: SnapshotBarProps) => {
       showIcon
       icon={<LiveIcon />}
       iconSize={26}
-      title="Data Update Feed"
+      title={title}
       description={
         <>
           {message}
@@ -58,7 +49,7 @@ export const SnapshotBar = ({ ts, timezone }: SnapshotBarProps) => {
         </>
       }
       action={
-        <Button variant="tertiary" onClick={refresh} loading={refreshing}>
+        <Button variant="secondary" onClick={refresh} loading={refreshing}>
           Refresh
         </Button>
       }

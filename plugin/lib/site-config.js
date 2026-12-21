@@ -48,10 +48,13 @@ function parseSite(raw) {
   const timezone = site.timezone || "UTC";
   if (!validTimezone(timezone)) fail(`site.timezone "${timezone}" is not a known IANA timezone`);
 
-  if (!Array.isArray(raw.miningUnits) || raw.miningUnits.length === 0)
-    fail("miningUnits must list at least one mining unit");
+  // No mining units is a site nobody has wired yet, not a broken config: the
+  // reports render their nothing-wired states, as they do for a unit whose
+  // workers the stack doesn't have.
+  const units = raw.miningUnits ?? [];
+  if (!Array.isArray(units)) fail("miningUnits must be a list of mining units");
   const ids = new Set();
-  const miningUnits = raw.miningUnits.map((u, i) => {
+  const miningUnits = units.map((u, i) => {
     if (!isString(u.id)) fail(`miningUnits[${i}].id is required`);
     if (ids.has(u.id)) fail(`miningUnits[${i}].id "${u.id}" is used twice`);
     ids.add(u.id);
@@ -145,4 +148,34 @@ function loadConfig(appConfig, cwd = process.cwd()) {
   };
 }
 
-module.exports = { loadConfig, parseSite, parseCatalogue };
+/**
+ * The resolved configuration, or the problem that stopped it — never a throw. A
+ * site config the operator has not written yet is an unconfigured app, not a
+ * dead one: `main.js` warns, serves the routes and leaves every report to
+ * answer `ERR_APP_NOT_CONFIGURED`, so the rest of the stack keeps running.
+ *
+ * `problem.siteConfig` and `problem.catalogue` are the paths as resolved, so
+ * the warning and the app's pages name the files to write. Either is null when
+ * the app config names no path at all.
+ */
+function loadConfigOrProblem(appConfig, cwd = process.cwd()) {
+  const at = (p) => (isString(p) ? path.resolve(cwd, p) : null);
+  try {
+    return { config: loadConfig(appConfig, cwd), problem: null };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return {
+      config: null,
+      problem: {
+        code: message.startsWith("ERR_CONFIG_MISSING")
+          ? "ERR_CONFIG_MISSING"
+          : "ERR_CONFIG_INVALID",
+        message,
+        siteConfig: at(appConfig.siteConfig),
+        catalogue: at(appConfig.catalogue),
+      },
+    };
+  }
+}
+
+module.exports = { loadConfig, loadConfigOrProblem, parseSite, parseCatalogue };

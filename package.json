@@ -1,6 +1,6 @@
 {
   "name": "@tetherto/mdk-app-reporting-tool",
-  "version": "0.15.0",
+  "version": "1.0.0",
   "description": "Reporting Tool: operations and financial reports for one mining site, as an MDK app (Gateway plugin + dashboard UI).",
   "keywords": [
     "mdk",
@@ -9,6 +9,7 @@
   "license": "Apache-2.0",
   "files": [
     "mdk-app.yaml",
+    "config.example/",
     "plugin/",
     "ui/",
     "README.md"
@@ -38,7 +39,7 @@
     "check": "npm run fmt:check && npm run lint && npm run typecheck && npm run test && npm --prefix ui-src run gen:routes:check && npm run docs:api:check && npm run build:ui && npm run validate"
   },
   "devDependencies": {
-    "@tetherto/mdk-cli": "0.15.0"
+    "@tetherto/mdk-cli": "1.0.0"
   },
   "engines": {
     "node": ">=24"

@@ -7,6 +7,7 @@
       "model": "bitdeer-sealminer-a3-air",
       "package": "sealminer-mdk-worker",
       "miners": 200,
+      "maintenance": 1,
       "meter": "pm-01",
       "mockPortBase": 14000
     },
@@ -15,6 +16,7 @@
       "model": "bitmain-antminer-s23",
       "package": "antminer-mdk-worker",
       "miners": 200,
+      "maintenance": 1,
       "meter": "pm-02",
       "mockPortBase": 14200
     },
@@ -23,6 +25,7 @@
       "model": "microbt-whatsminer-m70s",
       "package": "whatsminer-mdk-worker",
       "miners": 200,
+      "maintenance": 1,
       "meter": "pm-03",
       "mockPortBase": 14400
     },
@@ -31,6 +34,7 @@
       "model": "bitmain-antminer-s23",
       "package": "antminer-mdk-worker",
       "miners": 200,
+      "maintenance": 1,
       "meter": "pm-04",
       "mockPortBase": 14600
     }
@@ -43,5 +47,8 @@
   "market": "mempool",
   "marketMockPort": 15200,
   "marketLive": false,
-  "dht": { "host": "127.0.0.1", "port": 49737 }
+  "dht": {
+    "host": "127.0.0.1",
+    "port": 49737
+  }
 }

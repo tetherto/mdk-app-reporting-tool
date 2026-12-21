@@ -118,7 +118,6 @@
    * title. */
   .reporting-widget {
     margin-top: 16px;
-    padding: 20px 24px;
   }
 
   /* A chart fills its card when the row stretches the card taller (beside
@@ -153,6 +152,15 @@
 
   .reporting-notice .mdk-empty-state__image {
     color: var(--mdk-color-text-muted);
+  }
+
+  /* The ERR_CONFIG_* line under the setup notice: the paths it names are long,
+   * so it reads as detail rather than as the message. */
+  .reporting-setup__detail {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--mdk-color-text-muted);
+    overflow-wrap: anywhere;
   }
 
   /* A notice's link: in the accent colour, with an arrow (Cost Input) or an
@@ -197,7 +205,9 @@
     grid-template-areas:
       "total chart"
       "legend chart";
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* As in the design: the total and the legend in a narrow column, the
+     * doughnut centred in the rest. */
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     gap: 24px 48px;
     padding: 16px;
@@ -211,6 +221,29 @@
     gap: 12px;
     padding: 16px;
     background: var(--mdk-color-surface);
+  }
+
+  .reporting-types__total .mdk-typography {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* The Miners tabs as the design draws them: separate outlined buttons, the
+   * picked one filled, on MDK's SegmentedControl. */
+  .reporting-miners-tabs.mdk_currency_toggler {
+    gap: 8px;
+    padding: 0;
+    border: none;
+    background: none;
+  }
+
+  .reporting-miners-tabs .mdk_currency_toggler__button {
+    flex: 0 0 auto;
+    border: 1px solid var(--mdk-control-border);
+  }
+
+  .reporting-miners-tabs .mdk_currency_toggler__button--active {
+    border-color: transparent;
   }
 
   .reporting-types__count {
@@ -230,6 +263,7 @@
 
   .reporting-types .mdk-doughnut-chart__chart {
     grid-area: chart;
+    justify-self: center;
   }
 
   /* Hash Revenue: the tiles over the network hashrate, the hashprice beside both. */
@@ -289,16 +323,16 @@
     background: color-mix(in srgb, var(--mdk-color-primary) 20%, transparent);
   }
 
-  .reporting-snapshot-refresh {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
+  /* Power modes, as in the design: the title a section heading in line with
+   * the page, the Snapshot data banner, then the table in its own box, a
+   * line between miner types. */
+  .reporting-widget.reporting-power-modes {
+    margin-top: 32px;
+    padding: 0;
   }
 
-  /* Power modes: a line under the header row only, none between miner types. */
-  .reporting-power-modes .mdk-table__body-row td {
-    border-bottom: none;
+  .reporting-power-modes > .mdk-chart-container__chart-area {
+    gap: 16px;
   }
 
   .reporting-model {
@@ -313,9 +347,64 @@
     color: var(--mdk-color-text-muted);
   }
 
-  /* A count's Tag: one width down the column, so the numbers line up. */
+  /* A count's Tag: a filled box as wide as its column, no outline, so the
+   * numbers line up. */
   .reporting-count {
+    display: block;
+    width: 100%;
     min-width: 64px;
+    box-shadow: none;
+  }
+
+  /* Mining Unit Power Summary, as MOS draws it: a card per unit, as many
+   * across as fit, each with its name, miners and power, and one row of
+   * counts. */
+  .reporting-unit-power {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+    gap: 24px;
+  }
+
+  .reporting-unit-power__unit {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 188px;
+    padding: 24px;
+    border: 1px solid var(--mdk-color-white-12);
+  }
+
+  .reporting-unit-power__head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .reporting-unit-power__name {
+    font-size: 1rem;
+    color: var(--mdk-color-white);
+    text-transform: uppercase;
+  }
+
+  .reporting-unit-power__meta {
+    font-size: 13px;
+    white-space: nowrap;
+    color: var(--mdk-color-text-muted);
+  }
+
+  .reporting-unit-power__counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Filled boxes of one size, no outline, the count centred. */
+  .reporting-unit-power__count {
+    flex: 0 0 46px;
+    height: 26px;
+    padding: 0;
+    line-height: 26px;
+    box-shadow: none;
   }
 
   .reporting-info {

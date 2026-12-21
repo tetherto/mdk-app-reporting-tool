@@ -44,6 +44,8 @@ pullTelemetry(anyDeviceOfTheWorker, { type: "list", limit: deviceCount, status: 
 
 A miner whose last collection failed, or that was never collected, counts as offline.
 
+**Maintenance** is the operator's mark, not a reading: MDK's device metadata `container: maintenance` (the worker's `config.metadata` and `config.devices[].metadata` in `mdk.yaml`). Each sample asks the Kernel which devices carry it (`queryDevices`, under the app's `devices: read`) and counts them as maintenance, whatever status their worker reads. What one still reads counts: its power, and its hashrate and mining power when it hashes, so Energy, Hashrate and Efficiency agree. A worker stops polling such a miner, so it would otherwise read offline. When the Kernel can't answer, they read offline and the app logs it once.
+
 A worker that doesn't serve `list` (a plain contract worker, such as the public vendor workers under `mdk run`) leaves its devices offline, and the app logs it once. With `liveFallback: true` in the app's config, its devices are pulled instead, one by one, with `pullTelemetry(deviceId, 'metrics')`:
 
 | Figure     | Channels read (first one the contract declares) | Units                                                                                       |

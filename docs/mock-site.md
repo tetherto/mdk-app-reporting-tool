@@ -29,7 +29,7 @@ The SATEC worker is a legacy (boot.js) worker, and `mdk run` only hosts contract
 
 `dev/mock-site/sim.js` decides what every device does at any moment. Each value is a pure function of the fleet's seed, the device and the time:
 
-- **Miners:** status (mining, sleeping, error, offline, a few in maintenance), power mode, hashrate and power.
+- **Miners:** status (mining, sleeping, error, offline), power mode, hashrate and power. Maintenance is a fixed set, `maintenance` miners per unit in `fleet.json`: MDK takes the mark from device metadata in `mdk.yaml` when a worker starts, so `dev:generate` declares them there (`container: maintenance`), and the seed and the live mocks read the same set.
 - **Meters:** each unit meter reads its miners plus cooling and auxiliaries. The site meter reads every unit plus the site's own load.
 - **Pool:** the fleet's share of each day's block rewards, against a mock network hashrate that grows about 2% a month.
 - **Market:** the BTC price, and the network hashrate and per-block fees the pool's payouts are made of, so network hashprice and the site's hash revenue agree (the site earns 98% of it: the pool's fee).

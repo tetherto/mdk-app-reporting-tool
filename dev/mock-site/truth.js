@@ -168,7 +168,7 @@ function payoutFigures(payouts, prices, spans) {
   return out;
 }
 
-/** Status counts of a snapshot's rows, offline and maintenance together (see STATUSES). */
+/** Status counts of a snapshot's rows (see STATUSES). */
 function snapshotCounts(minerRows) {
   const sum = (read) => minerRows.reduce((n, r) => n + read(r), 0);
   return {
@@ -176,8 +176,9 @@ function snapshotCounts(minerRows) {
     online: sum((r) => r.low + r.normal + r.high),
     error: sum((r) => r.error),
     sleep: sum((r) => r.sleep),
-    // A miner in maintenance doesn't answer, so live it reads as offline.
-    offlineOrMaintenance: sum((r) => r.offline + r.maintenance),
+    offline: sum((r) => r.offline),
+    // Live, the collector reads it from the Kernel's device metadata (container: maintenance).
+    maintenance: sum((r) => r.maintenance),
   };
 }
 

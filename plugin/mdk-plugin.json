@@ -1,158 +1,306 @@
 {
   "routeTableVersion": "1",
   "name": "reporting",
-  "version": "0.15.0",
+  "version": "1.0.0",
   "description": "Reporting Tool Lite: operations and financial reports for one mining site.",
   "routes": [
     {
       "id": "reporting.site.get",
       "handler": "./controllers/site.js",
       "safety": "read-only",
-      "description": "The site: name, timezone, mining units, miner types present, which data sources are wired, and how far back history goes",
+      "description": "The site: name, timezone, mining units, miner types present, which data sources are wired, and how far back history goes. Before anyone has written a site config it answers `configured: false` with the files to write instead",
       "http": {
         "method": "GET",
         "path": "/api/reporting/site",
         "responses": {
           "200": {
-            "description": "The site.",
+            "description": "The site, or why it has no config yet.",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "site": {
+                  "oneOf": [
+                    {
                       "type": "object",
                       "properties": {
-                        "name": {
-                          "type": "string"
+                        "configured": {
+                          "type": "boolean",
+                          "const": true
                         },
-                        "timezone": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "name",
-                        "timezone"
-                      ]
-                    },
-                    "miningUnits": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "string"
-                          },
-                          "name": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "name"
-                        ]
-                      }
-                    },
-                    "models": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "string"
-                          },
-                          "displayName": {
-                            "type": "string"
-                          },
-                          "vendor": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "nominalHashrateThs": {
-                            "type": [
-                              "number",
-                              "null"
-                            ],
-                            "minimum": 0
-                          },
-                          "nominalPowerW": {
-                            "type": [
-                              "number",
-                              "null"
-                            ],
-                            "minimum": 0
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "displayName",
-                          "vendor",
-                          "nominalHashrateThs",
-                          "nominalPowerW"
-                        ]
-                      }
-                    },
-                    "meters": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "string"
-                          },
-                          "label": {
-                            "type": "string"
-                          },
-                          "siteMeter": {
-                            "type": "boolean"
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "label",
-                          "siteMeter"
-                        ]
-                      }
-                    },
-                    "sources": {
-                      "type": "object",
-                      "properties": {
-                        "miners": {
-                          "type": "boolean"
-                        },
-                        "pool": {
-                          "type": "boolean"
-                        },
-                        "poolSplit": {
-                          "type": "boolean"
-                        },
-                        "poolFee": {
-                          "type": "boolean"
-                        },
-                        "market": {
-                          "type": "boolean"
-                        },
-                        "meters": {
-                          "type": "boolean"
-                        },
-                        "siteMeter": {
-                          "type": "boolean"
-                        },
-                        "costs": {
-                          "type": "boolean"
-                        },
-                        "errors": {
+                        "site": {
                           "type": "object",
                           "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "timezone": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "timezone"
+                          ]
+                        },
+                        "miningUnits": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "models": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "displayName": {
+                                "type": "string"
+                              },
+                              "vendor": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "nominalHashrateThs": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "minimum": 0
+                              },
+                              "nominalPowerW": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "minimum": 0
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "displayName",
+                              "vendor",
+                              "nominalHashrateThs",
+                              "nominalPowerW"
+                            ]
+                          }
+                        },
+                        "meters": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "siteMeter": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "label",
+                              "siteMeter"
+                            ]
+                          }
+                        },
+                        "sources": {
+                          "type": "object",
+                          "properties": {
+                            "miners": {
+                              "type": "boolean"
+                            },
                             "pool": {
+                              "type": "boolean"
+                            },
+                            "poolSplit": {
+                              "type": "boolean"
+                            },
+                            "poolFee": {
+                              "type": "boolean"
+                            },
+                            "market": {
+                              "type": "boolean"
+                            },
+                            "meters": {
+                              "type": "boolean"
+                            },
+                            "siteMeter": {
+                              "type": "boolean"
+                            },
+                            "costs": {
+                              "type": "boolean"
+                            },
+                            "errors": {
+                              "type": "object",
+                              "properties": {
+                                "pool": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "market": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "pool",
+                                "market"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "miners",
+                            "pool",
+                            "poolSplit",
+                            "poolFee",
+                            "market",
+                            "meters",
+                            "siteMeter",
+                            "costs",
+                            "errors"
+                          ]
+                        },
+                        "history": {
+                          "type": "object",
+                          "properties": {
+                            "firstTs": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "lastTs": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "firstTs",
+                            "lastTs"
+                          ]
+                        },
+                        "collector": {
+                          "type": "object",
+                          "properties": {
+                            "kernelConnected": {
+                              "type": "boolean"
+                            },
+                            "lastSampleAt": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "ok",
+                                "degraded",
+                                "error"
+                              ]
+                            },
+                            "lastError": {
                               "type": [
                                 "string",
                                 "null"
                               ]
                             },
-                            "market": {
+                            "missingDevices": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "warning": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "sampleIntervalSec": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            }
+                          },
+                          "required": [
+                            "kernelConnected",
+                            "lastSampleAt",
+                            "status",
+                            "lastError",
+                            "missingDevices",
+                            "warning",
+                            "sampleIntervalSec"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "configured",
+                        "site",
+                        "miningUnits",
+                        "models",
+                        "meters",
+                        "sources",
+                        "history",
+                        "collector"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "configured": {
+                          "type": "boolean",
+                          "const": false
+                        },
+                        "problem": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "ERR_CONFIG_MISSING",
+                                "ERR_CONFIG_INVALID"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "siteConfig": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "catalogue": {
                               "type": [
                                 "string",
                                 "null"
@@ -160,111 +308,18 @@
                             }
                           },
                           "required": [
-                            "pool",
-                            "market"
+                            "code",
+                            "message",
+                            "siteConfig",
+                            "catalogue"
                           ]
                         }
                       },
                       "required": [
-                        "miners",
-                        "pool",
-                        "poolSplit",
-                        "poolFee",
-                        "market",
-                        "meters",
-                        "siteMeter",
-                        "costs",
-                        "errors"
-                      ]
-                    },
-                    "history": {
-                      "type": "object",
-                      "properties": {
-                        "firstTs": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
-                          "minimum": 0,
-                          "maximum": 9007199254740991
-                        },
-                        "lastTs": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
-                          "minimum": 0,
-                          "maximum": 9007199254740991
-                        }
-                      },
-                      "required": [
-                        "firstTs",
-                        "lastTs"
-                      ]
-                    },
-                    "collector": {
-                      "type": "object",
-                      "properties": {
-                        "kernelConnected": {
-                          "type": "boolean"
-                        },
-                        "lastSampleAt": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
-                          "minimum": 0,
-                          "maximum": 9007199254740991
-                        },
-                        "status": {
-                          "type": "string",
-                          "enum": [
-                            "ok",
-                            "degraded",
-                            "error"
-                          ]
-                        },
-                        "lastError": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "missingDevices": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 9007199254740991
-                        },
-                        "warning": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "sampleIntervalSec": {
-                          "type": "number",
-                          "exclusiveMinimum": 0
-                        }
-                      },
-                      "required": [
-                        "kernelConnected",
-                        "lastSampleAt",
-                        "status",
-                        "lastError",
-                        "missingDevices",
-                        "warning",
-                        "sampleIntervalSec"
+                        "configured",
+                        "problem"
                       ]
                     }
-                  },
-                  "required": [
-                    "site",
-                    "miningUnits",
-                    "models",
-                    "meters",
-                    "sources",
-                    "history",
-                    "collector"
                   ]
                 }
               }
@@ -1050,7 +1105,7 @@
             ]
           },
           "503": {
-            "description": "`ERR_APP_NOT_READY`: the app's store is not open yet.",
+            "description": "`ERR_APP_NOT_READY`: the app's store is not open yet. `ERR_APP_NOT_CONFIGURED`: the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1082,6 +1137,11 @@
                 "code": "ERR_APP_NOT_READY",
                 "description": "the app's store is not open yet",
                 "fix": "Retry in a few seconds: the app opens its store as the Gateway loads it"
+              },
+              {
+                "code": "ERR_APP_NOT_CONFIGURED",
+                "description": "the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed",
+                "fix": "Write the two files the app's `config` block in mdk.yaml names (its README's \"Run it on a real site\"), then start the stack again. GET /api/reporting/site names them"
               }
             ]
           }
@@ -1089,6 +1149,7 @@
       },
       "errors": [
         "ERR_APP_NOT_READY",
+        "ERR_APP_NOT_CONFIGURED",
         "ERR_BAD_RANGE"
       ]
     },
@@ -1366,7 +1427,7 @@
             }
           },
           "503": {
-            "description": "`ERR_APP_NOT_READY`: the app's store is not open yet.",
+            "description": "`ERR_APP_NOT_READY`: the app's store is not open yet. `ERR_APP_NOT_CONFIGURED`: the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1398,13 +1459,19 @@
                 "code": "ERR_APP_NOT_READY",
                 "description": "the app's store is not open yet",
                 "fix": "Retry in a few seconds: the app opens its store as the Gateway loads it"
+              },
+              {
+                "code": "ERR_APP_NOT_CONFIGURED",
+                "description": "the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed",
+                "fix": "Write the two files the app's `config` block in mdk.yaml names (its README's \"Run it on a real site\"), then start the stack again. GET /api/reporting/site names them"
               }
             ]
           }
         }
       },
       "errors": [
-        "ERR_APP_NOT_READY"
+        "ERR_APP_NOT_READY",
+        "ERR_APP_NOT_CONFIGURED"
       ]
     },
     {
@@ -1617,7 +1684,7 @@
             ]
           },
           "503": {
-            "description": "`ERR_APP_NOT_READY`: the app's store is not open yet.",
+            "description": "`ERR_APP_NOT_READY`: the app's store is not open yet. `ERR_APP_NOT_CONFIGURED`: the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1649,6 +1716,11 @@
                 "code": "ERR_APP_NOT_READY",
                 "description": "the app's store is not open yet",
                 "fix": "Retry in a few seconds: the app opens its store as the Gateway loads it"
+              },
+              {
+                "code": "ERR_APP_NOT_CONFIGURED",
+                "description": "the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed",
+                "fix": "Write the two files the app's `config` block in mdk.yaml names (its README's \"Run it on a real site\"), then start the stack again. GET /api/reporting/site names them"
               }
             ]
           }
@@ -1656,6 +1728,7 @@
       },
       "errors": [
         "ERR_APP_NOT_READY",
+        "ERR_APP_NOT_CONFIGURED",
         "ERR_BAD_RANGE"
       ]
     },
@@ -2388,7 +2461,7 @@
             ]
           },
           "503": {
-            "description": "`ERR_APP_NOT_READY`: the app's store is not open yet.",
+            "description": "`ERR_APP_NOT_READY`: the app's store is not open yet. `ERR_APP_NOT_CONFIGURED`: the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2420,6 +2493,11 @@
                 "code": "ERR_APP_NOT_READY",
                 "description": "the app's store is not open yet",
                 "fix": "Retry in a few seconds: the app opens its store as the Gateway loads it"
+              },
+              {
+                "code": "ERR_APP_NOT_CONFIGURED",
+                "description": "the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed",
+                "fix": "Write the two files the app's `config` block in mdk.yaml names (its README's \"Run it on a real site\"), then start the stack again. GET /api/reporting/site names them"
               }
             ]
           }
@@ -2427,6 +2505,7 @@
       },
       "errors": [
         "ERR_APP_NOT_READY",
+        "ERR_APP_NOT_CONFIGURED",
         "ERR_BAD_RANGE"
       ]
     },
@@ -2555,7 +2634,7 @@
             ]
           },
           "503": {
-            "description": "`ERR_APP_NOT_READY`: the app's store is not open yet.",
+            "description": "`ERR_APP_NOT_READY`: the app's store is not open yet. `ERR_APP_NOT_CONFIGURED`: the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2587,6 +2666,11 @@
                 "code": "ERR_APP_NOT_READY",
                 "description": "the app's store is not open yet",
                 "fix": "Retry in a few seconds: the app opens its store as the Gateway loads it"
+              },
+              {
+                "code": "ERR_APP_NOT_CONFIGURED",
+                "description": "the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed",
+                "fix": "Write the two files the app's `config` block in mdk.yaml names (its README's \"Run it on a real site\"), then start the stack again. GET /api/reporting/site names them"
               }
             ]
           }
@@ -2594,6 +2678,7 @@
       },
       "errors": [
         "ERR_APP_NOT_READY",
+        "ERR_APP_NOT_CONFIGURED",
         "ERR_BAD_COSTS"
       ]
     },
@@ -2766,7 +2851,7 @@
             ]
           },
           "503": {
-            "description": "`ERR_APP_NOT_READY`: the app's store is not open yet.",
+            "description": "`ERR_APP_NOT_READY`: the app's store is not open yet. `ERR_APP_NOT_CONFIGURED`: the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2798,6 +2883,11 @@
                 "code": "ERR_APP_NOT_READY",
                 "description": "the app's store is not open yet",
                 "fix": "Retry in a few seconds: the app opens its store as the Gateway loads it"
+              },
+              {
+                "code": "ERR_APP_NOT_CONFIGURED",
+                "description": "the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed",
+                "fix": "Write the two files the app's `config` block in mdk.yaml names (its README's \"Run it on a real site\"), then start the stack again. GET /api/reporting/site names them"
               }
             ]
           }
@@ -2805,6 +2895,7 @@
       },
       "errors": [
         "ERR_APP_NOT_READY",
+        "ERR_APP_NOT_CONFIGURED",
         "ERR_BAD_COSTS"
       ]
     }

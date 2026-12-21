@@ -14,7 +14,7 @@ export type DashboardCharts = {
 
 export const toDashboardCharts = (report: OperationsReport): DashboardCharts => ({
   hashrate: metricTrend(report, METRICS.hashrate, { title: "Hashrate" }),
-  power: metricTrend(report, METRICS.power, { title: "Power Consumption", withNominal: false }),
+  power: metricTrend(report, METRICS.power, { title: "Power Consumption" }),
   efficiency: metricTrend(report, METRICS.efficiency, { title: "Site Efficiency" }),
   status: statusTrend(report),
   empty: report.buckets.length === 0,
