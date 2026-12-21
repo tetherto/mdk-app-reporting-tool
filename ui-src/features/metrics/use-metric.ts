@@ -38,7 +38,12 @@ export const useSiteMetric = (
         const name = r.models.find((m) => m.id === model)?.displayName;
         const title = name === undefined ? `Site ${metric.label}` : `${name} ${metric.label}`;
         return {
-          chart: metricTrend(r, metric, { model, title }),
+          // "Actual …" beside "Nominal …" in the legend, as in the design.
+          chart: metricTrend(r, metric, {
+            model,
+            title,
+            actualLabel: metric.nominalLine ? `Actual ${title}` : title,
+          }),
           summary: metricSummary(r, metric, model),
         };
       },

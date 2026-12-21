@@ -17,7 +17,7 @@ import {
   granularitySchema,
   minersSnapshotSchema,
   operationsReportSchema,
-  siteInfoSchema,
+  siteResponseSchema,
   yearCostsSchema,
 } from "./contract.ts";
 
@@ -50,12 +50,25 @@ export type RouteError = {
   fix: string;
 };
 
-/** Every route reads the app's store, which main.js opens before the routes serve. */
-const NOT_READY: Record<string, RouteError> = {
+/**
+ * Every route reads the app's store, which main.js opens before the routes
+ * serve — and only once the app has a site config. The site route answers the
+ * unconfigured case instead of throwing it, so it declares neither.
+ */
+const STORE_NOT_READY: Record<string, RouteError> = {
   ERR_APP_NOT_READY: {
     status: 503,
     when: "the app's store is not open yet",
     fix: "Retry in a few seconds: the app opens its store as the Gateway loads it",
+  },
+};
+
+const NOT_READY: Record<string, RouteError> = {
+  ...STORE_NOT_READY,
+  ERR_APP_NOT_CONFIGURED: {
+    status: 503,
+    when: "the app has no site config, so it keeps no history: its `siteConfig` or `catalogue` file is missing or malformed",
+    fix: "Write the two files the app's `config` block in mdk.yaml names (its README's \"Run it on a real site\"), then start the stack again. GET /api/reporting/site names them",
   },
 };
 
@@ -102,10 +115,10 @@ export const ROUTE_TABLE: RouteDefinition[] = [
     handler: "site",
     safety: "read-only",
     description:
-      "The site: name, timezone, mining units, miner types present, which data sources are wired, and how far back history goes",
-    response: siteInfoSchema,
-    answers: "The site.",
-    errors: NOT_READY,
+      "The site: name, timezone, mining units, miner types present, which data sources are wired, and how far back history goes. Before anyone has written a site config it answers `configured: false` with the files to write instead",
+    response: siteResponseSchema,
+    answers: "The site, or why it has no config yet.",
+    errors: STORE_NOT_READY,
   },
   {
     id: "reporting.operations.get",

@@ -137,6 +137,95 @@ const snapThing = (id: string, mhs5m: number) => ({
   },
 });
 
+const statusSchema = z.array(
+  z.object({ total: z.number(), offline: z.number(), maintenance: z.number() }),
+);
+
+const rollupSchema = z.array(
+  z.object({
+    total: z.number(),
+    offline: z.number(),
+    normal: z.number(),
+    maintenance: z.number(),
+    hashrate_ths: z.number(),
+    power_w: z.number(),
+    mining_power_w: z.number(),
+  }),
+);
+
+describe("collector, maintenance", () => {
+  // d2 is never collected: its worker stops polling a miner in maintenance.
+  const things = [snapThing("d1", 290_000_000), { id: "d2", last: {} }];
+
+  it("counts a miner the Kernel's device metadata puts in maintenance as maintenance, not offline", async () => {
+    const { client } = stubClient({ things });
+    const queries: unknown[] = [];
+    const queryDevices = async (req: unknown) => {
+      queries.push(req);
+      return { devices: [{ deviceId: "d2" }] };
+    };
+    const { store, collector } = collectorFor(
+      Object.assign(client, { queryDevices }),
+      [unit("mu-1", ["w1"])],
+      null,
+      false,
+    );
+
+    await callOn(collector, "sampleNow");
+    expect(queries).toEqual([
+      {
+        query: { "metadata.container": "maintenance" },
+        fields: { deviceId: 1 },
+      },
+    ]);
+    expect(statusSchema.parse(callOn(store, "latestMinerSamples"))[0]).toEqual(
+      expect.objectContaining({ total: 2, offline: 0, maintenance: 1 }),
+    );
+  });
+
+  it("counts a maintenance miner that still hashes as maintenance, with its hashrate and power", async () => {
+    const { client } = stubClient({ things });
+    const queryDevices = async () => ({ devices: [{ deviceId: "d1" }] });
+    const { store, collector } = collectorFor(
+      Object.assign(client, { queryDevices }),
+      [unit("mu-1", ["w1"])],
+      null,
+      false,
+    );
+
+    await callOn(collector, "sampleNow");
+    expect(rollupSchema.parse(callOn(store, "latestMinerSamples"))[0]).toEqual(
+      expect.objectContaining({
+        total: 2,
+        offline: 1,
+        normal: 0,
+        maintenance: 1,
+        hashrate_ths: 290,
+        power_w: 7_000,
+        mining_power_w: 7_000,
+      }),
+    );
+  });
+
+  it("reads it offline, and warns once, when the Kernel can't answer the metadata query", async () => {
+    const { client } = stubClient({ things });
+    const queryDevices = async () => ({ error: "ERR_KERNEL_ACTION_FORBIDDEN" });
+    const { store, collector, logs } = collectorFor(
+      Object.assign(client, { queryDevices }),
+      [unit("mu-1", ["w1"])],
+      null,
+      false,
+    );
+
+    await callOn(collector, "sampleNow");
+    await callOn(collector, "sampleNow");
+    expect(statusSchema.parse(callOn(store, "latestMinerSamples"))[0]).toEqual(
+      expect.objectContaining({ total: 2, offline: 1, maintenance: 0 }),
+    );
+    expect(logs.filter((l) => l.includes("device metadata unavailable")).length).toBe(1);
+  });
+});
+
 describe("collector, worker cache", () => {
   it("reads every miner from one cached list per worker, never pulling a device", async () => {
     const { client, calls } = stubClient({

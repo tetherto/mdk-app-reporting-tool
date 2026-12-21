@@ -36,6 +36,12 @@ const cliLib = (file) =>
   );
 const { HOST, OCEAN_ACCOUNT, fleet, minerDevices } = createRequire(import.meta.url)("./layout.js");
 const { STACKS } = createRequire(import.meta.url)("./stacks.js");
+const { maintenanceIds } = createRequire(import.meta.url)("./sim.js");
+
+// The app reads each worker's `list` (its snaps), never the telemetry store
+// MDK 1.0 fills when a worker polls, so polling is off on purpose: a second
+// sweep of every device for data nothing reads. `null` says so to `mdk run`.
+const NO_TELEMETRY_STORE = ["        telemetryPollIntervalMs: null"];
 
 const flow = (obj) =>
   `{ ${Object.entries(obj)
@@ -88,14 +94,20 @@ function stackYaml(stack) {
 
   const devices = minerDevices();
   for (const unit of fleet.units) {
+    const maintenance = new Set(maintenanceIds(unit));
     lines.push(
       `    - name: ${unit.worker}`,
       `      package: ${unit.package}`,
       "      config:",
+      ...NO_TELEMETRY_STORE,
+      "        # MDK's maintenance mark: a miner with `container: maintenance` is in maintenance.",
+      "        metadata:",
+      "          container: { type: string }",
       "        devices:",
     );
     for (const d of devices.filter((d) => d.unit === unit)) {
-      lines.push(`          - { id: ${d.id}, opts: ${flow(d.opts)} }`);
+      const metadata = maintenance.has(d.id) ? ", metadata: { container: maintenance }" : "";
+      lines.push(`          - { id: ${d.id}, opts: ${flow(d.opts)}${metadata} }`);
     }
   }
 
@@ -103,11 +115,13 @@ function stackYaml(stack) {
     "    - name: pool",
     "      package: ocean-mdk-worker",
     "      config:",
+    ...NO_TELEMETRY_STORE,
     "        devices:",
     `          - { id: ${fleet.pool}, opts: ${flow({ apiUrl: `http://${HOST}:${fleet.poolMockPort}`, accounts: [OCEAN_ACCOUNT] })} }`,
     "    - name: market",
     `      package: ${repo}workers/mempool`,
     "      config:",
+    ...NO_TELEMETRY_STORE,
     "        devices:",
     `          - { id: ${fleet.market}, opts: ${flow({ baseUrl: fleet.marketLive ? "https://mempool.space" : `http://${HOST}:${fleet.marketMockPort}` })} }`,
     "  apps:",

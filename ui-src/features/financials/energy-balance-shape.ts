@@ -58,13 +58,13 @@ export function toEnergyBalance(
   if (withCost)
     vsCost.unshift({
       label: "All-In Cost",
-      color: COLORS.cost,
+      color: COLORS.allInCost,
       read: (b: FinancialBucket) => perMWh(b, currency).cost,
     });
   return {
     revenueTiles: [
       {
-        name: "Bitcoin Revenue",
+        name: "Bitcoin revenue",
         value: formatBitcoin(s?.btc ?? null, "BTC"),
         subtitle: "From pool payouts",
         ...(poolMissing === null ? {} : { missing: poolMissing }),
@@ -73,7 +73,7 @@ export function toEnergyBalance(
     revenue: financialChart(report, unit, [
       {
         label: "Site Energy Revenue",
-        color: COLORS.revenue,
+        color: COLORS.energyRevenue,
         read: (b) => perMWh(b, currency).revenue,
       },
     ]),
@@ -86,7 +86,7 @@ export function toEnergyBalance(
         read: (b) => per(b.powerW, W_TO_MW),
       },
       {
-        label: "Nominal Power Consumption",
+        label: "Nominal Energy Consumption",
         color: COLORS.nominal,
         type: "line",
         dashed: true,
@@ -97,7 +97,7 @@ export function toEnergyBalance(
       mw("Avg Power Consumption", s?.powerW),
       usd("Avg Energy Cost", s?.energyCostUsdPerMWh, true),
       usd("Avg All-In Cost", s?.allInCostUsdPerMWh, true),
-      mw("Avg Nominal Power Consumption", s?.nominalPowerW),
+      mw("Avg Nominal Energy Consumption", s?.nominalPowerW),
       usd("Avg Operations Cost", s?.operationsCostUsdPerMWh, true),
       usd("Avg Energy Revenue", s?.revenueUsdPerMWh),
     ],

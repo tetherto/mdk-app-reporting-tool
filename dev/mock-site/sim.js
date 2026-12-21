@@ -60,6 +60,23 @@ function minerIds(unit) {
   return ids;
 }
 
+/**
+ * The unit's miners in maintenance: `unit.maintenance` of them, picked by the
+ * seed. MDK marks maintenance as device metadata (`container: maintenance`),
+ * which a worker takes from mdk.yaml when it starts, so the set is fixed:
+ * generate.mjs declares it there, and the seed and the live mocks both read it
+ * from here.
+ */
+function maintenanceIds(unit) {
+  return minerIds(unit)
+    .map((id) => ({ id, r: rand(id, "maintenance") }))
+    .sort((a, b) => a.r - b.r)
+    .slice(0, unit.maintenance ?? 0)
+    .map((m) => m.id);
+}
+
+const inMaintenance = new Set(fleet.units.flatMap(maintenanceIds));
+
 // The active preset's edges (presets.js), or null: the mock site as it is.
 // Only withPreset sets them, for one call; the live mocks never do.
 let edges = null;
@@ -114,10 +131,8 @@ function minerState(deviceId, modelId, ts) {
     if (edged !== undefined) return edged;
   }
 
-  // A few miners spend three-day stretches in maintenance.
-  if (rand(deviceId, "maintenance", Math.floor(ts / (3 * DAY))) < 0.008) {
-    return idle("maintenance", 0);
-  }
+  // The fleet's maintenance miners, declared in mdk.yaml (maintenanceIds).
+  if (inMaintenance.has(deviceId)) return idle("maintenance", 0);
 
   const roll = rand(deviceId, "status", Math.floor(ts / HOUR));
   if (roll < 0.012) return idle("offline", 0);
@@ -241,6 +256,7 @@ module.exports = {
   HOUR,
   DAY,
   minerIds,
+  maintenanceIds,
   minerState,
   withPreset,
   meterPowerW,

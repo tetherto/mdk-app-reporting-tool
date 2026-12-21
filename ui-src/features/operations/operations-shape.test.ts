@@ -17,8 +17,21 @@ describe("metricTrend", () => {
     expect(chart.series[1]?.dashed).toBe(true);
   });
 
+  it("names the actual line apart from the nominal one when asked", () => {
+    const chart = metricTrend(report(), METRICS.efficiency, {
+      title: "Site Efficiency",
+      actualLabel: "Actual Site Efficiency",
+    });
+    expect(chart.series.map((s) => s.label)).toEqual([
+      "Actual Site Efficiency",
+      "Nominal Site Efficiency",
+    ]);
+  });
+
   it("drops the nominal line when asked", () => {
-    expect(metricTrend(report(), METRICS.power, { withNominal: false }).series).toHaveLength(1);
+    expect(metricTrend(report(), METRICS.hashrate, { withNominal: false }).series).toHaveLength(1);
+    // Power draws no nominal line, as in the design (the Energy page and the Dashboard).
+    expect(metricTrend(report(), METRICS.power).series).toHaveLength(1);
   });
 
   it("reads one miner type, with nulls for a type with no figures", () => {

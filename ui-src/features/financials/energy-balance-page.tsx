@@ -22,6 +22,11 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number]["value"];
 
+// Site Revenue vs Cost as in the design: each month's cost and revenue bars side by side, the
+// pair about half the month's width, and whole dollars over the bars.
+const PAIR_SHARE = 0.5;
+const VS_COST_USD_DIGITS = 0;
+
 const emptyOf = (pick: (d: EnergyBalance) => ChartView) => (d: EnergyBalance) => pick(d).empty;
 
 // The downtime block (curtailment, energy sold, op. issues) shows only with a
@@ -38,6 +43,8 @@ export const EnergyBalancePage = () => {
   const periodCostsMissing = missingOf(["costs"], sources, data?.report);
   const digits = digitsFor(currency);
   const format = (v: number): string => formatNumber(v, digits);
+  const vsCostDigits = currency === "USD" ? VS_COST_USD_DIGITS : digits;
+  const formatVsCost = (v: number): string => formatNumber(v, vsCostDigits);
   const toggle = <SegmentedControl options={CURRENCIES} value={currency} onChange={setCurrency} />;
   const powerWidget = (
     <Widget
@@ -66,7 +73,6 @@ export const EnergyBalancePage = () => {
       />
       {tab === "revenue" ? (
         <>
-          {data === undefined ? null : <Tiles tiles={data.revenueTiles} />}
           <Widget
             title="Site Energy Revenue"
             state={widgetState(
@@ -80,6 +86,8 @@ export const EnergyBalancePage = () => {
               <TimeChart showDataLabels formatValue={format} {...data.revenue} />
             )}
           </Widget>
+          {/* Under the chart, full width, as in the design. */}
+          {data === undefined ? null : <Tiles columns={1} tiles={data.revenueTiles} />}
           {powerWidget}
         </>
       ) : (
@@ -97,7 +105,12 @@ export const EnergyBalancePage = () => {
             headerAction={toggle}
           >
             {data === undefined ? null : (
-              <TimeChart showDataLabels formatValue={format} {...data.revenueVsCost} />
+              <TimeChart
+                showDataLabels
+                categoryPercentage={PAIR_SHARE}
+                formatValue={formatVsCost}
+                {...data.revenueVsCost}
+              />
             )}
           </Widget>
           {periodCostsMissing === null ? null : (

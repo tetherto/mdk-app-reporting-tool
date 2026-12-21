@@ -22,6 +22,10 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number]["value"];
 
+// Cost / Revenue / Network Hashprice as in the design: each month's three bars side by side,
+// about two thirds of the month's width, with room between months.
+const GROUP_SHARE = 0.65;
+
 const emptyOf = (pick: (d: HashBalance) => ChartView) => (d: HashBalance) => pick(d).empty;
 
 export const HashBalancePage = () => {
@@ -103,7 +107,7 @@ export const HashBalancePage = () => {
       ) : (
         <>
           {data === undefined ? null : (
-            <Tiles tiles={withCostsMissing(data.costTiles, periodCostsMissing)} />
+            <Tiles columns={3} tiles={withCostsMissing(data.costTiles, periodCostsMissing)} />
           )}
           <Widget
             title="Cost / Revenue / Network Hashprice"
@@ -115,7 +119,11 @@ export const HashBalancePage = () => {
             headerAction={toggle}
           >
             {data === undefined ? null : (
-              <TimeChart formatValue={format} {...data.costRevenueNetwork} />
+              <TimeChart
+                categoryPercentage={GROUP_SHARE}
+                formatValue={format}
+                {...data.costRevenueNetwork}
+              />
             )}
           </Widget>
           {periodCostsMissing === null ? null : (

@@ -4,7 +4,7 @@
   "private": true,
   "description": "Local dev stack for Reporting Tool Lite: the mock site's public MDK workers and the app itself.",
   "dependencies": {
-    "@tetherto/mdk-core": "0.15.0",
+    "@tetherto/mdk-core": "1.0.0",
     "antminer-mdk-worker": "github:bitmain-official/antminer-mdk-worker#4fd776b4a048a1bc8284ec2eceed82b4631f960c",
     "fastify": "5.12.7",
     "ocean-mdk-worker": "github:OCEAN-xyz/mdk-wrk-minerpool-ocean#0e7e2def62bc923c6252dc946d4f602aae8bc0b0",

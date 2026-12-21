@@ -103,7 +103,19 @@ export const sourcesSchema = z.object({
 });
 export type Sources = z.infer<typeof sourcesSchema>;
 
+/** Why the app has no site config yet, and which files would give it one. */
+export const siteSetupProblemSchema = z.object({
+  code: z.enum(["ERR_CONFIG_MISSING", "ERR_CONFIG_INVALID"]),
+  message: z.string(),
+  /** The site config as the app resolved it; null when its config names none. */
+  siteConfig: z.string().nullable(),
+  /** The hardware catalogue, likewise. */
+  catalogue: z.string().nullable(),
+});
+export type SiteSetupProblem = z.infer<typeof siteSetupProblemSchema>;
+
 export const siteInfoSchema = z.object({
+  configured: z.literal(true),
   site: z.object({ name: z.string(), timezone: z.string() }),
   miningUnits: z.array(miningUnitSchema),
   models: z.array(minerModelSchema),
@@ -124,6 +136,19 @@ export const siteInfoSchema = z.object({
   }),
 });
 export type SiteInfo = z.infer<typeof siteInfoSchema>;
+
+/** The site route before anyone has written a site config: the app runs, with nothing to report on. */
+export const siteNotConfiguredSchema = z.object({
+  configured: z.literal(false),
+  problem: siteSetupProblemSchema,
+});
+
+/** What GET /site answers either way. Pages read it through the site gate, which never shows them the unconfigured half. */
+export const siteResponseSchema = z.discriminatedUnion("configured", [
+  siteInfoSchema,
+  siteNotConfiguredSchema,
+]);
+export type SiteResponse = z.infer<typeof siteResponseSchema>;
 
 // --- GET /api/reporting/operations ----------------------------------------------
 

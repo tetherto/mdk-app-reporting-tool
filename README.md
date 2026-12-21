@@ -1,4 +1,4 @@
-# mdk-app-reporting-tool
+# Reporting Tool Lite
 
 Operations and financial reporting for one mining site, as an MDK app: hashrate, power, efficiency and energy per mining unit and miner type, the fleet's status and power modes, and revenue, costs and hashprice against the network.
 
@@ -13,7 +13,7 @@ mdk add app github:<owner>/<repo>#<tag>
 
 The pages then appear under the app's sidebar group, at `/app/<name>/`, and a last-24-hours card appears on the dashboard's Home.
 
-The dashboard lends the app its MDK UI packages at runtime, and the app uses MDK 0.15.0's: install it into a dashboard on `@tetherto/mdk-react-devkit`, `mdk-react-adapter` and `mdk-ui-foundation` 0.15.0 (one created with `mdk create dashboard` from CLI 0.15.0 is).
+The dashboard lends the app its MDK UI packages at runtime, and the app uses MDK 1.0.0's: install it into a dashboard on `@tetherto/mdk-react-devkit`, `mdk-react-adapter` and `mdk-ui-foundation` 1.0.0 (one created with `mdk create dashboard` from CLI 1.0.0 is).
 
 ## How it uses MDK
 
@@ -26,7 +26,8 @@ The dashboard lends the app its MDK UI packages at runtime, and the app uses MDK
 
 ```
 mdk-app.yaml          app manifest: id, version, permissions, config defaults
-package.json          the app package (ships mdk-app.yaml, plugin/, ui/, README.md)
+package.json          the app package (ships mdk-app.yaml, config.example/, plugin/, ui/, README.md)
+config.example/       starter site config and hardware catalogue, to copy into a project
 plugin/
   mdk-plugin.json     route table, generated from ui-src/api/route-table.ts
   main.js             starts the store and the collector before the routes serve
@@ -57,7 +58,7 @@ The UI components, the query and formatting helpers, the plugin's timezone bucke
 
 Node 24 or later.
 
-MDK is at 0.15.0, from npm: `package.json` pins `@tetherto/mdk-cli` (`npm run mdk` is that CLI), and `dev/` and `ui-src/` pin the MDK packages they need, at `0.15.0`.
+MDK is at 1.0.0, from npm: `package.json` pins `@tetherto/mdk-cli` (`npm run mdk` is that CLI), and `dev/` and `ui-src/` pin the MDK packages they need, at `1.0.0`.
 
 `npm run setup` installs this repo, the dev stack and the UI, and builds `ui/` and a local dashboard. **MDK's SATEC meter worker** isn't published, so setup downloads it from the public `tetherto/mdk` release tag that matches the installed CLI, into `dev/.mdk-satec/`, and creates the dashboard with `mdk create dashboard` into `dev/apps/dashboard/` (both gitignored, [docs/mdk-friction.md](docs/mdk-friction.md)).
 
@@ -141,6 +142,12 @@ access, responses and error codes, with the [OpenAPI 3.1 document](docs/openapi.
 
 [docs/data-sources.md](docs/data-sources.md) lists what each kind of worker has to expose.
 
+### Before you have written one
+
+Installing the app does not write those files, and the app does not insist on them. Without a readable site config it starts anyway, logs a warning naming the files it looked for, and serves its pages — each saying what to write. Every report answers `503 ERR_APP_NOT_CONFIGURED` until the files are there; the rest of the stack, your own workers and apps included, runs as usual. Restart the app (`mdk run`) once you have written them.
+
+The package ships `config.example/site.json` and `config.example/hardware-catalogue.json` to start from — a named site with nothing wired yet, which the app accepts: the reports render their nothing-wired states until you add mining units, meters and models.
+
 ### Wire your pool
 
 The Financials pages read pool payouts from an MDK pool worker. Ocean is the reference: the public [Ocean worker](https://github.com/OCEAN-xyz/mdk-wrk-minerpool-ocean) (`ocean-mdk-worker`) with `apiUrl` and your account in its device opts, and the device in `site.json`'s `pool`. The worker only keeps the earnings it has fetched since it started (the previous day's, each day), so history starts when the pool is wired.
@@ -161,6 +168,7 @@ Monthly energy and operations costs are entered by hand on **Cost Input**, two t
 
 | Missing             | What happens                                                                                                                                                                                            |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site config         | Every page says which files to write and links here; `GET /site` answers `configured: false` with them, every other route `503 ERR_APP_NOT_CONFIGURED`. The app starts, and the rest of the stack runs. |
 | Pool                | Revenue figures, the Mining Revenue chart and Subsidy / Fee say the pool isn't wired. Costs, energy and network figures still render.                                                                   |
 | Market data         | USD figures, the network charts and the estimated split are unavailable. BTC figures still render.                                                                                                      |
 | Pool or market down | Wired, but its last sync failed and nothing is stored yet: the same figures say the source is wired but not loading, and `GET /site` names the error in `sources.errors`. The app retries every minute. |

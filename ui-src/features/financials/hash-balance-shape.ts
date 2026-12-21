@@ -66,10 +66,10 @@ export function toHashBalance(
     hashFigures(b, currency)[key];
 
   const grouped: SeriesSpec[] = [
-    { label: "Hash Revenue", color: COLORS.revenue, read: read("revenue") },
-    { label: "Network Hashprice", color: COLORS.network, read: read("network") },
+    { label: "Hash Revenue", color: COLORS.hashRevenue, read: read("revenue") },
+    { label: "Network Hashprice", color: COLORS.networkHashprice, read: read("network") },
   ];
-  if (withCost) grouped.unshift({ label: "Hash Cost", color: COLORS.cost, read: read("cost") });
+  if (withCost) grouped.unshift({ label: "Hash Cost", color: COLORS.hashCost, read: read("cost") });
 
   return {
     revenueTiles: [
@@ -77,7 +77,8 @@ export function toHashBalance(
       tile("Avg Network Hashprice", avg?.network),
     ],
     costTiles: [
-      { ...tile("Avg Hash Cost", avg?.cost), needs: "costs" },
+      // The tab's headline figure, in MDK's primary colour, as in the design.
+      { ...tile("Avg Hash Cost", avg?.cost), needs: "costs", accent: true },
       tile("Avg Hash Revenue", avg?.revenue),
       tile("Avg Network Hashprice", avg?.network),
     ],

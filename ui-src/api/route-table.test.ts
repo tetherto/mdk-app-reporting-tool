@@ -66,6 +66,15 @@ describe("route table nullables", () => {
 // declares the status a code arrives with; this checks the plugin sends that one.
 const RAISE: Record<string, () => unknown> = {
   ERR_APP_NOT_READY: () => callOn(pluginModule("plugin/lib/context.js"), "get"),
+  ERR_APP_NOT_CONFIGURED: () => {
+    const context = pluginModule("plugin/lib/context.js");
+    callOn(context, "set", { problem: { code: "ERR_CONFIG_MISSING", message: "no site config" } });
+    try {
+      return callOn(context, "get");
+    } finally {
+      callOn(context, "set", { problem: null });
+    }
+  },
   ERR_BAD_RANGE: () => exportOf("plugin/lib/range.js", "parseRange")({ start: 2, end: 1 }),
   ERR_BAD_COSTS: () => exportOf("plugin/lib/costs.js", "setCosts")({}, {}),
 };

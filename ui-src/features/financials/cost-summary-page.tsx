@@ -13,6 +13,10 @@ import type { CostSummary } from "./cost-summary-shape";
 import { missingOf, withCostsMissing } from "./financials-shape";
 import { useCostSummary } from "./use-financials";
 
+// As in the design: each month's price and cost bars side by side, the pair about half the
+// month's width, with room between months.
+const PRODUCTION_PAIR_SHARE = 0.46;
+
 const productionEmpty = (d: CostSummary): boolean => d.productionCost.empty;
 const allInEmpty = (d: CostSummary): boolean => d.allInCost.empty;
 const splitEmpty = (d: CostSummary): boolean =>
@@ -38,7 +42,14 @@ export const CostSummaryPage = () => {
         title="Production Cost / Price"
         state={widgetState(view, productionEmpty, chartsMissing)}
       >
-        {data === undefined ? null : <TimeChart showDataLabels {...data.productionCost} />}
+        {data === undefined ? null : (
+          <TimeChart
+            height={400}
+            showDataLabels
+            categoryPercentage={PRODUCTION_PAIR_SHARE}
+            {...data.productionCost}
+          />
+        )}
       </Widget>
       <div className="reporting-costs-row">
         {/* A card like its neighbours: the same title, loading, empty and not-wired states. */}
@@ -65,7 +76,7 @@ export const CostSummaryPage = () => {
           <Tiles columns={1} tiles={withCostsMissing(data.tiles, periodMissing)} />
         )}
         <Widget title="Avg All-in Cost" state={widgetState(view, allInEmpty, chartsMissing)}>
-          {data === undefined ? null : <TimeChart height={220} {...data.allInCost} />}
+          {data === undefined ? null : <TimeChart {...data.allInCost} />}
         </Widget>
       </div>
     </Page>

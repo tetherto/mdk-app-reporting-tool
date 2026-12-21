@@ -19,6 +19,10 @@ spec:
     - name: mu-1
       package: sealminer-mdk-worker
       config:
+        telemetryPollIntervalMs: null
+        # MDK's maintenance mark: a miner with `container: maintenance` is in maintenance.
+        metadata:
+          container: { type: string }
         devices:
           - { id: mu-1-001, opts: { address: "127.0.0.1", port: 14001, series: "A3" } }
           - { id: mu-1-002, opts: { address: "127.0.0.1", port: 14002, series: "A3" } }
@@ -98,7 +102,11 @@ spec:
           - { id: mu-1-076, opts: { address: "127.0.0.1", port: 14076, series: "A3" } }
           - { id: mu-1-077, opts: { address: "127.0.0.1", port: 14077, series: "A3" } }
           - { id: mu-1-078, opts: { address: "127.0.0.1", port: 14078, series: "A3" } }
-          - { id: mu-1-079, opts: { address: "127.0.0.1", port: 14079, series: "A3" } }
+          - {
+              id: mu-1-079,
+              opts: { address: "127.0.0.1", port: 14079, series: "A3" },
+              metadata: { container: maintenance }
+            }
           - { id: mu-1-080, opts: { address: "127.0.0.1", port: 14080, series: "A3" } }
           - { id: mu-1-081, opts: { address: "127.0.0.1", port: 14081, series: "A3" } }
           - { id: mu-1-082, opts: { address: "127.0.0.1", port: 14082, series: "A3" } }
@@ -223,6 +231,10 @@ spec:
     - name: mu-2
       package: antminer-mdk-worker
       config:
+        telemetryPollIntervalMs: null
+        # MDK's maintenance mark: a miner with `container: maintenance` is in maintenance.
+        metadata:
+          container: { type: string }
         devices:
           - {
               id: mu-2-001,
@@ -654,7 +666,8 @@ spec:
             }
           - {
               id: mu-2-108,
-              opts: { address: "127.0.0.1", port: 14308, username: "root", password: "root" }
+              opts: { address: "127.0.0.1", port: 14308, username: "root", password: "root" },
+              metadata: { container: maintenance }
             }
           - {
               id: mu-2-109,
@@ -1027,6 +1040,10 @@ spec:
     - name: mu-3
       package: whatsminer-mdk-worker
       config:
+        telemetryPollIntervalMs: null
+        # MDK's maintenance mark: a miner with `container: maintenance` is in maintenance.
+        metadata:
+          container: { type: string }
         devices:
           - {
               id: mu-3-001,
@@ -1298,7 +1315,8 @@ spec:
             }
           - {
               id: mu-3-068,
-              opts: { address: "127.0.0.1", port: 14468, apiVersion: "3.0.3", password: "super" }
+              opts: { address: "127.0.0.1", port: 14468, apiVersion: "3.0.3", password: "super" },
+              metadata: { container: maintenance }
             }
           - {
               id: mu-3-069,
@@ -1831,6 +1849,10 @@ spec:
     - name: mu-4
       package: antminer-mdk-worker
       config:
+        telemetryPollIntervalMs: null
+        # MDK's maintenance mark: a miner with `container: maintenance` is in maintenance.
+        metadata:
+          container: { type: string }
         devices:
           - {
               id: mu-4-001,
@@ -1898,7 +1920,8 @@ spec:
             }
           - {
               id: mu-4-017,
-              opts: { address: "127.0.0.1", port: 14617, username: "root", password: "root" }
+              opts: { address: "127.0.0.1", port: 14617, username: "root", password: "root" },
+              metadata: { container: maintenance }
             }
           - {
               id: mu-4-018,
@@ -2635,6 +2658,7 @@ spec:
     - name: pool
       package: ocean-mdk-worker
       config:
+        telemetryPollIntervalMs: null
         devices:
           - {
               id: ocean,
@@ -2643,6 +2667,7 @@ spec:
     - name: market
       package: ../../workers/mempool
       config:
+        telemetryPollIntervalMs: null
         devices:
           - { id: mempool, opts: { baseUrl: "http://127.0.0.1:15200" } }
   apps:

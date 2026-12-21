@@ -22,11 +22,11 @@ Passwords for dashboard users must be at least 12 characters.
 
 ## Which build to test
 
-This round tests **`tetherto/mdk-app-reporting-tool-prv`, branch `main`**, on MDK 0.15.0 from npm:
+This round tests **`tetherto/mdk-app-reporting-tool-prv`, branch `main`**, on MDK 1.0.0 from npm:
 
 | Repo and ref                                       | What it is                                                                     |
 | -------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `mdk-app-reporting-tool-prv` `main`                | **This round.** MDK 0.15.0 from npm, package `reporting-tool-lite`.            |
+| `mdk-app-reporting-tool-prv` `main`                | **This round.** MDK 1.0.0 from npm, package `reporting-tool-lite`.             |
 | `mdk-app-reporting-tool-prv` `test/release-0.14.0` | The earlier round: MDK 0.14.0 vendored in `vendor/mdk/` before it was on npm.  |
 | `mdk-app-reporting-tool` (public mirror)           | Released v0.13.0, and its package is named `@tetherto/mdk-app-reporting-tool`. |
 
@@ -43,7 +43,7 @@ cd mdk-app-reporting-tool-prv
 npm run setup
 ```
 
-Setup installs MDK 0.15.0 from npm, fetches MDK's SATEC worker from the `v0.15.0` release, builds the app's UI and creates a local dashboard in `dev/apps/dashboard` with `mdk create dashboard`. The first run takes a few minutes. After you pull a change to the MDK version, run `npm run setup` again: it notices the new version and creates the dashboard again.
+Setup installs MDK 1.0.0 from npm, fetches MDK's SATEC worker from the `v1.0.0` release, builds the app's UI and creates a local dashboard in `dev/apps/dashboard` with `mdk create dashboard`. The first run takes a few minutes. After you pull a change to the MDK version, run `npm run setup` again: it notices the new version and creates the dashboard again.
 
 Optional, to confirm the build before testing:
 
@@ -93,7 +93,7 @@ Go to http://localhost:3030 and sign in. The app's pages are in the sidebar unde
 | An A6 stack                 | The same, in `dev/edge/.mdk` or `dev/short/.mdk`.                                                                                |
 | The dashboard               | Delete `dev/apps/dashboard`, then `npm run setup`: it creates the dashboard again.                                               |
 
-The mock site is deterministic: the same time always gives the same readings, market data included, so a reset doesn't change the numbers. You can't switch a single miner off by hand; the simulation decides which miners are offline, sleeping or in maintenance.
+The mock site is deterministic: the same time always gives the same readings, market data included, so a reset doesn't change the numbers. You can't switch a single miner off by hand; the simulation decides which miners are offline or sleeping. The miners in maintenance are a fixed set, one per mining unit, declared in `dev/mdk.yaml`.
 
 ### A6. Edge cases and a short history
 
@@ -150,8 +150,8 @@ It covers Operations (hashrate, power, efficiency, energy, miner counts and stat
 This is the operator's path: an MDK project, the app installed into it, and a dashboard. Use the MDK CLI from npm. In these steps, `mdk` means:
 
 ```bash
-alias mdk="npx --yes @tetherto/mdk-cli@0.15.0"
-mdk --version    # 0.15.0
+alias mdk="npx --yes @tetherto/mdk-cli@1.0.0"
+mdk --version    # 1.0.0
 ```
 
 The project uses the same Kernel and Gateway ports as the standalone stack, so stop that one first, or give this
@@ -201,7 +201,11 @@ Name the app `reporting`: B4's Cost Input rule names that resource, and the test
 
 ### B3. Give the app a site config
 
-The app won't start without a site config and a hardware catalogue. With none, `mdk run` stops with `ERR_CONFIG_MISSING: site config (<project>/config/site.json)` and the Gateway never starts. Both files are read from the project directory. For a quick start, copy the mock site's:
+The app reads a site config and a hardware catalogue from the project directory, at the paths its `config` block in `mdk.yaml` names (`./config/site.json` and `./config/hardware-catalogue.json` by default). Nothing writes them for you.
+
+Run B5 once **before** writing them, as a test of its own: the stack must start, `mdk run` must print a warning naming both files, and every Reporting page must say "This app has no site config yet" with a link to the README. The other apps and workers must run normally. Before this was fixed, `mdk run` stopped with `ERR_CONFIG_MISSING` and nothing started at all.
+
+Then give it a config. For a quick start, copy the mock site's:
 
 ```bash
 mkdir config
@@ -209,6 +213,8 @@ cp /path/to/mdk-app-reporting-tool-prv/dev/config/*.json config/
 ```
 
 They name workers (`mu-1` … `mu-4`, `pm-01` …, `ocean`, `mempool`) that this project doesn't have, so the app runs with nothing wired: the empty-site test cases. To test with data, use the standalone setup, or add real workers to `mdk.yaml` and write the site config as the README's "Run it on a real site" describes.
+
+`config.example/` in the package is the other starting point: a named site with no mining units, which the app accepts and reports nothing on.
 
 ### B4. Roles for viewers and cost editors
 
@@ -259,14 +265,15 @@ If you change `spec.rbac` while the stack runs, apply it with `mdk rbac apply`.
 
 ### Install and start
 
-| ID   | Setup | Steps                             | Expected                                                                                                                                                                                                                                              |
-| ---- | ----- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| IN-1 | S     | A1, then `npm run check`          | Every step passes; the last line says the app is valid: 7 routes, 2 permission rules, UI.                                                                                                                                                             |
-| IN-2 | S     | `npm start` on a fresh `dev/.mdk` | Kernel, 4 miner workers, `pool`, `market`, `app reporting` and the Gateway report ready. History is seeded once.                                                                                                                                      |
-| IN-3 | P     | B2                                | `✔ Added app reporting → reporting-tool-lite`; `mdk.yaml` gains the `spec.apps` entry and the `app-reporting` role, and `package.json` pins the commit the ref resolved to. A different package name means the wrong build (see Which build to test). |
-| IN-4 | P     | Start with no `config/` (skip B3) | `mdk run` stops with `ERR_CONFIG_MISSING` naming the missing file.                                                                                                                                                                                    |
-| IN-5 | P     | B3, B5                            | `✔ app reporting ready`, `✔ gateway listening`.                                                                                                                                                                                                       |
-| IN-6 | S, P  | Restart the stack                 | Reports keep their history; costs entered before the restart are still there.                                                                                                                                                                         |
+| ID    | Setup | Steps                             | Expected                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ----- | ----- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| IN-1  | S     | A1, then `npm run check`          | Every step passes; the last line says the app is valid: 7 routes, 2 permission rules, UI.                                                                                                                                                                                                                                                                                                                                               |
+| IN-2  | S     | `npm start` on a fresh `dev/.mdk` | Kernel, 4 miner workers, `pool`, `market`, `app reporting` and the Gateway report ready. History is seeded once.                                                                                                                                                                                                                                                                                                                        |
+| IN-3  | P     | B2                                | `✔ Added app reporting → reporting-tool-lite`; `mdk.yaml` gains the `spec.apps` entry and the `app-reporting` role, and `package.json` pins the commit the ref resolved to. A different package name means the wrong build (see Which build to test).                                                                                                                                                                                   |
+| IN-4  | P     | Start with no `config/` (skip B3) | The whole stack starts: `✔ app reporting ready`, `✔ gateway listening`, the project's own workers and apps too. `mdk run` warns that the app has no site config, naming `config/site.json` and `config/hardware-catalogue.json`. Every Reporting page says "This app has no site config yet" and links to the README; the Home card says the same. `GET /apps/reporting/api/reporting/operations` answers 503 `ERR_APP_NOT_CONFIGURED`. |
+| IN-4b | P     | After IN-4, do B3 and restart     | `✔ app reporting ready`; the pages render the empty site instead of the notice.                                                                                                                                                                                                                                                                                                                                                         |
+| IN-5  | P     | B3, B5                            | `✔ app reporting ready`, `✔ gateway listening`.                                                                                                                                                                                                                                                                                                                                                                                         |
+| IN-6  | S, P  | Restart the stack                 | Reports keep their history; costs entered before the restart are still there.                                                                                                                                                                                                                                                                                                                                                           |
 
 ### Navigation and permissions
 
@@ -302,17 +309,17 @@ If you change `spec.rbac` while the stack runs, apply it with `mdk rbac apply`.
 
 ### Operations
 
-| ID   | Setup | Page       | Steps                                                      | Expected                                                                                                                                                                                                        |
-| ---- | ----- | ---------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| OP-1 | S     | Dashboard  | Open it                                                    | Four cards: Hashrate (with dashed Nominal Hashrate), Power Consumption, Site Efficiency (with Nominal), Miners Status (stacked: Online, Error, Offline, Sleep, Maintenance).                                    |
-| OP-2 | S     | Dashboard  | Expand a card (corner icon)                                | The chart fills the screen; closing returns to the grid.                                                                                                                                                        |
-| OP-3 | S     | Hashrate   | Switch Site View / Miner Type View / Mining Unit View      | Site: one series. Miner type: SEALMINER A3 Pro Air, Antminer S23 and WhatsMiner M70S. Mining unit: one bar per unit, averaged over the period, with a Mining Unit filter instead of bucket buttons.             |
-| OP-4 | S     | Hashrate   | Hover a chart point                                        | Tooltip with the bucket's time and value in PH/s.                                                                                                                                                               |
-| OP-5 | S     | Energy     | Open the **Consumption** view                              | Energy per meter (PM-01 … PM-04) and the site meter, in MWh. **Export** downloads a CSV of the current view.                                                                                                    |
-| OP-6 | S     | Efficiency | Switch views                                               | W/TH/s per site, model and unit, with nominal efficiency.                                                                                                                                                       |
-| OP-7 | S     | Miners     | Open it                                                    | "Data Update Feed" banner: "Last data updated at DD-MM-YYYY HH:mm" and Refresh; total miner count 800, split 400 Antminer S23 / 200 SEALMINER A3 Pro Air / 200 WhatsMiner M70S; a status chart over the period. |
-| OP-8 | S     | Miners     | **Refresh**, then the Miners Offline / in Maintenance tabs | The snapshot time moves to now; each tab shows that subset's counts.                                                                                                                                            |
-| OP-9 | S     | All        | Compare Dashboard's hashrate with Home's 24h average       | They agree for the last day.                                                                                                                                                                                    |
+| ID   | Setup | Page       | Steps                                                      | Expected                                                                                                                                                                                                   |
+| ---- | ----- | ---------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OP-1 | S     | Dashboard  | Open it                                                    | Four cards: Hashrate (with dashed Nominal Hashrate), Power Consumption, Site Efficiency (with Nominal), Miners Status (stacked: Online, Error, Offline, Sleep, Maintenance).                               |
+| OP-2 | S     | Dashboard  | Expand a card (corner icon)                                | The chart fills the screen; closing returns to the grid.                                                                                                                                                   |
+| OP-3 | S     | Hashrate   | Switch Site View / Miner Type View / Mining Unit View      | Site: one series. Miner type: SEALMINER A3 Pro Air, Antminer S23 and WhatsMiner M70S. Mining unit: one bar per unit, averaged over the period, with a Mining Unit filter instead of bucket buttons.        |
+| OP-4 | S     | Hashrate   | Hover a chart point                                        | Tooltip with the bucket's time and value in PH/s.                                                                                                                                                          |
+| OP-5 | S     | Energy     | Open the **Consumption** view                              | Energy per meter (PM-01 … PM-04) and the site meter, in MWh. **Export** downloads a CSV of the current view.                                                                                               |
+| OP-6 | S     | Efficiency | Switch views                                               | W/TH/s per site, model and unit, with nominal efficiency.                                                                                                                                                  |
+| OP-7 | S     | Miners     | Open it                                                    | "Snapshot data" banner: "Miner counts as of DD-MM-YYYY HH:mm" and Refresh; total miner count 800, split 400 Antminer S23 / 200 SEALMINER A3 Pro Air / 200 WhatsMiner M70S; a status chart over the period. |
+| OP-8 | S     | Miners     | **Refresh**, then the Miners Offline / in Maintenance tabs | The snapshot time moves to now; each tab shows that subset's counts.                                                                                                                                       |
+| OP-9 | S     | All        | Compare Dashboard's hashrate with Home's 24h average       | They agree for the last day.                                                                                                                                                                               |
 
 ### Financials
 
@@ -415,7 +422,6 @@ As of 25 Nov 2026, with MDK 0.14.0 from npm.
 | `mdk create dashboard` (and setup) print npm's `Cannot read properties of null (reading 'edgesOut')` while installing the dashboard, then retry with `--legacy-peer-deps`.                                                          | MDK / npm 11.0–11.5 | None needed: the retry installs it. Upgrade to npm 11.6 to drop the error.           |
 | A stack without `spec.network.dht` joins the public DHT. Where outbound UDP is blocked, workers fail with `ERR_WORKER_IDENTITY_UNAVAILABLE` while the Kernel, app and Gateway report ready; `mdk run` prints a hint naming the fix. | MDK                 | Set `spec.network.dht` (the dev stack does).                                         |
 | A viewer can edit Cost Input and only learns on save that they may not. MDK doesn't tell an app's UI what the user may do.                                                                                                          | MDK                 | None; the save is refused correctly.                                                 |
-| The app has no default site config, so installed alone it stops the whole stack (`ERR_CONFIG_MISSING`).                                                                                                                             | App                 | Write `config/site.json` and `config/hardware-catalogue.json` (B3).                  |
 | A market or pool worker whose API requests hang (a network that drops them) fails with `ERR_MDK_CLIENT_UNAVAILABLE: CHANNEL_DESTROYED` instead of its own error (`ERR_MEMPOOL_UNREACHABLE`).                                        | MDK                 | None needed: the notice says the source is wired but not loading, whatever the code. |
 | On a stack's first start, Financials say no market data is wired until the first market sync, a minute or so after the seed.                                                                                                        | App                 | Wait a minute and reload.                                                            |
 

@@ -2,14 +2,46 @@
 
 // The app's background logic, run once before the routes serve: open the
 // store, backfill the mock site's history when configured, start the collector.
+//
+// Without a site config it does none of that and returns: an app that threw
+// here would take `mdk run` down with it, and with it every other app and
+// worker in the stack. See lib/context.js.
 
+const path = require("path");
 const context = require("./lib/context");
-const { loadConfig } = require("./lib/site-config");
+const { loadConfigOrProblem } = require("./lib/site-config");
 const { openStore } = require("./lib/store");
 const { createCollector } = require("./lib/collector");
 
+/** The starter files the package ships, to copy and fill in. */
+const EXAMPLE_DIR = path.join(__dirname, "..", "config.example");
+
+/** The warning `mdk run` prints for an app nobody has given a site config yet. */
+function describeProblem(problem) {
+  const files = [problem.siteConfig, problem.catalogue].filter((p) => p !== null);
+  if (files.length === 0)
+    return `${problem.message}\nSet \`siteConfig\` and \`catalogue\` in this app's \`config\` block in mdk.yaml.`;
+  const start =
+    problem.code === "ERR_CONFIG_MISSING"
+      ? `Start from the files this package ships: cp ${path.join(EXAMPLE_DIR, "*.json")} ` +
+        `${path.dirname(files[0])}/`
+      : "Fix the file it names";
+  return (
+    `${problem.message}\n` +
+    `The app reads ${files.join(" and ")}. ${start}, then fill in your site ` +
+    '(the app\'s README, "Run it on a real site").\n' +
+    "Until then the app serves its pages, which say the same, and its reports answer 503."
+  );
+}
+
 module.exports = async function main(appConfig, { logger }) {
-  const config = loadConfig(appConfig);
+  const { config, problem } = loadConfigOrProblem(appConfig);
+  if (problem) {
+    logger.warn("reporting-tool-lite has no site config: %s", describeProblem(problem));
+    context.set({ problem });
+    return;
+  }
+
   const store = openStore(appConfig.dataDir, { timezone: config.site.timezone });
 
   if (config.seed) {

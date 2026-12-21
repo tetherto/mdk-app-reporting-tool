@@ -19,9 +19,18 @@ export const bucketLabels = (report: {
 }): string[] =>
   report.buckets.map((b) => bucketLabel(b.ts, report.range.granularity, report.range.timezone));
 
-type TrendOptions = { model?: string; title?: string; withNominal?: boolean };
+type TrendOptions = {
+  model?: string;
+  title?: string;
+  withNominal?: boolean;
+  /** The metric's own line in the legend; `title` by default. The nominal line is "Nominal <title>". */
+  actualLabel?: string;
+};
 
-/** A metric and (optionally) its nominal value over the period, for the site or one miner type. */
+/**
+ * A metric and its nominal value over the period, for the site or one miner type. The nominal
+ * line is drawn when the metric has one (`nominalLine`), unless `withNominal` says otherwise.
+ */
 export function metricTrend(
   report: OperationsReport,
   metric: Metric,
@@ -29,7 +38,7 @@ export function metricTrend(
 ): ChartView {
   const model = options.model ?? ALL;
   const title = options.title ?? metric.label;
-  const withNominal = options.withNominal ?? true;
+  const withNominal = options.withNominal ?? metric.nominalLine;
 
   const actual = report.buckets.map((b) =>
     model === ALL ? metric.cut(b).site : (metric.cut(b).byModel[model] ?? null),
@@ -45,7 +54,7 @@ export function metricTrend(
 
   const series: ChartSeries[] = [
     {
-      label: title,
+      label: options.actualLabel ?? title,
       values: scaled.values.slice(0, actual.length),
       color: COLORS.actual,
       type: "line",

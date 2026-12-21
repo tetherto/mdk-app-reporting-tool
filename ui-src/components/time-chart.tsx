@@ -11,6 +11,11 @@ type TimeChartProps = Pick<ChartView, "labels" | "series" | "unit" | "valueUnit"
   formatValue?: (v: number) => string;
   /** Value labels on the bars where they fit, never for a zero (MDK's `showDataLabels="auto"`). */
   showDataLabels?: boolean;
+  /**
+   * The share of each bucket its bars take together (Chart.js `categoryPercentage`), so a pair
+   * of bars stays side by side with room between buckets; MDK's default (0.9) otherwise.
+   */
+  categoryPercentage?: number;
 };
 
 /**
@@ -47,8 +52,13 @@ const toLine = (s: ChartSeries): BarChartLine => ({
 });
 
 /** The chart's datasets, by MDK's buildBarChartData, with its draw order. */
-const timeChartData = (labels: string[], series: readonly ChartSeries[]) =>
+const timeChartData = (
+  labels: string[],
+  series: readonly ChartSeries[],
+  categoryPercentage?: number,
+) =>
   buildBarChartData({
+    ...(categoryPercentage === undefined ? {} : { categoryPercentage }),
     labels,
     series: series.filter((s) => s.type !== "line").map(toBar),
     lines: series.filter((s) => s.type === "line").map(toLine),
@@ -68,9 +78,13 @@ export const TimeChart = ({
   height = 280,
   formatValue = formatChartValue,
   showDataLabels,
+  categoryPercentage,
 }: TimeChartProps) => {
   const hasRight = series.some((s) => s.axis === "right");
-  const data = useMemo(() => timeChartData(labels, series), [labels, series]);
+  const data = useMemo(
+    () => timeChartData(labels, series, categoryPercentage),
+    [labels, series, categoryPercentage],
+  );
   // The tooltip: the bucket, then each value as its axis's ticks write it, with its unit.
   const options = useMemo(
     () =>

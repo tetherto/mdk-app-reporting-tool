@@ -1,10 +1,10 @@
-import { useQueryView as bs, useMdkApp as ye, createQueryGate as ws, useMappedView as q, usePeriod as Pe, useQueryClient as Ss, useRefreshAction as ks, useNow as Ps, defineMdkApp as zs, MDK_APP_PANEL_SLOT as Es } from "@tetherto/mdk-react-adapter";
-import { SimpleTooltip as Os, InfoCircleIcon as Cs, Typography as me, UNITS as $, formatBitcoin as $s, FALLBACK as ze, formatNumber as Vr, formatChartDate as Jr, DATE_TIME_FORMAT as Ts, formatValueUnit as Kr, buildBarChartOptions as Ns, BarChart as As, buildBarChartData as Is, EmptyState as Rs, ChartContainer as Us, PlugIcon as Ms, RightArrowIcon as Zs, ExternalLinkIcon as Ds, Button as De, CollapseIcon as Fs, ExpandIcon as js, TIME as Ls, ErrorCard as Tt, Loader as Nt, HASHRATE_TH_S_SCALES as _n, POWER_W_SCALES as At, CHART_COLORS as k, MINER_STATUS_CHART_COLORS as Je, scaleSeriesToUnit as Yr, PeriodControl as Ee, MONTHS as Bs, formatFixed as xs, Select as Gr, SelectTrigger as qr, SelectValue as Xr, SelectContent as Qr, SelectItem as tn, Input as Ws, DataTable as bn, SingleStatCard as Xe, W_TO_MW as Wt, BTC_SATS as It, BITCOIN_UNIT_LABELS as Gn, CURRENCY as mt, isBitcoinUnit as eo, scaleToUnit as tt, DoughnutChart as wn, SegmentedControl as Fe, BitcoinUnitToggle as to, BITCOIN_UNITS as Hs, Tabs as Vs, TabsList as Js, TabsTrigger as it, TabsContent as at, ControlGroup as Ks, ExportButton as Ys, CoreAlert as Gs, LiveIcon as qs, Tag as Xs, OperationsNavIcon as Qs, FinancialsNavIcon as ei } from "@tetherto/mdk-react-devkit";
-import { jsx as d, jsxs as b, Fragment as ge } from "react/jsx-runtime";
-import { Link as no, useSearchParams as Oe, useNavigate as ti } from "react-router";
-import { useMemo as Ie, useState as L, useCallback as X } from "react";
-import { periodSearchParams as Sn, zonedDayOf as ni, mdkFetchParsed as ri, describeRequestError as oi, toCsvColumns as si, downloadText as ii, presetGranularity as ai, periodRange as ci, buildAppPagePath as ui } from "@tetherto/mdk-ui-foundation";
-const x = {
+import { useQueryView as zs, useMdkApp as ge, createQueryGate as Os, useMappedView as J, usePeriod as Ee, useQueryClient as Cs, useRefreshAction as $s, useNow as Ns, defineMdkApp as Ts, MDK_APP_PANEL_SLOT as Is } from "@tetherto/mdk-react-adapter";
+import { SimpleTooltip as As, InfoCircleIcon as Rs, Typography as we, UNITS as A, formatNumber as Jr, FALLBACK as ze, formatValueUnit as Kr, formatBitcoin as Us, formatChartDate as Gr, DATE_TIME_FORMAT as Ms, buildBarChartOptions as Zs, BarChart as Ds, buildBarChartData as Ls, EmptyState as Fs, ChartContainer as js, PlugIcon as Bs, RightArrowIcon as xs, ExternalLinkIcon as Yr, Button as tt, CollapseIcon as Ws, ExpandIcon as Hs, TIME as Vs, ErrorCard as At, Loader as Rt, HASHRATE_TH_S_SCALES as _n, POWER_W_SCALES as ct, CHART_COLORS as P, MINER_STATUS_CHART_COLORS as Je, scaleSeriesToUnit as qr, PeriodControl as Oe, MONTHS as Js, formatFixed as Ks, Select as Xr, SelectTrigger as Qr, SelectValue as eo, SelectContent as to, SelectItem as nn, Input as Gs, DataTable as bn, SingleStatCard as Xe, W_TO_MW as Ht, BTC_SATS as Ut, BITCOIN_UNIT_LABELS as qn, CURRENCY as bt, isBitcoinUnit as no, scaleToUnit as De, DoughnutChart as wn, SegmentedControl as Le, BitcoinUnitToggle as ro, BITCOIN_UNITS as Ys, Tabs as qs, TabsList as Xs, TabsTrigger as dt, TabsContent as ft, ControlGroup as Qs, ExportButton as ei, CoreAlert as ti, LiveIcon as ni, Tag as oo, OperationsNavIcon as ri, FinancialsNavIcon as oi } from "@tetherto/mdk-react-devkit";
+import { jsx as d, jsxs as b, Fragment as Q } from "react/jsx-runtime";
+import { Link as so, useSearchParams as Ce, useNavigate as si } from "react-router";
+import { useMemo as Ae, useState as j, useCallback as ee } from "react";
+import { periodSearchParams as Sn, zonedDayOf as ii, mdkFetchParsed as ai, describeRequestError as ci, toCsvColumns as ui, downloadText as li, presetGranularity as di, periodRange as fi, buildAppPagePath as hi } from "@tetherto/mdk-ui-foundation";
+const W = {
   DASHBOARD: "",
   HASHRATE: "hashrate",
   ENERGY: "energy",
@@ -16,35 +16,35 @@ const x = {
   HASH_BALANCE: "hash-balance",
   ENERGY_BALANCE: "energy-balance",
   COST_INPUT: "cost-input"
-}, ro = () => /* @__PURE__ */ d(
-  Os,
+}, io = () => /* @__PURE__ */ d(
+  As,
   {
     side: "left",
     content: "Power drawn by mining miners per unit of hashrate. Nominal is the hardware catalogue's rating for the fleet: nominal power over nominal hashrate.",
-    children: /* @__PURE__ */ d("span", { className: "reporting-info", role: "img", "aria-label": "About site efficiency", children: /* @__PURE__ */ d(Cs, { size: 14 }) })
+    children: /* @__PURE__ */ d("span", { className: "reporting-info", role: "img", "aria-label": "About site efficiency", children: /* @__PURE__ */ d(Rs, { size: 14 }) })
   }
-), _e = ({ title: e, actions: t, headerAction: n, children: r }) => /* @__PURE__ */ b("section", { className: "reporting-page", children: [
+), ve = ({ title: e, actions: t, headerAction: n, children: r }) => /* @__PURE__ */ b("section", { className: "reporting-page", children: [
   /* @__PURE__ */ b("header", { className: "reporting-page__header", children: [
-    /* @__PURE__ */ d(me, { variant: "heading3", children: e }),
+    /* @__PURE__ */ d(we, { variant: "heading3", children: e }),
     n
   ] }),
-  t === void 0 ? null : /* @__PURE__ */ d(oo, { children: t }),
+  t === void 0 ? null : /* @__PURE__ */ d(ao, { children: t }),
   r
-] }), oo = ({ children: e }) => /* @__PURE__ */ d("div", { className: "reporting-page__toolbar", children: e }), li = $.ENERGY_MWH, kn = (e) => ({
+] }), ao = ({ children: e }) => /* @__PURE__ */ d("div", { className: "reporting-page__toolbar", children: e }), pi = A.ENERGY_MWH, kn = (e) => ({
   maximumFractionDigits: e,
   minimumFractionDigits: 0
-}), Q = (e, t = 2) => Vr(e, kn(t), ze), _t = (e, t = 2) => Kr(e.value, e.unit, kn(t), ze), di = {
+}), B = (e, t = 2) => Jr(e, kn(t), ze), nt = (e, t = 2) => Kr(e.value, e.unit, kn(t), ze), mi = {
   hour: "yyyy-MM-dd HH:mm",
   day: "yyyy-MM-dd",
   week: "yyyy-MM-dd",
   month: "yyyy-MM"
-}, fi = (e, t, n) => Jr(e, !0, di[t], ze, n), so = (e, t) => Jr(e, !0, Ts, ze, t), hi = "$k/BTC", bt = (e, t) => $s(e, t, ze), le = (e, t, n = 2) => Kr(e, t, kn(n), ze), Ye = (e, t = 0) => le(e, "$", t), qn = (e) => Q(e), pi = 24, io = (e) => e.axis === "right" ? { yAxisID: "y1" } : {}, mi = (e) => ({
+}, gi = (e, t, n) => Gr(e, !0, mi[t], ze, n), vi = (e, t) => Gr(e, !0, Ms, ze, t), yi = "$k/BTC", Pt = (e, t) => Us(e, t, ze), le = (e, t, n = 2) => Kr(e, t, kn(n), ze), Ge = (e, t = 0) => le(e, "$", t), Xn = (e) => B(e), _i = 24, co = (e) => e.axis === "right" ? { yAxisID: "y1" } : {}, bi = (e) => ({
   label: e.label,
   values: e.values,
   color: e.color,
   stack: e.stack,
-  ...io(e)
-}), gi = (e) => ({
+  ...co(e)
+}), wi = (e) => ({
   label: e.label,
   values: e.values,
   color: e.color,
@@ -52,12 +52,13 @@ const x = {
   tension: 0,
   pointRadius: 0,
   spanGaps: !1,
-  ...io(e)
-}), vi = (e, t) => Is({
+  ...co(e)
+}), Si = (e, t, n) => Ls({
+  ...n === void 0 ? {} : { categoryPercentage: n },
   labels: e,
-  series: t.filter((n) => n.type !== "line").map(mi),
-  lines: t.filter((n) => n.type === "line").map(gi)
-}), Z = ({
+  series: t.filter((r) => r.type !== "line").map(bi),
+  lines: t.filter((r) => r.type === "line").map(wi)
+}), L = ({
   labels: e,
   series: t,
   unit: n,
@@ -65,27 +66,31 @@ const x = {
   rightUnit: o,
   stacked: s,
   height: i = 280,
-  formatValue: a = qn,
-  showDataLabels: u
+  formatValue: a = Xn,
+  showDataLabels: u,
+  categoryPercentage: c
 }) => {
-  const c = t.some((h) => h.axis === "right"), l = Ie(() => vi(e, t), [e, t]), f = Ie(
-    () => Ns({
+  const l = t.some((g) => g.axis === "right"), f = Ae(
+    () => Si(e, t, c),
+    [e, t, c]
+  ), h = Ae(
+    () => Zs({
       yTicksFormatter: a,
-      yRightTicksFormatter: c ? qn : null,
-      categoryTicksPadding: pi,
+      yRightTicksFormatter: l ? Xn : null,
+      categoryTicksPadding: _i,
       yUnit: n,
-      yRightUnit: c ? o : void 0,
+      yRightUnit: l ? o : void 0,
       yUnitPlacement: "top",
       tooltip: { showTitle: !0 },
       tooltipUnits: { y: r, y1: o }
     }),
-    [c, a, n, r, o]
+    [l, a, n, r, o]
   );
   return /* @__PURE__ */ d("div", { className: "reporting-time-chart", children: /* @__PURE__ */ d(
-    As,
+    Ds,
     {
-      data: l,
-      options: f,
+      data: f,
+      options: h,
       height: i,
       isStacked: s,
       showDataLabels: u === !0 ? "auto" : !1,
@@ -93,8 +98,8 @@ const x = {
       legendPosition: "bottom"
     }
   ) });
-}, wt = ({ icon: e, message: t, action: n, size: r = "block" }) => /* @__PURE__ */ d(
-  Rs,
+}, rt = ({ icon: e, message: t, action: n, size: r = "block" }) => /* @__PURE__ */ d(
+  Fs,
   {
     className: r === "inline" ? "reporting-notice reporting-notice--inline" : "reporting-notice",
     image: e ?? "simple",
@@ -103,7 +108,7 @@ const x = {
     description: t,
     action: n
   }
-), yi = "https://github.com/tetherto/mdk-app-reporting-tool#", ao = {
+), ki = "https://github.com/tetherto/mdk-app-reporting-tool#", uo = {
   pool: {
     text: "No pool is wired.",
     short: "No pool wired",
@@ -134,7 +139,7 @@ const x = {
     // The pool is wired and the operator can't change what it reports, so this
     // points to the estimate rather than to setup docs.
     link: "See the estimate",
-    page: x.REVENUE_SUMMARY
+    page: W.REVENUE_SUMMARY
   },
   split: {
     text: "The subsidy / fee split is unavailable: the pool doesn't report it and there is no network fee data for these days.",
@@ -146,48 +151,48 @@ const x = {
     text: "No costs entered for this period.",
     short: "No costs entered",
     link: "Open Cost Input",
-    page: x.COST_INPUT
+    page: W.COST_INPUT
   },
   costsPartial: {
     text: "Costs aren't entered for every month of this period, so its totals can't be worked out.",
     short: "Costs missing for some months",
     link: "Open Cost Input",
-    page: x.COST_INPUT
+    page: W.COST_INPUT
   }
 };
 function D(e, t, n = null) {
   return e.status === "loading" ? { kind: "loading" } : e.status === "error" ? { kind: "error", message: e.message } : n !== null ? { kind: "not-wired", source: n } : t(e.data) ? { kind: "empty" } : { kind: "data" };
 }
-const _i = ({ source: e }) => {
-  const t = ao[e];
-  return "page" in t ? /* @__PURE__ */ b(no, { className: "reporting-notice__link", to: `../${t.page}`, children: [
+const Pi = ({ source: e }) => {
+  const t = uo[e];
+  return "page" in t ? /* @__PURE__ */ b(so, { className: "reporting-notice__link", to: `../${t.page}`, children: [
     t.link,
-    /* @__PURE__ */ d(Zs, {})
+    /* @__PURE__ */ d(xs, {})
   ] }) : /* @__PURE__ */ b(
     "a",
     {
       className: "reporting-notice__link",
-      href: yi + t.anchor,
+      href: ki + t.anchor,
       target: "_blank",
       rel: "noreferrer",
       children: [
         t.link,
-        /* @__PURE__ */ d(Ds, { size: 12 })
+        /* @__PURE__ */ d(Yr, { size: 12 })
       ]
     }
   );
-}, Rt = ({ source: e, size: t = "block" }) => {
-  const { text: n, short: r } = ao[e], o = t === "inline";
+}, Mt = ({ source: e, size: t = "block" }) => {
+  const { text: n, short: r } = uo[e], o = t === "inline";
   return /* @__PURE__ */ d(
-    wt,
+    rt,
     {
-      icon: /* @__PURE__ */ d(Ms, { size: o ? 14 : 32 }),
+      icon: /* @__PURE__ */ d(Bs, { size: o ? 14 : 32 }),
       message: t === "block" ? n : o ? r : `${r}.`,
-      action: /* @__PURE__ */ d(_i, { source: e }),
+      action: /* @__PURE__ */ d(Pi, { source: e }),
       size: o ? "inline" : "block"
     }
   );
-}, bi = "No data in this period. Pick another range above.", N = ({
+}, Ei = "No data in this period. Pick another range above.", T = ({
   title: e,
   state: t,
   titleExtra: n,
@@ -195,27 +200,27 @@ const _i = ({ source: e }) => {
   expandable: o = !1,
   notWiredSize: s = "block",
   highlightedValue: i,
-  emptyMessage: a = bi,
+  emptyMessage: a = Ei,
   className: u,
   children: c
 }) => {
-  const [l, f] = L(!1), h = ["reporting-widget"];
+  const [l, f] = j(!1), h = ["reporting-widget"];
   l && h.push("reporting-widget--expanded"), u !== void 0 && h.push(u);
   let g;
   return (r !== void 0 || o) && (g = /* @__PURE__ */ b("div", { className: "reporting-widget__actions", children: [
     r,
     o ? /* @__PURE__ */ d(
-      De,
+      tt,
       {
         variant: "ghost",
         "aria-label": l ? `Collapse ${e}` : `Expand ${e}`,
         title: l ? "Collapse" : "Expand",
-        icon: l ? /* @__PURE__ */ d(Fs, {}) : /* @__PURE__ */ d(js, {}),
+        icon: l ? /* @__PURE__ */ d(Ws, {}) : /* @__PURE__ */ d(Hs, {}),
         onClick: () => f((m) => !m)
       }
     ) : null
   ] })), /* @__PURE__ */ d(
-    Us,
+    js,
     {
       className: h.join(" "),
       title: e,
@@ -225,22 +230,54 @@ const _i = ({ source: e }) => {
       error: t.kind === "error" ? t.message : void 0,
       empty: t.kind === "empty",
       highlightedValue: i,
-      emptyMessage: /* @__PURE__ */ d(wt, { message: a }),
-      children: /* @__PURE__ */ d(wi, { state: t, notWiredSize: s, children: c })
+      emptyMessage: /* @__PURE__ */ d(rt, { message: a }),
+      children: /* @__PURE__ */ d(zi, { state: t, notWiredSize: s, children: c })
     }
   );
-}, wi = ({ state: e, notWiredSize: t, children: n }) => e.kind === "not-wired" ? /* @__PURE__ */ d(Rt, { source: e.source, size: t }) : /* @__PURE__ */ d(ge, { children: n });
-function nn(e) {
+}, zi = ({ state: e, notWiredSize: t, children: n }) => e.kind === "not-wired" ? /* @__PURE__ */ d(Mt, { source: e.source, size: t }) : /* @__PURE__ */ d(Q, { children: n }), Oi = "https://github.com/tetherto/mdk-app-reporting-tool#run-it-on-a-real-site", Ci = (e) => {
+  const t = [e.siteConfig, e.catalogue].filter((n) => n !== null);
+  return t.length === 0 ? null : t.join(" and ");
+}, lo = ({
+  problem: e,
+  size: t = "block"
+}) => {
+  const n = Ci(e), r = e.code === "ERR_CONFIG_MISSING" ? "This app has no site config yet" : "This app's site config cannot be read";
+  return /* @__PURE__ */ d(
+    rt,
+    {
+      size: t,
+      message: t === "inline" ? `${r}.` : /* @__PURE__ */ b(Q, { children: [
+        /* @__PURE__ */ b("strong", { children: [
+          r,
+          "."
+        ] }),
+        n === null ? null : /* @__PURE__ */ b(Q, { children: [
+          " ",
+          "Write ",
+          n,
+          " — the site's name and timezone, its mining units, meters, pool and market devices, and the miner models they run."
+        ] }),
+        /* @__PURE__ */ d("br", {}),
+        /* @__PURE__ */ d("span", { className: "reporting-setup__detail", children: e.message })
+      ] }),
+      action: /* @__PURE__ */ b("a", { className: "reporting-notice__link", href: Oi, target: "_blank", rel: "noreferrer", children: [
+        "How to write a site config",
+        /* @__PURE__ */ d(Yr, { size: 12 })
+      ] })
+    }
+  );
+};
+function rn(e) {
   const t = Object.values(e).filter((r) => typeof r == "number");
   return Object.entries(e).filter(([r, o]) => t.indexOf(+r) === -1).map(([r, o]) => o);
 }
-function Xn(e, t = "|") {
-  return e.map((n) => po(n)).join(t);
+function Qn(e, t = "|") {
+  return e.map((n) => go(n)).join(t);
 }
-function rn(e, t) {
+function on(e, t) {
   return typeof t == "bigint" ? t.toString() : t;
 }
-class Si {
+class $i {
   constructor(t) {
     this._getter = t, this._value = void 0;
   }
@@ -249,21 +286,21 @@ class Si {
     return t !== void 0 && (this._value = t(), this._getter = void 0), this._value;
   }
 }
-function Pn(e) {
-  return new Si(e);
+function Zt(e) {
+  return new $i(e);
 }
-function ki(e) {
+function Ni(e) {
   return e == null;
 }
-function zn(e) {
+function Pn(e) {
   const t = e.startsWith("^") ? 1 : 0, n = e.endsWith("$") ? e.length - 1 : e.length;
   return e.slice(t, n);
 }
-function Pi(e, t) {
+function Ti(e, t) {
   const n = e / t, r = Math.round(n), o = 4 * Number.EPSILON * Math.max(Math.abs(n), 1);
   return Math.abs(n - r) < o ? 0 : n - r;
 }
-function Ce(e, t, n) {
+function ye(e, t, n) {
   Object.defineProperty(e, t, {
     value: n,
     writable: !0,
@@ -271,43 +308,43 @@ function Ce(e, t, n) {
     configurable: !0
   });
 }
-function co(e) {
+function En(e) {
   const t = Object.getOwnPropertyDescriptor(e, "shape");
   return t?.get ? t.get.raw : t?.value;
 }
-function ve(e) {
-  return co(e._zod.def) ?? e._zod.def.shape;
+function me(e) {
+  return En(e._zod.def) ?? e._zod.def.shape;
 }
-function uo(e, t, n) {
+function fo(e, t, n) {
   Object.defineProperty(e, t, {
     get() {
       const r = n();
-      return Ce(this, t, r), r;
+      return ye(this, t, r), r;
     },
     enumerable: !0,
     configurable: !0
   });
 }
-function lo(e, t, n) {
-  t in e ? Ce(e, t, n) : e[t] = n;
+function ho(e, t, n) {
+  t in e ? ye(e, t, n) : e[t] = n;
 }
 function Re(e, t, n, r) {
-  const o = ve(t);
+  const o = me(t);
   for (const s of n) {
     const i = Object.getOwnPropertyDescriptor(o, s);
-    i.enumerable && (i.get ? uo(e, s, () => {
+    i.enumerable && (i.get ? fo(e, s, () => {
       const a = t._zod.def.shape[s];
       return r ? r(a, s) : a;
-    }) : lo(e, s, r ? r(i.value, s) : i.value));
+    }) : ho(e, s, r ? r(i.value, s) : i.value));
   }
 }
-function zi(e, t) {
+function Ii(e, t) {
   for (const n of Reflect.ownKeys(t)) {
     const r = Object.getOwnPropertyDescriptor(t, n);
-    r.enumerable && (r.get ? uo(e, n, () => t[n]) : lo(e, n, r.value));
+    r.enumerable && (r.get ? fo(e, n, () => t[n]) : ho(e, n, r.value));
   }
 }
-function Y(...e) {
+function q(...e) {
   const t = {};
   for (const n of e) {
     const r = Object.getOwnPropertyDescriptors(n);
@@ -315,19 +352,19 @@ function Y(...e) {
   }
   return Object.defineProperties({}, t);
 }
-function Ei(e) {
+function Ai(e) {
   return JSON.stringify(e);
 }
-function Oi(e) {
+function Ri(e) {
   return e.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/[\s_-]+/g, "-").replace(/^-+|-+$/g, "");
 }
-const fo = "captureStackTrace" in Error ? Error.captureStackTrace : (...e) => {
+const po = "captureStackTrace" in Error ? Error.captureStackTrace : (...e) => {
 };
-function St(e) {
+function ot(e) {
   return typeof e == "object" && e !== null && !Array.isArray(e);
 }
-const Ci = /* @__PURE__ */ Pn(() => {
-  if (ie.jitless || typeof navigator < "u" && navigator?.userAgent?.includes("Cloudflare"))
+const Ui = /* @__PURE__ */ Zt(() => {
+  if (ae.jitless || typeof navigator < "u" && navigator?.userAgent?.includes("Cloudflare"))
     return !1;
   try {
     const e = Function;
@@ -336,20 +373,20 @@ const Ci = /* @__PURE__ */ Pn(() => {
     return !1;
   }
 });
-function je(e) {
-  if (St(e) === !1)
+function Fe(e) {
+  if (ot(e) === !1)
     return !1;
   const t = e.constructor;
   if (t === void 0 || typeof t != "function")
     return !0;
   const n = t.prototype;
-  return !(St(n) === !1 || Object.prototype.hasOwnProperty.call(n, "isPrototypeOf") === !1);
+  return !(ot(n) === !1 || Object.prototype.hasOwnProperty.call(n, "isPrototypeOf") === !1);
 }
-function ho(e) {
-  return je(e) ? { ...e } : Array.isArray(e) ? [...e] : e instanceof Map ? new Map(e) : e instanceof Set ? new Set(e) : e;
+function mo(e) {
+  return Fe(e) ? { ...e } : Array.isArray(e) ? [...e] : e instanceof Map ? new Map(e) : e instanceof Set ? new Set(e) : e;
 }
-const $i = /* @__PURE__ */ new Set(["string", "number", "symbol"]);
-function Ut(e) {
+const Mi = /* @__PURE__ */ new Set(["string", "number", "symbol"]);
+function je(e) {
   return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 function $e(e, t, n) {
@@ -369,31 +406,31 @@ function _(e) {
   }
   return delete t.message, typeof t.error == "string" ? { ...t, error: () => t.error } : t;
 }
-function po(e) {
+function go(e) {
   return typeof e == "bigint" ? e.toString() + "n" : typeof e == "string" ? `"${e}"` : `${e}`;
 }
-function Ti(e) {
+function Zi(e) {
   return Object.keys(e).filter((t) => e[t]._zod.optin !== void 0 && e[t]._zod.optout === "optional");
 }
-const mo = {
+const vo = {
   safeint: [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER],
   int32: [-2147483648, 2147483647],
   uint32: [0, 4294967295],
   float32: [-34028234663852886e22, 34028234663852886e22],
   float64: [-Number.MAX_VALUE, Number.MAX_VALUE]
-}, Ni = {
+}, Di = {
   int64: [/* @__PURE__ */ BigInt("-9223372036854775808"), /* @__PURE__ */ BigInt("9223372036854775807")],
   uint64: [/* @__PURE__ */ BigInt(0), /* @__PURE__ */ BigInt("18446744073709551615")]
 };
-function Ai(e, t) {
+function Li(e, t) {
   const n = e._zod.def, r = n.checks;
   if (r && r.length > 0)
     throw new Error(".pick() cannot be used on object schemas containing refinements");
   const s = {};
-  return Re(s, e, Mt(e, t)), $e(e, Y(n, { shape: s, checks: [] }));
+  return Re(s, e, Dt(e, t)), $e(e, q(n, { shape: s, checks: [] }));
 }
-function Mt(e, t) {
-  const n = ve(e), r = [];
+function Dt(e, t) {
+  const n = me(e), r = [];
   for (const o of Reflect.ownKeys(t)) {
     if (!Object.getOwnPropertyDescriptor(n, o)?.enumerable)
       throw new Error(`Unrecognized key: "${String(o)}"`);
@@ -401,42 +438,42 @@ function Mt(e, t) {
   }
   return r;
 }
-function Ii(e, t) {
+function Fi(e, t) {
   const n = e._zod.def, r = n.checks;
   if (r && r.length > 0)
     throw new Error(".omit() cannot be used on object schemas containing refinements");
-  const s = new Set(Mt(e, t)), i = {};
-  return Re(i, e, Reflect.ownKeys(ve(e)).filter((a) => !s.has(a))), $e(e, Y(n, { shape: i, checks: [] }));
+  const s = new Set(Dt(e, t)), i = {};
+  return Re(i, e, Reflect.ownKeys(me(e)).filter((a) => !s.has(a))), $e(e, q(n, { shape: i, checks: [] }));
 }
-function Ri(e, t) {
-  if (!je(t))
+function ji(e, t) {
+  if (!Fe(t))
     throw new Error("Invalid input to extend: expected a plain object");
   const n = e._zod.def.checks;
   if (n && n.length > 0) {
-    const o = ve(e);
+    const o = me(e);
     for (const s of Reflect.ownKeys(t))
       if (Object.getOwnPropertyDescriptor(o, s) !== void 0)
         throw new Error("Cannot overwrite keys on object schemas containing refinements. Use `.safeExtend()` instead.");
   }
-  return $e(e, Y(e._zod.def, { shape: go(e, t) }));
+  return $e(e, q(e._zod.def, { shape: yo(e, t) }));
 }
-function go(e, t) {
+function yo(e, t) {
   const n = {};
-  return Re(n, e, Reflect.ownKeys(ve(e))), zi(n, t), n;
+  return Re(n, e, Reflect.ownKeys(me(e))), Ii(n, t), n;
 }
-function Ui(e, t) {
-  if (!je(t))
+function Bi(e, t) {
+  if (!Fe(t))
     throw new Error("Invalid input to safeExtend: expected a plain object");
-  return $e(e, Y(e._zod.def, { shape: go(e, t) }));
+  return $e(e, q(e._zod.def, { shape: yo(e, t) }));
 }
-function Mi(e, t) {
+function xi(e, t) {
   if (!t?._zod?.def)
     throw new Error("Invalid input to merge: expected an object schema. To merge a plain shape, use `.extend()`.");
   if (e._zod.def.checks?.length)
     throw new Error(".merge() cannot be used on object schemas containing refinements. Use .safeExtend() instead.");
   const n = {};
-  Re(n, e, Reflect.ownKeys(ve(e))), Re(n, t, Reflect.ownKeys(ve(t)));
-  const r = Y(e._zod.def, {
+  Re(n, e, Reflect.ownKeys(me(e))), Re(n, t, Reflect.ownKeys(me(t)));
+  const r = q(e._zod.def, {
     shape: n,
     get catchall() {
       return t._zod.def.catchall;
@@ -445,19 +482,19 @@ function Mi(e, t) {
   });
   return $e(e, r);
 }
-function Qn(e, t, n, r = "partial") {
+function er(e, t, n, r = "partial") {
   const s = t._zod.def.checks;
   if (s && s.length > 0)
     throw new Error(`.${r}() cannot be used on object schemas containing refinements`);
-  const a = n ? new Set(Mt(t, n)) : void 0, u = {};
-  return Re(u, t, Reflect.ownKeys(ve(t)), e && ((c, l) => a && !a.has(l) ? c : new e({ type: "optional", innerType: c }))), $e(t, Y(t._zod.def, { shape: u, checks: [] }));
+  const a = n ? new Set(Dt(t, n)) : void 0, u = {};
+  return Re(u, t, Reflect.ownKeys(me(t)), e && ((c, l) => a && !a.has(l) ? c : new e({ type: "optional", innerType: c }))), $e(t, q(t._zod.def, { shape: u, checks: [] }));
 }
-function Zi(e, t, n) {
-  const r = n ? new Set(Mt(t, n)) : void 0, o = {};
-  return Re(o, t, Reflect.ownKeys(ve(t)), (s, i) => (
+function Wi(e, t, n) {
+  const r = n ? new Set(Dt(t, n)) : void 0, o = {};
+  return Re(o, t, Reflect.ownKeys(me(t)), (s, i) => (
     // overwrite with non-optional
     r && !r.has(i) ? s : new e({ type: "nonoptional", innerType: s })
-  )), $e(t, Y(t._zod.def, { shape: o }));
+  )), $e(t, q(t._zod.def, { shape: o }));
 }
 function pe(e, t = 0) {
   if (e.aborted === !0)
@@ -467,7 +504,7 @@ function pe(e, t = 0) {
       return !0;
   return !1;
 }
-function Di(e, t = 0) {
+function Hi(e, t = 0) {
   if (e.aborted === !0)
     return !0;
   for (let n = t; n < e.issues.length; n++)
@@ -484,7 +521,7 @@ function Me(e, t) {
 function Ke(e) {
   return typeof e == "string" ? e : e?.message;
 }
-function er(e) {
+function tr(e) {
   const t = [];
   for (const n of e ?? []) {
     const r = n._zod.def;
@@ -495,7 +532,7 @@ function er(e) {
   }
   return t;
 }
-function on(e, t, n) {
+function sn(e, t, n) {
   var r;
   for (let o = t; o < e.length; o++)
     (r = e[o]).schema ?? (r.schema = n);
@@ -509,10 +546,10 @@ function Se(e, t, n) {
     u === "inst" || u === "schema" || u === "continue" || u === "input" || u === "__proto__" || (a[u] = e[u]);
   return a.path ?? (a.path = []), a.message = i, t?.reportInput && (a.input = e.input), a;
 }
-const Fi = /[\uD800-\uDBFF]/;
-function En(e) {
+const Vi = /[\uD800-\uDBFF]/;
+function zn(e) {
   const t = e.length;
-  if (!Fi.test(e))
+  if (!Vi.test(e))
     return t;
   let n = t;
   for (let r = 0; r < t - 1; r++)
@@ -522,7 +559,7 @@ function En(e) {
 function On(e) {
   return Array.isArray(e) ? "array" : typeof e == "string" ? "string" : "unknown";
 }
-function ji(e) {
+function Ji(e) {
   const t = typeof e;
   switch (t) {
     case "number":
@@ -539,7 +576,7 @@ function ji(e) {
   }
   return t;
 }
-function nt(...e) {
+function st(...e) {
   const [t, n, r] = e;
   return typeof t == "string" ? {
     message: t,
@@ -548,19 +585,19 @@ function nt(...e) {
     inst: r
   } : { ...t };
 }
-function Li(e, t) {
+function Ki(e, t) {
   for (const n in t) {
     const r = Object.getOwnPropertyDescriptor(t, n);
-    r.get ? Object.defineProperty(e, n, { ...r, enumerable: !1 }) : Bi(e, n, r.value);
+    r.get ? Object.defineProperty(e, n, { ...r, enumerable: !1 }) : Gi(e, n, r.value);
   }
 }
 function ke(e, t, n, r = !0) {
   return Object.defineProperty(e, t, { configurable: !0, writable: !0, enumerable: r, value: n }), n;
 }
-function vo(e, t, n) {
+function _o(e, t, n) {
   return ke(e, t, n, !1);
 }
-function yo(e, t) {
+function bo(e, t) {
   for (const n in e) {
     const r = e[n];
     Object.defineProperty(t, n, {
@@ -576,7 +613,7 @@ function yo(e, t) {
   }
   return t;
 }
-function Bi(e, t, n) {
+function Gi(e, t, n) {
   Object.defineProperty(e, t, {
     configurable: !0,
     get() {
@@ -587,34 +624,34 @@ function Bi(e, t, n) {
     }
   });
 }
-function xi(e, t) {
+function Yi(e, t) {
   const n = Object.getPrototypeOf(e);
   return t in n ? void 0 : n;
 }
-let Ht, be = !1;
-const Wi = {
+let Vt, _e = !1;
+const qi = {
   configurable: !0,
   get() {
-    be = !0;
+    _e = !0;
   }
 };
-function P(e, t, n) {
+function E(e, t, n) {
   const r = Object.getPrototypeOf(e._zod);
-  if (t in r && Ht !== e._zod) {
-    Ht = void 0;
+  if (t in r && Vt !== e._zod) {
+    Vt = void 0;
     return;
   }
-  Ht = e._zod, Object.defineProperty(r, t, {
+  Vt = e._zod, Object.defineProperty(r, t, {
     configurable: !0,
     get() {
-      Object.defineProperty(this, t, Wi);
-      const o = be;
-      be = !1;
+      Object.defineProperty(this, t, qi);
+      const o = _e;
+      _e = !1;
       try {
         const s = n(this);
-        return be ? delete this[t] : Object.defineProperty(this, t, { configurable: !0, writable: !0, value: s }), be = be || o, s;
+        return _e ? delete this[t] : Object.defineProperty(this, t, { configurable: !0, writable: !0, value: s }), _e = _e || o, s;
       } catch (s) {
-        throw delete this[t], be = be || o, s;
+        throw delete this[t], _e = _e || o, s;
       }
     },
     set(o) {
@@ -622,8 +659,8 @@ function P(e, t, n) {
     }
   });
 }
-function Hi(e, t, n, r) {
-  const o = xi(e, t);
+function Xi(e, t, n, r) {
+  const o = Yi(e, t);
   o && Object.defineProperty(o, t, {
     configurable: !0,
     get() {
@@ -635,23 +672,23 @@ function Hi(e, t, n, r) {
     }
   });
 }
-const Vi = "~constantCatch";
-function Ji(e) {
+const Qi = "~constantCatch";
+function ea(e) {
   const t = () => e;
-  return t[Vi] = !0, t;
+  return t[Qi] = !0, t;
 }
-var tr;
-const Vt = { value: void 0, enumerable: !1 };
-let nr = "captureStackTrace" in Error ? Error : null;
-function Ki(e) {
-  const t = nr;
+var nr;
+const Jt = { value: void 0, enumerable: !1 };
+let rr = "captureStackTrace" in Error ? Error : null;
+function ta(e) {
+  const t = rr;
   if (t) {
     const n = t.stackTraceLimit;
     if (typeof n == "number") {
       try {
         t.stackTraceLimit = 0;
       } catch {
-        return nr = null, new e();
+        return rr = null, new e();
       }
       try {
         return new e();
@@ -674,20 +711,20 @@ function p(e, t, n, r) {
       if (h._zod.traits.has(e))
         return;
     } else {
-      Vt.value = new s(g);
+      Jt.value = new s(g);
       try {
-        Object.defineProperty(h, "_zod", Vt);
+        Object.defineProperty(h, "_zod", Jt);
       } finally {
-        Vt.value = void 0;
+        Jt.value = void 0;
       }
     }
     if (h._zod.traits.add(e), t(h, g), a) {
       const y = Object.getPrototypeOf(h), v = h._zod.constr.prototype;
-      let S = y;
-      for (; S && S !== v; )
-        S = Object.getPrototypeOf(S);
-      const W = S ?? y;
-      a.has(W) || (a.add(W), Li(W, i));
+      let w = y;
+      for (; w && w !== v; )
+        w = Object.getPrototypeOf(w);
+      const N = w ?? y;
+      a.has(N) || (a.add(N), Ki(N, i));
     }
     const m = f.prototype;
     for (const y in m)
@@ -698,7 +735,7 @@ function p(e, t, n, r) {
   }
   Object.defineProperty(l, "name", { value: e });
   function f(h) {
-    const g = r?.Parent ? Ki(l) : this;
+    const g = r?.Parent ? ta(l) : this;
     u(g, h);
     const m = g._zod.deferred;
     if (m) {
@@ -713,37 +750,37 @@ function p(e, t, n, r) {
     value: (h) => r?.Parent && h instanceof r.Parent ? !0 : h?._zod?.traits?.has(e)
   }), Object.defineProperty(f, "name", { value: e }), f;
 }
-class Ae extends Error {
+class Ie extends Error {
   constructor() {
     super("Encountered Promise during synchronous parse. Use .parseAsync() instead.");
   }
 }
-class _o extends Error {
+class wo extends Error {
   constructor(t) {
     super(`Encountered unidirectional transform during encode: ${t}`), this.name = "ZodEncodeError";
   }
 }
-(tr = globalThis).__zod_globalConfig ?? (tr.__zod_globalConfig = {});
-const ie = globalThis.__zod_globalConfig;
+(nr = globalThis).__zod_globalConfig ?? (nr.__zod_globalConfig = {});
+const ae = globalThis.__zod_globalConfig;
 function de(e) {
-  return e && Object.assign(ie, e), ie;
+  return e && Object.assign(ae, e), ae;
 }
-function Yi() {
+function na() {
   const e = this._zod;
-  return e.message ?? (e.message = JSON.stringify(e.def, rn, 2)), e.message;
+  return e.message ?? (e.message = JSON.stringify(e.def, on, 2)), e.message;
 }
-function Gi(e) {
+function ra(e) {
   this._zod.message = e;
 }
-const qi = {
-  get: Yi,
-  set: Gi,
+const oa = {
+  get: na,
+  set: ra,
   enumerable: !0,
   configurable: !0
-}, Jt = { value: void 0, enumerable: !1 }, rr = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]), Xi = (e, t) => {
-  e.name = "$ZodError", Jt.value = t, Object.defineProperty(e, "issues", Jt), Jt.value = void 0, Object.defineProperty(e, "message", qi);
+}, Kt = { value: void 0, enumerable: !1 }, or = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]), sa = (e, t) => {
+  e.name = "$ZodError", Kt.value = t, Object.defineProperty(e, "issues", Kt), Kt.value = void 0, Object.defineProperty(e, "message", oa);
   const n = Object.getPrototypeOf(e);
-  rr.has(n) || (rr.add(n), Object.defineProperty(n, "toString", {
+  or.has(n) || (or.add(n), Object.defineProperty(n, "toString", {
     configurable: !0,
     enumerable: !1,
     get() {
@@ -754,17 +791,17 @@ const qi = {
       Object.defineProperty(this, "toString", { value: r, configurable: !0, writable: !0 });
     }
   }));
-}, Qi = p("$ZodError", Xi);
-function ea(e, t, n) {
+}, ia = p("$ZodError", sa);
+function aa(e, t, n) {
   return Object.prototype.hasOwnProperty.call(e, t) || (t === "__proto__" ? Object.defineProperty(e, t, { value: n(), writable: !0, enumerable: !0, configurable: !0 }) : e[t] = n()), e[t];
 }
-function ta(e, t = (n) => n.message) {
+function ca(e, t = (n) => n.message) {
   const n = {}, r = [];
   for (const o of e.issues)
-    o.path.length > 0 ? ea(n, o.path[0], () => []).push(t(o)) : r.push(t(o));
+    o.path.length > 0 ? aa(n, o.path[0], () => []).push(t(o)) : r.push(t(o));
   return { formErrors: r, fieldErrors: n };
 }
-function na(e, t = (n) => n.message) {
+function ua(e, t = (n) => n.message) {
   const n = { _errors: [] }, r = (o, s = []) => {
     for (const i of o.issues)
       if (i.code === "invalid_union" && i.errors.length)
@@ -799,17 +836,17 @@ function na(e, t = (n) => n.message) {
   };
   return r(e), n;
 }
-function Zt(e, t) {
+function Lt(e, t) {
   return { callee: t?.callee ?? e, Err: t?.Err };
 }
 const Cn = (e) => {
   const t = (n, r, o, s) => {
     const i = o ? { ...o, async: !1 } : { async: !1 }, a = n._zod.run({ value: r, issues: [] }, i);
     if (a instanceof Promise)
-      throw new Ae();
+      throw new Ie();
     if (a.issues.length) {
       const u = new (s?.Err ?? e)(a.issues.map((c) => Se(c, i, de())));
-      throw fo(u, s?.callee ?? t), u;
+      throw po(u, s?.callee ?? t), u;
     }
     return a.value;
   };
@@ -820,18 +857,18 @@ const Cn = (e) => {
     let a = n._zod.run({ value: r, issues: [] }, i);
     if (a instanceof Promise && (a = await a), a.issues.length) {
       const u = new (s?.Err ?? e)(a.issues.map((c) => Se(c, i, de())));
-      throw fo(u, s?.callee ?? t), u;
+      throw po(u, s?.callee ?? t), u;
     }
     return a.value;
   };
   return t;
-}, Tn = (e) => (t, n, r) => {
+}, Nn = (e) => (t, n, r) => {
   const o = r ? { ...r, async: !1 } : { async: !1 }, s = t._zod.run({ value: n, issues: [] }, o);
   if (s instanceof Promise)
-    throw new Ae();
-  return s.issues.length ? bo(e, s.issues, o) : { success: !0, data: s.value };
+    throw new Ie();
+  return s.issues.length ? So(e, s.issues, o) : { success: !0, data: s.value };
 };
-function bo(e, t, n) {
+function So(e, t, n) {
   let r;
   return {
     success: !1,
@@ -843,97 +880,97 @@ function bo(e, t, n) {
     }
   };
 }
-const Nn = (e) => async (t, n, r) => {
+const Tn = (e) => async (t, n, r) => {
   const o = r ? { ...r, async: !0 } : { async: !0 };
   let s = t._zod.run({ value: n, issues: [] }, o);
-  return s instanceof Promise && (s = await s), s.issues.length ? bo(e, s.issues, o) : { success: !0, data: s.value };
-}, ra = /* @__PURE__ */ Symbol.for("zod.compile.invalid"), oa = /* @__PURE__ */ Symbol.for("zod.compile.fallback"), sa = ((e, t, n) => {
+  return s instanceof Promise && (s = await s), s.issues.length ? So(e, s.issues, o) : { success: !0, data: s.value };
+}, la = /* @__PURE__ */ Symbol.for("zod.compile.invalid"), da = /* @__PURE__ */ Symbol.for("zod.compile.fallback"), fa = ((e, t, n) => {
   const r = e._zod.bag.validator;
   if (r !== void 0) {
-    if (r(t) !== ra)
+    if (r(t) !== la)
       return !0;
     if (r.definite === !0 && n === void 0)
       return !1;
   }
-  return ia(e, t, n);
+  return ha(e, t, n);
 });
-function ia(e, t, n) {
+function ha(e, t, n) {
   const r = n ? { ...n, async: !1, abortEarly: !0 } : { async: !1, abortEarly: !0 }, o = e._zod.bag.fallbackRun;
   let s;
-  if (o ? (r[oa] = !0, s = o({ value: t, issues: [] }, r)) : s = e._zod.run({ value: t, issues: [] }, r), s instanceof Promise)
-    throw new Ae();
+  if (o ? (r[da] = !0, s = o({ value: t, issues: [] }, r)) : s = e._zod.run({ value: t, issues: [] }, r), s instanceof Promise)
+    throw new Ie();
   return s.issues.length === 0;
 }
-const aa = async (e, t, n) => {
+const pa = async (e, t, n) => {
   const r = n ? { ...n, async: !0, abortEarly: !0 } : { async: !0, abortEarly: !0 };
   let o = e._zod.run({ value: t, issues: [] }, r);
   return o instanceof Promise && (o = await o), o.issues.length === 0;
-}, ca = (e) => {
+}, ma = (e) => {
   const t = Cn(e), n = (r, o, s, i) => {
     const a = s ? { ...s, direction: "backward" } : { direction: "backward" };
-    return t(r, o, a, Zt(n, i));
+    return t(r, o, a, Lt(n, i));
   };
   return n;
-}, ua = (e) => {
-  const t = Cn(e), n = (r, o, s, i) => t(r, o, s, Zt(n, i));
+}, ga = (e) => {
+  const t = Cn(e), n = (r, o, s, i) => t(r, o, s, Lt(n, i));
   return n;
-}, la = (e) => {
+}, va = (e) => {
   const t = $n(e), n = async (r, o, s, i) => {
     const a = s ? { ...s, direction: "backward" } : { direction: "backward" };
-    return await t(r, o, a, Zt(n, i));
+    return await t(r, o, a, Lt(n, i));
   };
   return n;
-}, da = (e) => {
-  const t = $n(e), n = async (r, o, s, i) => await t(r, o, s, Zt(n, i));
+}, ya = (e) => {
+  const t = $n(e), n = async (r, o, s, i) => await t(r, o, s, Lt(n, i));
   return n;
-}, fa = (e) => (t, n, r) => {
-  const o = r ? { ...r, direction: "backward" } : { direction: "backward" };
-  return Tn(e)(t, n, o);
-}, ha = (e) => (t, n, r) => Tn(e)(t, n, r), pa = (e) => async (t, n, r) => {
+}, _a = (e) => (t, n, r) => {
   const o = r ? { ...r, direction: "backward" } : { direction: "backward" };
   return Nn(e)(t, n, o);
-}, ma = (e) => async (t, n, r) => Nn(e)(t, n, r), ga = /^[cC][0-9a-z]{6,}$/, va = /^[0-9a-z]+$/, ya = /^[0-7][0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{25}$/, _a = /^[0-9a-vA-V]{20}$/, ba = /^[A-Za-z0-9]{27}$/, wa = /^[a-zA-Z0-9_-]{21}$/;
-function Sa(e) {
+}, ba = (e) => (t, n, r) => Nn(e)(t, n, r), wa = (e) => async (t, n, r) => {
+  const o = r ? { ...r, direction: "backward" } : { direction: "backward" };
+  return Tn(e)(t, n, o);
+}, Sa = (e) => async (t, n, r) => Tn(e)(t, n, r), ka = /^[cC][0-9a-z]{6,}$/, Pa = /^[0-9a-z]+$/, Ea = /^[0-7][0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{25}$/, za = /^[0-9a-vA-V]{20}$/, Oa = /^[A-Za-z0-9]{27}$/, Ca = /^[a-zA-Z0-9_-]{21}$/;
+function $a(e) {
   return new RegExp(`^[a-zA-Z0-9_-]{${e}}$`);
 }
-const ka = /^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/, Pa = /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$/, or = (e) => e ? new RegExp(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-${e}[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$`) : /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/, za = /^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/, Ea = "^(?=[\\s\\S]*[\\p{Extended_Pictographic}\\p{Regional_Indicator}\\u20E3])[\\p{Extended_Pictographic}\\p{Emoji_Component}]+$";
-function Oa() {
-  return new RegExp(Ea, "u");
+const Na = /^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/, Ta = /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$/, sr = (e) => e ? new RegExp(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-${e}[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$`) : /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/, Ia = /^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/, Aa = "^(?=[\\s\\S]*[\\p{Extended_Pictographic}\\p{Regional_Indicator}\\u20E3])[\\p{Extended_Pictographic}\\p{Emoji_Component}]+$";
+function Ra() {
+  return new RegExp(Aa, "u");
 }
-const Ca = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/, $a = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$/, Ta = /^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/([0-9]|[1-2][0-9]|3[0-2])$/, Na = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/, Aa = /^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$/, Ia = /^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2,3})?$/, Ra = /^https?$/, Ua = /^\+[1-9]\d{6,14}$/, wo = "(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))";
-function Ma(e) {
+const Ua = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/, Ma = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$/, Za = /^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/([0-9]|[1-2][0-9]|3[0-2])$/, Da = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/, La = /^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$/, Fa = /^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2,3})?$/, ja = /^https?$/, Ba = /^\+[1-9]\d{6,14}$/, ko = "(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))";
+function xa(e) {
   return new RegExp(`^${e}$`);
 }
-const Za = /* @__PURE__ */ Ma(wo);
-function sn(e) {
+const Wa = /* @__PURE__ */ xa(ko);
+function an(e) {
   const t = "(?:[01]\\d|2[0-3]):[0-5]\\d";
   return typeof e.precision == "number" ? e.precision === -1 ? `${t}` : e.precision === 0 ? `${t}:[0-5]\\d` : `${t}:[0-5]\\d\\.\\d{${e.precision}}` : e.seconds ? `${t}:[0-5]\\d(?:\\.\\d+)?` : `${t}(?::[0-5]\\d(?:\\.\\d+)?)?`;
 }
-function Da(e) {
-  return new RegExp(`^${sn(e)}$`);
+function Ha(e) {
+  return new RegExp(`^${an(e)}$`);
 }
-function Fa(e) {
+function Va(e) {
   const t = ["Z"];
   e.offset && t.push("([+-](?:[01]\\d|2[0-3]):[0-5]\\d)");
-  const n = `${sn({ precision: e.precision, seconds: !0 })}(?:${t.join("|")})`, r = e.local ? `${n}|${sn({ precision: e.precision })}` : n;
-  return new RegExp(`^${wo}T(?:${r})$`);
+  const n = `${an({ precision: e.precision, seconds: !0 })}(?:${t.join("|")})`, r = e.local ? `${n}|${an({ precision: e.precision })}` : n;
+  return new RegExp(`^${ko}T(?:${r})$`);
 }
-const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:true|false)$/i, xa = /^[^A-Z]*$/, Wa = /^[^a-z]*$/, J = /* @__PURE__ */ p("$ZodCheck", (e, t) => {
+const Ja = /^[\s\S]{0,}$/, Ka = /^-?\d+$/, In = /^-?\d+(?:\.\d+)?$/, Ga = /^(?:true|false)$/i, Ya = /^[^A-Z]*$/, qa = /^[^a-z]*$/, K = /* @__PURE__ */ p("$ZodCheck", (e, t) => {
   var n;
   e._zod ?? (e._zod = {}), e._zod.def = t, (n = e._zod).onattach ?? (n.onattach = []);
-}), In = (e) => {
+}), An = (e) => {
   const t = e.value;
-  return !ki(t) && t.length !== void 0;
-}, kt = {
+  return !Ni(t) && t.length !== void 0;
+}, Et = {
   number: "number",
   bigint: "bigint",
   object: "date"
-}, So = /* @__PURE__ */ p("$ZodCheckLessThan", (e, t) => {
-  J.init(e, t);
-  const n = kt[typeof t.value];
+}, Po = /* @__PURE__ */ p("$ZodCheckLessThan", (e, t) => {
+  K.init(e, t);
+  const n = Et[typeof t.value];
   e._zod.check = (r) => {
     (t.inclusive ? r.value <= t.value : r.value < t.value) || r.issues.push({
-      origin: kt[typeof r.value] ?? n,
+      origin: Et[typeof r.value] ?? n,
       code: "too_big",
       maximum: typeof t.value == "object" ? t.value.getTime() : t.value,
       input: r.value,
@@ -942,12 +979,12 @@ const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:t
       continue: !t.abort
     });
   };
-}), ko = /* @__PURE__ */ p("$ZodCheckGreaterThan", (e, t) => {
-  J.init(e, t);
-  const n = kt[typeof t.value];
+}), Eo = /* @__PURE__ */ p("$ZodCheckGreaterThan", (e, t) => {
+  K.init(e, t);
+  const n = Et[typeof t.value];
   e._zod.check = (r) => {
     (t.inclusive ? r.value >= t.value : r.value > t.value) || r.issues.push({
-      origin: kt[typeof r.value] ?? n,
+      origin: Et[typeof r.value] ?? n,
       code: "too_small",
       minimum: typeof t.value == "object" ? t.value.getTime() : t.value,
       input: r.value,
@@ -956,14 +993,14 @@ const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:t
       continue: !t.abort
     });
   };
-}), Ha = /* @__PURE__ */ p("$ZodCheckMultipleOf", (e, t) => {
-  J.init(e, t), e._zod.check = (n) => {
+}), Xa = /* @__PURE__ */ p("$ZodCheckMultipleOf", (e, t) => {
+  K.init(e, t), e._zod.check = (n) => {
     if (typeof n.value != typeof t.value)
       throw new Error("Cannot mix number and bigint in multiple_of check.");
     (typeof n.value == "bigint" ? (
       // `value % 0n` throws, and nothing is a multiple of zero — the number branch already fails this way via NaN
       t.value !== BigInt(0) && n.value % t.value === BigInt(0)
-    ) : Pi(n.value, t.value) === 0) || n.issues.push({
+    ) : Ti(n.value, t.value) === 0) || n.issues.push({
       origin: typeof n.value,
       code: "not_multiple_of",
       divisor: t.value,
@@ -972,9 +1009,9 @@ const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:t
       continue: !t.abort
     });
   };
-}), Va = /* @__PURE__ */ p("$ZodCheckNumberFormat", (e, t) => {
-  J.init(e, t), t.format = t.format || "float64";
-  const n = t.format?.includes("int"), r = n ? "int" : "number", [o, s] = mo[t.format];
+}), Qa = /* @__PURE__ */ p("$ZodCheckNumberFormat", (e, t) => {
+  K.init(e, t), t.format = t.format || "float64";
+  const n = t.format?.includes("int"), r = n ? "int" : "number", [o, s] = vo[t.format];
   e._zod.check = (i) => {
     const a = i.value;
     if (n) {
@@ -1030,11 +1067,11 @@ const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:t
       continue: !t.abort
     });
   };
-}), Ja = /* @__PURE__ */ p("$ZodCheckMaxLength", (e, t) => {
+}), ec = /* @__PURE__ */ p("$ZodCheckMaxLength", (e, t) => {
   var n;
-  J.init(e, t), (n = e._zod.def).when ?? (n.when = In), e._zod.check = (r) => {
+  K.init(e, t), (n = e._zod.def).when ?? (n.when = An), e._zod.check = (r) => {
     const o = r.value, s = o.length;
-    if ((typeof o == "string" && s > t.maximum ? En(o) : s) <= t.maximum)
+    if ((typeof o == "string" && s > t.maximum ? zn(o) : s) <= t.maximum)
       return;
     const a = On(o);
     r.issues.push({
@@ -1047,11 +1084,11 @@ const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:t
       continue: !t.abort
     });
   };
-}), Ka = /* @__PURE__ */ p("$ZodCheckMinLength", (e, t) => {
+}), tc = /* @__PURE__ */ p("$ZodCheckMinLength", (e, t) => {
   var n;
-  J.init(e, t), (n = e._zod.def).when ?? (n.when = In), e._zod.check = (r) => {
+  K.init(e, t), (n = e._zod.def).when ?? (n.when = An), e._zod.check = (r) => {
     const o = r.value, s = o.length;
-    if ((typeof o == "string" && s >= t.minimum && s < t.minimum * 2 ? En(o) : s) >= t.minimum)
+    if ((typeof o == "string" && s >= t.minimum && s < t.minimum * 2 ? zn(o) : s) >= t.minimum)
       return;
     const a = On(o);
     r.issues.push({
@@ -1064,10 +1101,10 @@ const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:t
       continue: !t.abort
     });
   };
-}), Ya = /* @__PURE__ */ p("$ZodCheckLengthEquals", (e, t) => {
+}), nc = /* @__PURE__ */ p("$ZodCheckLengthEquals", (e, t) => {
   var n;
-  J.init(e, t), (n = e._zod.def).when ?? (n.when = In), e._zod.check = (r) => {
-    const o = r.value, s = o.length, i = typeof o == "string" && s >= t.length && s <= t.length * 2 ? En(o) : s;
+  K.init(e, t), (n = e._zod.def).when ?? (n.when = An), e._zod.check = (r) => {
+    const o = r.value, s = o.length, i = typeof o == "string" && s >= t.length && s <= t.length * 2 ? zn(o) : s;
     if (i === t.length)
       return;
     const a = On(o), u = i > t.length;
@@ -1081,9 +1118,9 @@ const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:t
       continue: !t.abort
     });
   };
-}), Dt = /* @__PURE__ */ p("$ZodCheckStringFormat", (e, t) => {
+}), Ft = /* @__PURE__ */ p("$ZodCheckStringFormat", (e, t) => {
   var n, r;
-  J.init(e, t), t.pattern ? (n = e._zod).check ?? (n.check = (o) => {
+  K.init(e, t), t.pattern ? (n = e._zod).check ?? (n.check = (o) => {
     t.pattern.lastIndex = 0, !t.pattern.test(o.value) && o.issues.push({
       origin: "string",
       code: "invalid_format",
@@ -1095,8 +1132,8 @@ const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:t
     });
   }) : (r = e._zod).check ?? (r.check = () => {
   });
-}), Ga = /* @__PURE__ */ p("$ZodCheckRegex", (e, t) => {
-  Dt.init(e, t), e._zod.check = (n) => {
+}), rc = /* @__PURE__ */ p("$ZodCheckRegex", (e, t) => {
+  Ft.init(e, t), e._zod.check = (n) => {
     t.pattern.lastIndex = 0, !t.pattern.test(n.value) && n.issues.push({
       origin: "string",
       code: "invalid_format",
@@ -1107,13 +1144,13 @@ const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:t
       continue: !t.abort
     });
   };
-}), qa = /* @__PURE__ */ p("$ZodCheckLowerCase", (e, t) => {
-  t.pattern ?? (t.pattern = xa), Dt.init(e, t);
-}), Xa = /* @__PURE__ */ p("$ZodCheckUpperCase", (e, t) => {
-  t.pattern ?? (t.pattern = Wa), Dt.init(e, t);
-}), Qa = /* @__PURE__ */ p("$ZodCheckIncludes", (e, t) => {
-  J.init(e, t);
-  const n = Ut(t.includes), r = new RegExp(typeof t.position == "number" ? `^.{${t.position},}${n}` : n);
+}), oc = /* @__PURE__ */ p("$ZodCheckLowerCase", (e, t) => {
+  t.pattern ?? (t.pattern = Ya), Ft.init(e, t);
+}), sc = /* @__PURE__ */ p("$ZodCheckUpperCase", (e, t) => {
+  t.pattern ?? (t.pattern = qa), Ft.init(e, t);
+}), ic = /* @__PURE__ */ p("$ZodCheckIncludes", (e, t) => {
+  K.init(e, t);
+  const n = je(t.includes), r = new RegExp(typeof t.position == "number" ? `^.{${t.position},}${n}` : n);
   t.pattern = r, e._zod.check = (o) => {
     o.value.includes(t.includes, t.position) || o.issues.push({
       origin: "string",
@@ -1125,9 +1162,9 @@ const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:t
       continue: !t.abort
     });
   };
-}), ec = /* @__PURE__ */ p("$ZodCheckStartsWith", (e, t) => {
-  J.init(e, t);
-  const n = new RegExp(`^${Ut(t.prefix)}.*`);
+}), ac = /* @__PURE__ */ p("$ZodCheckStartsWith", (e, t) => {
+  K.init(e, t);
+  const n = new RegExp(`^${je(t.prefix)}.*`);
   t.pattern ?? (t.pattern = n), e._zod.check = (r) => {
     r.value.startsWith(t.prefix) || r.issues.push({
       origin: "string",
@@ -1139,9 +1176,9 @@ const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:t
       continue: !t.abort
     });
   };
-}), tc = /* @__PURE__ */ p("$ZodCheckEndsWith", (e, t) => {
-  J.init(e, t);
-  const n = new RegExp(`.*${Ut(t.suffix)}$`);
+}), cc = /* @__PURE__ */ p("$ZodCheckEndsWith", (e, t) => {
+  K.init(e, t);
+  const n = new RegExp(`.*${je(t.suffix)}$`);
   t.pattern ?? (t.pattern = n), e._zod.check = (r) => {
     r.value.endsWith(t.suffix) || r.issues.push({
       origin: "string",
@@ -1153,12 +1190,12 @@ const ja = /^[\s\S]{0,}$/, La = /^-?\d+$/, An = /^-?\d+(?:\.\d+)?$/, Ba = /^(?:t
       continue: !t.abort
     });
   };
-}), nc = /* @__PURE__ */ p("$ZodCheckOverwrite", (e, t) => {
-  J.init(e, t), e._zod.check = (n) => {
+}), uc = /* @__PURE__ */ p("$ZodCheckOverwrite", (e, t) => {
+  K.init(e, t), e._zod.check = (n) => {
     n.value = t.tx(n.value);
   };
 });
-class rc {
+class lc {
   constructor(t = [], n = {}) {
     this.content = [], this.indent = 0, this.args = t, this.closed = n;
   }
@@ -1189,13 +1226,13 @@ ${n.join(`
 };`)(...Object.values(this.closed));
   }
 }
-const oc = {
+const dc = {
   major: 4,
   minor: 6,
   patch: 7
-}, R = /* @__PURE__ */ p("$ZodType", (e, t) => {
+}, U = /* @__PURE__ */ p("$ZodType", (e, t) => {
   var n;
-  e ?? (e = {}), e._zod.def = t, e._zod.bag = e._zod.bag || {}, e._zod.version = oc;
+  e ?? (e = {}), e._zod.def = t, e._zod.bag = e._zod.bag || {}, e._zod.version = dc;
   const r = e._zod.def.checks, o = e._zod.traits.has("$ZodCheck") ? [e, ...r ?? []] : r?.length ? [...r] : [];
   for (const s of o)
     for (const i of s._zod.onattach)
@@ -1211,21 +1248,21 @@ const oc = {
       let l = pe(a), f;
       for (const h of u) {
         if (h._zod.def.when) {
-          if (Di(a) || !h._zod.def.when(a))
+          if (Hi(a) || !h._zod.def.when(a))
             continue;
         } else if (l)
           continue;
         const g = a.issues.length, m = h._zod.check(a);
         if (m instanceof Promise && c?.async === !1)
-          throw new Ae();
+          throw new Ie();
         if (f || m instanceof Promise)
           f = (f ?? Promise.resolve()).then(async () => {
-            await m, a.issues.length !== g && (on(a.issues, g, e), l || (l = pe(a, g)));
+            await m, a.issues.length !== g && (sn(a.issues, g, e), l || (l = pe(a, g)));
           });
         else {
           if (a.issues.length === g)
             continue;
-          on(a.issues, g, e), l || (l = pe(a, g));
+          sn(a.issues, g, e), l || (l = pe(a, g));
         }
       }
       return f ? f.then(() => a) : a;
@@ -1235,7 +1272,7 @@ const oc = {
       const l = s(u, o, c);
       if (l instanceof Promise) {
         if (c.async === !1)
-          throw new Ae();
+          throw new Ie();
         return l.then((f) => e._zod.parse(f, c));
       }
       return e._zod.parse(l, c);
@@ -1250,7 +1287,7 @@ const oc = {
       const c = e._zod.parse(a, u);
       if (c instanceof Promise) {
         if (u.async === !1)
-          throw new Ae();
+          throw new Ie();
         return c.then((l) => s(l, o, u));
       }
       return s(c, o, u);
@@ -1259,34 +1296,34 @@ const oc = {
 }, {
   // Wrappers extend this by installing a richer factory over it; reading it eagerly would defeat the laziness.
   get "~standard"() {
-    return vo(this, "~standard", zo(this));
+    return _o(this, "~standard", Oo(this));
   },
   set "~standard"(e) {
     ke(this, "~standard", e);
   }
-}), Po = (e, t) => e.issues.length ? { issues: e.issues.map((n) => Se(n, t, de())) } : { value: e.value };
-async function sc(e, t) {
+}), zo = (e, t) => e.issues.length ? { issues: e.issues.map((n) => Se(n, t, de())) } : { value: e.value };
+async function fc(e, t) {
   const n = { async: !0 };
-  return Po(await e._zod.run({ value: t, issues: [] }, n), n);
+  return zo(await e._zod.run({ value: t, issues: [] }, n), n);
 }
-function zo(e) {
+function Oo(e) {
   return {
     validate: (t) => {
       const n = { async: !1 };
       try {
         const r = e._zod.run({ value: t, issues: [] }, n);
         if (!(r instanceof Promise))
-          return Po(r, n);
+          return zo(r, n);
       } catch {
       }
-      return sc(e, t);
+      return fc(e, t);
     },
     vendor: "zod",
     version: 1
   };
 }
 const Rn = /* @__PURE__ */ p("$ZodString", (e, t) => {
-  R.init(e, t), e._zod.pattern = t.pattern ?? ja, e._zod.parse = (n, r) => {
+  U.init(e, t), e._zod.pattern = t.pattern ?? Ja, e._zod.parse = (n, r) => {
     if (t.coerce)
       try {
         n.value = String(n.value);
@@ -1299,11 +1336,11 @@ const Rn = /* @__PURE__ */ p("$ZodString", (e, t) => {
       inst: e
     }), n;
   };
-}), A = /* @__PURE__ */ p("$ZodStringFormat", (e, t) => {
-  Dt.init(e, t), Rn.init(e, t);
-}), ic = /* @__PURE__ */ p("$ZodGUID", (e, t) => {
-  t.pattern ?? (t.pattern = Pa), A.init(e, t);
-}), ac = /* @__PURE__ */ p("$ZodUUID", (e, t) => {
+}), R = /* @__PURE__ */ p("$ZodStringFormat", (e, t) => {
+  Ft.init(e, t), Rn.init(e, t);
+}), hc = /* @__PURE__ */ p("$ZodGUID", (e, t) => {
+  t.pattern ?? (t.pattern = Ta), R.init(e, t);
+}), pc = /* @__PURE__ */ p("$ZodUUID", (e, t) => {
   if (t.version) {
     const r = {
       v1: 1,
@@ -1317,52 +1354,52 @@ const Rn = /* @__PURE__ */ p("$ZodString", (e, t) => {
     }[t.version];
     if (r === void 0)
       throw new Error(`Invalid UUID version: "${t.version}"`);
-    t.pattern ?? (t.pattern = or(r));
+    t.pattern ?? (t.pattern = sr(r));
   } else
-    t.pattern ?? (t.pattern = or());
-  A.init(e, t);
-}), cc = /* @__PURE__ */ p("$ZodEmail", (e, t) => {
-  t.pattern ?? (t.pattern = za), A.init(e, t);
-}), Eo = 1, Pt = 2;
-function Oo(e) {
+    t.pattern ?? (t.pattern = sr());
+  R.init(e, t);
+}), mc = /* @__PURE__ */ p("$ZodEmail", (e, t) => {
+  t.pattern ?? (t.pattern = Ia), R.init(e, t);
+}), Co = 1, zt = 2;
+function $o(e) {
   try {
     return typeof URL < "u" && typeof URL.canParse == "function" ? URL.canParse(e) : (new URL(e), !0);
   } catch {
     return !1;
   }
 }
-function uc(e, t) {
-  return !("normalize" in t) && !("hostname" in t) && !("protocol" in t) ? Oo(e) || Pt : lc(e, t);
+function gc(e, t) {
+  return !("normalize" in t) && !("hostname" in t) && !("protocol" in t) ? $o(e) || zt : vc(e, t);
 }
-function lc(e, t) {
-  if (!t.normalize && t.protocol?.source === Ra.source && !/^https?:\/\//i.test(e))
-    return Eo;
+function vc(e, t) {
+  if (!t.normalize && t.protocol?.source === ja.source && !/^https?:\/\//i.test(e))
+    return Co;
   try {
     if (typeof URL < "u") {
       const n = URL;
       if (typeof n.parse == "function")
-        return n.parse(e) ?? Pt;
+        return n.parse(e) ?? zt;
     }
     return new URL(e);
   } catch {
-    return Pt;
+    return zt;
   }
 }
-const dc = /[\t\n\r]/g;
-function sr(e) {
-  return e.replace(dc, "");
+const yc = /[\t\n\r]/g;
+function ir(e) {
+  return e.replace(yc, "");
 }
-function fc(e, t) {
+function _c(e, t) {
   return t.lastIndex = 0, t.test(e.hostname);
 }
-function hc(e, t) {
+function bc(e, t) {
   return t.lastIndex = 0, t.test(e.protocol.endsWith(":") ? e.protocol.slice(0, -1) : e.protocol);
 }
-const pc = /* @__PURE__ */ p("$ZodURL", (e, t) => {
-  A.init(e, t), e._zod.check = (n) => {
+const wc = /* @__PURE__ */ p("$ZodURL", (e, t) => {
+  R.init(e, t), e._zod.check = (n) => {
     try {
-      const r = n.value.trim(), o = uc(r, t);
-      if (o === Eo) {
+      const r = n.value.trim(), o = gc(r, t);
+      if (o === Co) {
         n.issues.push({
           code: "invalid_format",
           format: "url",
@@ -1373,7 +1410,7 @@ const pc = /* @__PURE__ */ p("$ZodURL", (e, t) => {
         });
         return;
       }
-      if (o === Pt) {
+      if (o === zt) {
         n.issues.push({
           code: "invalid_format",
           format: "url",
@@ -1384,10 +1421,10 @@ const pc = /* @__PURE__ */ p("$ZodURL", (e, t) => {
         return;
       }
       if (o === !0) {
-        n.value = sr(r);
+        n.value = ir(r);
         return;
       }
-      t.hostname && !fc(o, t.hostname) && n.issues.push({
+      t.hostname && !_c(o, t.hostname) && n.issues.push({
         code: "invalid_format",
         format: "url",
         note: "Invalid hostname",
@@ -1395,7 +1432,7 @@ const pc = /* @__PURE__ */ p("$ZodURL", (e, t) => {
         input: n.value,
         inst: e,
         continue: !t.abort
-      }), t.protocol && !hc(o, t.protocol) && n.issues.push({
+      }), t.protocol && !bc(o, t.protocol) && n.issues.push({
         code: "invalid_format",
         format: "url",
         note: "Invalid protocol",
@@ -1403,7 +1440,7 @@ const pc = /* @__PURE__ */ p("$ZodURL", (e, t) => {
         input: n.value,
         inst: e,
         continue: !t.abort
-      }), n.value = t.normalize ? o.href : sr(r);
+      }), n.value = t.normalize ? o.href : ir(r);
       return;
     } catch {
       n.issues.push({
@@ -1415,39 +1452,39 @@ const pc = /* @__PURE__ */ p("$ZodURL", (e, t) => {
       });
     }
   };
-}), mc = /* @__PURE__ */ p("$ZodEmoji", (e, t) => {
-  t.pattern ?? (t.pattern = Oa()), A.init(e, t);
-}), gc = /* @__PURE__ */ p("$ZodNanoID", (e, t) => {
+}), Sc = /* @__PURE__ */ p("$ZodEmoji", (e, t) => {
+  t.pattern ?? (t.pattern = Ra()), R.init(e, t);
+}), kc = /* @__PURE__ */ p("$ZodNanoID", (e, t) => {
   if (t.length !== void 0 && (!Number.isInteger(t.length) || t.length < 1))
     throw new Error(`Invalid nanoid length: ${t.length}`);
-  t.pattern ?? (t.pattern = t.length === void 0 ? wa : Sa(t.length)), A.init(e, t);
-}), vc = /* @__PURE__ */ p("$ZodCUID", (e, t) => {
-  t.pattern ?? (t.pattern = ga), A.init(e, t);
-}), yc = /* @__PURE__ */ p("$ZodCUID2", (e, t) => {
-  t.pattern ?? (t.pattern = va), A.init(e, t);
-}), _c = /* @__PURE__ */ p("$ZodULID", (e, t) => {
-  t.pattern ?? (t.pattern = ya), A.init(e, t);
-}), bc = /* @__PURE__ */ p("$ZodXID", (e, t) => {
-  t.pattern ?? (t.pattern = _a), A.init(e, t);
-}), wc = /* @__PURE__ */ p("$ZodKSUID", (e, t) => {
-  t.pattern ?? (t.pattern = ba), A.init(e, t);
-}), Sc = /* @__PURE__ */ p("$ZodISODateTime", (e, t) => {
-  t.pattern ?? (t.pattern = Fa(t)), A.init(e, t);
-}), kc = /* @__PURE__ */ p("$ZodISODate", (e, t) => {
-  t.pattern ?? (t.pattern = Za), A.init(e, t);
-}), Pc = /* @__PURE__ */ p("$ZodISOTime", (e, t) => {
-  t.pattern ?? (t.pattern = Da(t)), A.init(e, t);
-}), zc = /* @__PURE__ */ p("$ZodISODuration", (e, t) => {
-  t.pattern ?? (t.pattern = ka), A.init(e, t);
-}), Ec = /* @__PURE__ */ p("$ZodIPv4", (e, t) => {
-  t.pattern ?? (t.pattern = Ca), A.init(e, t);
-}), Oc = /^[0-9a-fA-F:.]+$/;
-function Co(e) {
-  return Oc.test(e) ? Oo(`http://[${e}]`) : !1;
+  t.pattern ?? (t.pattern = t.length === void 0 ? Ca : $a(t.length)), R.init(e, t);
+}), Pc = /* @__PURE__ */ p("$ZodCUID", (e, t) => {
+  t.pattern ?? (t.pattern = ka), R.init(e, t);
+}), Ec = /* @__PURE__ */ p("$ZodCUID2", (e, t) => {
+  t.pattern ?? (t.pattern = Pa), R.init(e, t);
+}), zc = /* @__PURE__ */ p("$ZodULID", (e, t) => {
+  t.pattern ?? (t.pattern = Ea), R.init(e, t);
+}), Oc = /* @__PURE__ */ p("$ZodXID", (e, t) => {
+  t.pattern ?? (t.pattern = za), R.init(e, t);
+}), Cc = /* @__PURE__ */ p("$ZodKSUID", (e, t) => {
+  t.pattern ?? (t.pattern = Oa), R.init(e, t);
+}), $c = /* @__PURE__ */ p("$ZodISODateTime", (e, t) => {
+  t.pattern ?? (t.pattern = Va(t)), R.init(e, t);
+}), Nc = /* @__PURE__ */ p("$ZodISODate", (e, t) => {
+  t.pattern ?? (t.pattern = Wa), R.init(e, t);
+}), Tc = /* @__PURE__ */ p("$ZodISOTime", (e, t) => {
+  t.pattern ?? (t.pattern = Ha(t)), R.init(e, t);
+}), Ic = /* @__PURE__ */ p("$ZodISODuration", (e, t) => {
+  t.pattern ?? (t.pattern = Na), R.init(e, t);
+}), Ac = /* @__PURE__ */ p("$ZodIPv4", (e, t) => {
+  t.pattern ?? (t.pattern = Ua), R.init(e, t);
+}), Rc = /^[0-9a-fA-F:.]+$/;
+function No(e) {
+  return Rc.test(e) ? $o(`http://[${e}]`) : !1;
 }
-const Cc = /* @__PURE__ */ p("$ZodIPv6", (e, t) => {
-  t.pattern ?? (t.pattern = $a), A.init(e, t), e._zod.check = (n) => {
-    Co(n.value) || n.issues.push({
+const Uc = /* @__PURE__ */ p("$ZodIPv6", (e, t) => {
+  t.pattern ?? (t.pattern = Ma), R.init(e, t), e._zod.check = (n) => {
+    No(n.value) || n.issues.push({
       code: "invalid_format",
       format: "ipv6",
       input: n.value,
@@ -1455,10 +1492,10 @@ const Cc = /* @__PURE__ */ p("$ZodIPv6", (e, t) => {
       continue: !t.abort
     });
   };
-}), $c = /* @__PURE__ */ p("$ZodCIDRv4", (e, t) => {
-  t.pattern ?? (t.pattern = Ta), A.init(e, t);
+}), Mc = /* @__PURE__ */ p("$ZodCIDRv4", (e, t) => {
+  t.pattern ?? (t.pattern = Za), R.init(e, t);
 });
-function Tc(e) {
+function Zc(e) {
   const t = e.split("/");
   if (t.length !== 2)
     return !1;
@@ -1466,11 +1503,11 @@ function Tc(e) {
   if (!r)
     return !1;
   const o = Number(r);
-  return `${o}` !== r || o < 0 || o > 128 ? !1 : Co(n);
+  return `${o}` !== r || o < 0 || o > 128 ? !1 : No(n);
 }
-const Nc = /* @__PURE__ */ p("$ZodCIDRv6", (e, t) => {
-  t.pattern ?? (t.pattern = Na), A.init(e, t), e._zod.check = (n) => {
-    Tc(n.value) || n.issues.push({
+const Dc = /* @__PURE__ */ p("$ZodCIDRv6", (e, t) => {
+  t.pattern ?? (t.pattern = Da), R.init(e, t), e._zod.check = (n) => {
+    Zc(n.value) || n.issues.push({
       code: "invalid_format",
       format: "cidrv6",
       input: n.value,
@@ -1479,7 +1516,7 @@ const Nc = /* @__PURE__ */ p("$ZodCIDRv6", (e, t) => {
     });
   };
 });
-function $o(e) {
+function To(e) {
   if (e === "")
     return !0;
   if (/\s/.test(e) || e.length % 4 !== 0)
@@ -1490,9 +1527,9 @@ function $o(e) {
     return !1;
   }
 }
-const To = /^[0-9a-zA-Z+/]*={0,2}$/, Ac = /* @__PURE__ */ p("$ZodBase64", (e, t) => {
-  t.pattern ?? (t.pattern = To), A.init(e, t), e._zod.check = (n) => {
-    $o(n.value) || n.issues.push({
+const Io = /^[0-9a-zA-Z+/]*={0,2}$/, Lc = /* @__PURE__ */ p("$ZodBase64", (e, t) => {
+  t.pattern ?? (t.pattern = Io), R.init(e, t), e._zod.check = (n) => {
+    To(n.value) || n.issues.push({
       code: "invalid_format",
       format: "base64",
       input: n.value,
@@ -1501,15 +1538,15 @@ const To = /^[0-9a-zA-Z+/]*={0,2}$/, Ac = /* @__PURE__ */ p("$ZodBase64", (e, t)
     });
   };
 }), Un = /^[A-Za-z0-9_-]*$/;
-function Ic(e) {
+function Fc(e) {
   if (!Un.test(e))
     return !1;
   const t = e.replace(/[-_]/g, (r) => r === "-" ? "+" : "/"), n = t.padEnd(Math.ceil(t.length / 4) * 4, "=");
-  return $o(n);
+  return To(n);
 }
-const Rc = /* @__PURE__ */ p("$ZodBase64URL", (e, t) => {
-  t.pattern ?? (t.pattern = Un), A.init(e, t), e._zod.check = (n) => {
-    Ic(n.value) || n.issues.push({
+const jc = /* @__PURE__ */ p("$ZodBase64URL", (e, t) => {
+  t.pattern ?? (t.pattern = Un), R.init(e, t), e._zod.check = (n) => {
+    Fc(n.value) || n.issues.push({
       code: "invalid_format",
       format: "base64url",
       input: n.value,
@@ -1517,10 +1554,10 @@ const Rc = /* @__PURE__ */ p("$ZodBase64URL", (e, t) => {
       continue: !t.abort
     });
   };
-}), Uc = /* @__PURE__ */ p("$ZodE164", (e, t) => {
-  t.pattern ?? (t.pattern = Ua), A.init(e, t);
+}), Bc = /* @__PURE__ */ p("$ZodE164", (e, t) => {
+  t.pattern ?? (t.pattern = Ba), R.init(e, t);
 });
-function Mc(e, t = null) {
+function xc(e, t = null) {
   try {
     const n = e.split(".");
     if (n.length !== 3)
@@ -1534,9 +1571,9 @@ function Mc(e, t = null) {
     return !1;
   }
 }
-const Zc = /* @__PURE__ */ p("$ZodJWT", (e, t) => {
-  A.init(e, t), e._zod.check = (n) => {
-    Mc(n.value, t.alg) || n.issues.push({
+const Wc = /* @__PURE__ */ p("$ZodJWT", (e, t) => {
+  R.init(e, t), e._zod.check = (n) => {
+    xc(n.value, t.alg) || n.issues.push({
       code: "invalid_format",
       format: "jwt",
       input: n.value,
@@ -1544,8 +1581,8 @@ const Zc = /* @__PURE__ */ p("$ZodJWT", (e, t) => {
       continue: !t.abort
     });
   };
-}), No = /* @__PURE__ */ p("$ZodNumber", (e, t) => {
-  R.init(e, t), e._zod.pattern = An, e._zod.parse = (n, r) => {
+}), Ao = /* @__PURE__ */ p("$ZodNumber", (e, t) => {
+  U.init(e, t), e._zod.pattern = In, e._zod.parse = (n, r) => {
     if (t.coerce)
       try {
         n.value = Number(n.value);
@@ -1563,10 +1600,10 @@ const Zc = /* @__PURE__ */ p("$ZodJWT", (e, t) => {
       ...s ? { received: s } : {}
     }), n;
   };
-}), Dc = /* @__PURE__ */ p("$ZodNumberFormat", (e, t) => {
-  Va.init(e, t), No.init(e, t);
-}), Fc = /* @__PURE__ */ p("$ZodBoolean", (e, t) => {
-  R.init(e, t), e._zod.pattern = Ba, e._zod.parse = (n, r) => {
+}), Hc = /* @__PURE__ */ p("$ZodNumberFormat", (e, t) => {
+  Qa.init(e, t), Ao.init(e, t);
+}), Vc = /* @__PURE__ */ p("$ZodBoolean", (e, t) => {
+  U.init(e, t), e._zod.pattern = Ga, e._zod.parse = (n, r) => {
     if (t.coerce)
       try {
         n.value = !!n.value;
@@ -1580,40 +1617,40 @@ const Zc = /* @__PURE__ */ p("$ZodJWT", (e, t) => {
       inst: e
     }), n;
   };
-}), jc = /* @__PURE__ */ p("$ZodUnknown", (e, t) => {
-  R.init(e, t), e._zod.parse = (n) => n;
-}), Lc = /* @__PURE__ */ p("$ZodNever", (e, t) => {
-  R.init(e, t), e._zod.parse = (n, r) => (n.issues.push({
+}), Jc = /* @__PURE__ */ p("$ZodUnknown", (e, t) => {
+  U.init(e, t), e._zod.parse = (n) => n;
+}), Kc = /* @__PURE__ */ p("$ZodNever", (e, t) => {
+  U.init(e, t), e._zod.parse = (n, r) => (n.issues.push({
     expected: "never",
     code: "invalid_type",
     input: n.value,
     inst: e
   }), n);
 });
-function Bc(e, t) {
-  const n = er(e._zod.def.checks);
+function Gc(e, t) {
+  const n = tr(e._zod.def.checks);
   if (!n.length)
     return;
   const r = Math.min(...n.map((s) => s[0])), o = e._zod.parse;
   e._zod.parse = (s, i) => {
     const a = t(s.value);
     if (a > r && !i?.skipChecks && i?.direction !== "backward") {
-      for (const [u, c] of er(e._zod.def.checks))
+      for (const [u, c] of tr(e._zod.def.checks))
         if (a > u && c._zod.def.when(s)) {
           const l = s.issues.length;
-          return c._zod.check(s), s.issues[l].continue = !1, on(s.issues, l, e), s;
+          return c._zod.check(s), s.issues[l].continue = !1, sn(s.issues, l, e), s;
         }
     }
     return o(s, i);
   };
 }
-const xc = (e) => Array.isArray(e) ? e.length : -1;
-function ir(e, t, n) {
+const Yc = (e) => Array.isArray(e) ? e.length : -1;
+function ar(e, t, n) {
   e.issues.length && t.issues.push(...Me(n, e.issues)), t.value[n] = e.value;
 }
-const Wc = /* @__PURE__ */ p("$ZodArray", (e, t) => {
-  R.init(e, t);
-  const n = ie.memoizer;
+const qc = /* @__PURE__ */ p("$ZodArray", (e, t) => {
+  U.init(e, t);
+  const n = ae.memoizer;
   n?.attach(e), e._zod.parse = (r, o) => {
     const s = r.value;
     if (!Array.isArray(s))
@@ -1631,14 +1668,14 @@ const Wc = /* @__PURE__ */ p("$ZodArray", (e, t) => {
         issues: []
       }, o);
       if (l instanceof Promise)
-        i.push(l.then((f) => ir(f, r, u)));
-      else if (ir(l, r, u), a && l.issues.length !== 0 && pe(l))
+        i.push(l.then((f) => ar(f, r, u)));
+      else if (ar(l, r, u), a && l.issues.length !== 0 && pe(l))
         break;
     }
     return i.length ? Promise.all(i).then(() => r) : r;
-  }, Bc(e, xc);
+  }, Gc(e, Yc);
 });
-function zt(e, t, n, r, o, s) {
+function Ot(e, t, n, r, o, s) {
   const i = n in r, a = s === "optional";
   if (!(!i && a && o === "optional")) {
     if (e.issues.length) {
@@ -1658,13 +1695,13 @@ function zt(e, t, n, r, o, s) {
     e.value === void 0 ? (i || o === "defaulted" && !a) && (t.value[n] = void 0) : t.value[n] = e.value;
   }
 }
-const Hc = [];
-function Ao(e) {
-  const t = Object.keys(e.shape), n = Object.getOwnPropertySymbols(e.shape), r = n.length ? n : Hc, o = r.length ? [...t, ...r] : t;
+const Xc = [];
+function Ro(e) {
+  const t = Object.keys(e.shape), n = Object.getOwnPropertySymbols(e.shape), r = n.length ? n : Xc, o = r.length ? [...t, ...r] : t;
   for (const i of o)
     if (!e.shape?.[i]?._zod?.traits?.has("$ZodType"))
       throw new Error(`Invalid element at key "${String(i)}": expected a Zod schema`);
-  const s = Ti(e.shape);
+  const s = Zi(e.shape);
   return {
     ...e,
     allKeys: o,
@@ -1675,7 +1712,7 @@ function Ao(e) {
     optionalKeys: new Set(s)
   };
 }
-function Io(e, t, n, r, o, s, i) {
+function Uo(e, t, n, r, o, s, i) {
   const a = [], u = o.keySet, c = o.catchall._zod, l = c.def.type, f = c.optin, h = c.optout;
   let g = 0;
   for (const m in t) {
@@ -1695,7 +1732,7 @@ function Io(e, t, n, r, o, s, i) {
       continue;
     }
     const y = c.run({ value: t[m], issues: [] }, r);
-    y instanceof Promise ? e.push(y.then((v) => zt(v, n, m, t, f, h))) : zt(y, n, m, t, f, h);
+    y instanceof Promise ? e.push(y.then((v) => Ot(v, n, m, t, f, h))) : Ot(y, n, m, t, f, h);
   }
   return a.length && n.issues.push({
     code: "unrecognized_keys",
@@ -1706,8 +1743,8 @@ function Io(e, t, n, r, o, s, i) {
     continue: !0
   }), e.length ? Promise.all(e).then(() => n) : n;
 }
-const Vc = /* @__PURE__ */ p("$ZodObject", (e, t) => {
-  R.init(e, t);
+const Qc = /* @__PURE__ */ p("$ZodObject", (e, t) => {
+  U.init(e, t);
   const n = Object.getOwnPropertyDescriptor(t, "shape"), r = n?.get ? n.get.raw : t.shape ?? {};
   if (r) {
     const c = () => {
@@ -1716,13 +1753,13 @@ const Vc = /* @__PURE__ */ p("$ZodObject", (e, t) => {
     };
     c.raw = r, Object.defineProperty(t, "shape", { get: c });
   }
-  const o = Pn(() => Ao(t));
-  P(e, "propValues", (c) => {
+  const o = Zt(() => Ro(t));
+  E(e, "propValues", (c) => {
     const l = c.def.shape, f = {};
     for (const h in l) {
       const g = l[h]._zod;
       if (g.values) {
-        Object.prototype.hasOwnProperty.call(f, h) || Ce(f, h, /* @__PURE__ */ new Set());
+        Object.prototype.hasOwnProperty.call(f, h) || ye(f, h, /* @__PURE__ */ new Set());
         for (const m of g.values)
           f[h].add(m);
         g.optin !== void 0 && f[h].add(void 0);
@@ -1730,9 +1767,9 @@ const Vc = /* @__PURE__ */ p("$ZodObject", (e, t) => {
     }
     return f;
   });
-  const s = St, i = t.catchall;
+  const s = ot, i = t.catchall;
   let a;
-  const u = ie.memoizer;
+  const u = ae.memoizer;
   u?.attach(e), e._zod.parse = (c, l) => {
     a ?? (a = o.value);
     const f = c.value;
@@ -1754,67 +1791,67 @@ const Vc = /* @__PURE__ */ p("$ZodObject", (e, t) => {
       }
       if (v === "__proto__")
         continue;
-      const S = g[v], W = S._zod.optin, fe = S._zod.optout, j = S._zod.run({ value: f[v], issues: [] }, l);
-      j instanceof Promise ? h.push(j.then((M) => zt(M, c, v, f, W, fe))) : zt(j, c, v, f, W, fe);
+      const w = g[v], N = w._zod.optin, Te = w._zod.optout, fe = w._zod.run({ value: f[v], issues: [] }, l);
+      fe instanceof Promise ? h.push(fe.then((k) => Ot(k, c, v, f, N, Te))) : Ot(fe, c, v, f, N, Te);
     }
-    return i ? Io(h, f, c, l, o.value, e, m === !0) : h.length ? Promise.all(h).then(() => c) : c;
+    return i ? Uo(h, f, c, l, o.value, e, m === !0) : h.length ? Promise.all(h).then(() => c) : c;
   };
-}), Jc = /* @__PURE__ */ p("$ZodObjectJIT", (e, t) => {
-  Vc.init(e, t);
-  const n = e._zod.parse, r = Pn(() => Ao(t)), o = ie.memoizer, s = (g) => {
-    const m = r.value, y = m.symbolKeys, v = new rc(["payload", "ctx"], { shape: g, inst: e, memo: o, syms: y }), S = (M) => `shape[${M}]._zod.run({ value: input[${M}], issues: [] }, ctx)`, W = (M, z) => `
-          let ${M}_ab = false;
-          for (let i = 0; i < ${M}.issues.length; i++) {
-            const iss = ${M}.issues[i];
-            iss.path = iss.path ? [${z}, ...iss.path] : [${z}];
+}), eu = /* @__PURE__ */ p("$ZodObjectJIT", (e, t) => {
+  Qc.init(e, t);
+  const n = e._zod.parse, r = Zt(() => Ro(t)), o = ae.memoizer, s = (g) => {
+    const m = r.value, y = m.symbolKeys, v = new lc(["payload", "ctx"], { shape: g, inst: e, memo: o, syms: y }), w = (k) => `shape[${k}]._zod.run({ value: input[${k}], issues: [] }, ctx)`, N = (k, C) => `
+          let ${k}_ab = false;
+          for (let i = 0; i < ${k}.issues.length; i++) {
+            const iss = ${k}.issues[i];
+            iss.path = iss.path ? [${C}, ...iss.path] : [${C}];
             payload.issues.push(iss);
-            if (iss.continue !== true) ${M}_ab = true;
+            if (iss.continue !== true) ${k}_ab = true;
           }
-          if (${M}_ab && ctx && ctx.abortEarly) {
+          if (${k}_ab && ctx && ctx.abortEarly) {
             payload.value = newResult;
             return payload;
           }`;
     v.write("const input = payload.value;");
-    const fe = /* @__PURE__ */ Object.create(null);
-    let j = 0;
-    for (const M of m.allKeys)
-      fe[M] = `key_${j++}`;
+    const Te = /* @__PURE__ */ Object.create(null);
+    let fe = 0;
+    for (const k of m.allKeys)
+      Te[k] = `key_${fe++}`;
     v.write(o ? "const newResult = memo.alloc(inst, payload, {}, ctx);" : "const newResult = {};");
-    for (const M of m.allKeys) {
-      if (M === "__proto__")
+    for (const k of m.allKeys) {
+      if (k === "__proto__")
         continue;
-      const z = fe[M], ae = typeof M == "symbol" ? `syms[${y.indexOf(M)}]` : Ei(M), Bt = `${ae} in input`, Kn = g[M], xt = Kn?._zod?.optin, Yn = xt !== void 0, ys = Kn?._zod?.optout === "optional";
-      if (v.write(`const ${z} = ${S(ae)};`), Yn && ys) {
-        const _s = xt === "optional" ? `${z}_present` : `${z}.value !== undefined || ${z}_present`;
+      const C = Te[k], G = typeof k == "symbol" ? `syms[${y.indexOf(k)}]` : Ai(k), xt = `${G} in input`, Gn = g[k], Wt = Gn?._zod?.optin, Yn = Wt !== void 0, Ps = Gn?._zod?.optout === "optional";
+      if (v.write(`const ${C} = ${w(G)};`), Yn && Ps) {
+        const Es = Wt === "optional" ? `${C}_present` : `${C}.value !== undefined || ${C}_present`;
         v.write(`
-        const ${z}_present = ${Bt};
-        if (!${z}.issues.length || ${z}_present) {
-          if (${z}.issues.length) {${W(z, ae)}
+        const ${C}_present = ${xt};
+        if (!${C}.issues.length || ${C}_present) {
+          if (${C}.issues.length) {${N(C, G)}
           }
 
-          if (${_s}) {
-            newResult[${ae}] = ${z}.value;
+          if (${Es}) {
+            newResult[${G}] = ${C}.value;
           }
         }
 
       `);
       } else Yn ? (v.write(`
-        if (${z}.issues.length) {${W(z, ae)}
+        if (${C}.issues.length) {${N(C, G)}
         }
-      `), xt === "defaulted" ? v.write(`newResult[${ae}] = ${z}.value;`) : v.write(`
-        if (${z}.value !== undefined || ${Bt}) {
-          newResult[${ae}] = ${z}.value;
+      `), Wt === "defaulted" ? v.write(`newResult[${G}] = ${C}.value;`) : v.write(`
+        if (${C}.value !== undefined || ${xt}) {
+          newResult[${G}] = ${C}.value;
         }
       `)) : v.write(`
-        const ${z}_present = ${Bt};
-        if (${z}.issues.length) {${W(z, ae)}
+        const ${C}_present = ${xt};
+        if (${C}.issues.length) {${N(C, G)}
         }
-        if (!${z}_present && !${z}.issues.length) {
+        if (!${C}_present && !${C}.issues.length) {
           payload.issues.push({
             code: "invalid_type",
             expected: "nonoptional",
             input: undefined,
-            path: [${ae}]
+            path: [${G}]
           });
           if (ctx && ctx.abortEarly) {
             payload.value = newResult;
@@ -1822,8 +1859,8 @@ const Vc = /* @__PURE__ */ p("$ZodObject", (e, t) => {
           }
         }
 
-        if (${z}_present) {
-          newResult[${ae}] = ${z}.value;
+        if (${C}_present) {
+          newResult[${G}] = ${C}.value;
         }
 
       `);
@@ -1831,12 +1868,12 @@ const Vc = /* @__PURE__ */ p("$ZodObject", (e, t) => {
     return v.write("payload.value = newResult;"), v.write("return payload;"), v.compile();
   };
   let i;
-  const a = St, u = !ie.jitless, l = u && Ci.value, f = t.catchall;
+  const a = ot, u = !ae.jitless, l = u && Ui.value, f = t.catchall;
   let h;
   e._zod.parse = (g, m) => {
     h ?? (h = r.value);
     const y = g.value;
-    return a(y) ? u && l && m?.async === !1 && m.jitless !== !0 ? (i || (i = s(t.shape)), g = i(g, m), f ? Io([], y, g, m, h, e, m?.abortEarly === !0) : g) : n(g, m) : (g.issues.push({
+    return a(y) ? u && l && m?.async === !1 && m.jitless !== !0 ? (i || (i = s(t.shape)), g = i(g, m), f ? Uo([], y, g, m, h, e, m?.abortEarly === !0) : g) : n(g, m) : (g.issues.push({
       expected: "object",
       code: "invalid_type",
       input: y,
@@ -1844,7 +1881,7 @@ const Vc = /* @__PURE__ */ p("$ZodObject", (e, t) => {
     }), g);
   };
 });
-function ar(e, t, n, r) {
+function cr(e, t, n, r) {
   for (const s of e)
     if (s.issues.length === 0)
       return t.value = s.value, t;
@@ -1856,14 +1893,14 @@ function ar(e, t, n, r) {
     errors: e.map((s) => s.issues.map((i) => Se(i, r, de())))
   }), t);
 }
-const Kc = /* @__PURE__ */ p("$ZodUnion", (e, t) => {
-  R.init(e, t), P(e, "optin", (r) => r.def.options.some((o) => o._zod.optin === "defaulted") ? "defaulted" : r.def.options.some((o) => o._zod.optin !== void 0) ? "optional" : void 0), P(e, "optout", (r) => r.def.options.some((o) => o._zod.optout === "optional") ? "optional" : void 0), P(e, "values", (r) => {
+const Mo = /* @__PURE__ */ p("$ZodUnion", (e, t) => {
+  U.init(e, t), E(e, "optin", (r) => r.def.options.some((o) => o._zod.optin === "defaulted") ? "defaulted" : r.def.options.some((o) => o._zod.optin !== void 0) ? "optional" : void 0), E(e, "optout", (r) => r.def.options.some((o) => o._zod.optout === "optional") ? "optional" : void 0), E(e, "values", (r) => {
     if (r.def.options.every((o) => o._zod.values))
       return new Set(r.def.options.flatMap((o) => Array.from(o._zod.values)));
-  }), P(e, "pattern", (r) => {
+  }), E(e, "pattern", (r) => {
     if (r.def.options.every((o) => o._zod.pattern)) {
       const o = r.def.options.map((s) => s._zod.pattern);
-      return new RegExp(`^(${o.map((s) => zn(s.source)).join("|")})$`);
+      return new RegExp(`^(${o.map((s) => Pn(s.source)).join("|")})$`);
     }
   });
   const n = t.options.length === 1 ? t.options[0]._zod.run : null;
@@ -1885,26 +1922,88 @@ const Kc = /* @__PURE__ */ p("$ZodUnion", (e, t) => {
         i.push(u);
       }
     }
-    return s ? Promise.all(i).then((a) => ar(a, r, e, o)) : ar(i, r, e, o);
-  };
-}), Yc = /* @__PURE__ */ p("$ZodIntersection", (e, t) => {
-  R.init(e, t), e._zod.parse = (n, r) => {
-    const o = n.value, s = t.left._zod.run({ value: o, issues: [] }, r), i = t.right._zod.run({ value: o, issues: [] }, r);
-    return s instanceof Promise || i instanceof Promise ? Promise.all([s, i]).then(([u, c]) => cr(n, u, c)) : cr(n, s, i);
+    return s ? Promise.all(i).then((a) => cr(a, r, e, o)) : cr(i, r, e, o);
   };
 });
-function an(e, t) {
+function tu(e) {
+  const t = /* @__PURE__ */ new Map();
+  for (const n of e.options) {
+    const r = n._zod.propValues?.[e.discriminator];
+    if (!r || r.size === 0)
+      throw new Error(`Invalid discriminated union option at index "${e.options.indexOf(n)}"`);
+    for (const o of r)
+      if (t.has(o)) {
+        if (o !== void 0)
+          throw new Error(`Duplicate discriminator value "${String(o)}"`);
+        t.set(o, null);
+      } else
+        t.set(o, n);
+  }
+  return t;
+}
+const nu = /* @__PURE__ */ p("$ZodDiscriminatedUnion", (e, t) => {
+  t.inclusive = !1, Mo.init(e, t);
+  const n = e._zod.parse;
+  E(e, "propValues", (o) => {
+    const s = {};
+    let i = 0;
+    for (const a of o.def.options) {
+      const u = a._zod.propValues;
+      if (!u || Object.keys(u).length === 0)
+        throw new Error(`Invalid discriminated union option at index "${o.def.options.indexOf(a)}"`);
+      u[o.def.discriminator]?.has(void 0) && i++;
+      for (const [c, l] of Object.entries(u)) {
+        Object.prototype.hasOwnProperty.call(s, c) || ye(s, c, /* @__PURE__ */ new Set());
+        for (const f of l)
+          s[c].add(f);
+      }
+    }
+    return !o.def.unionFallback && i > 1 && s[o.def.discriminator]?.delete(void 0), s;
+  }), t.options.forEach((o, s) => {
+    const i = En(o._zod.def);
+    if (i && !Object.prototype.hasOwnProperty.call(i, t.discriminator))
+      throw new Error(`Invalid discriminated union option at index "${s}"`);
+  });
+  const r = Zt(() => tu(t));
+  e._zod.parse = (o, s) => {
+    const i = o.value;
+    if (!ot(i))
+      return o.issues.push({
+        code: "invalid_type",
+        expected: "object",
+        input: i,
+        inst: e
+      }), o;
+    const a = i?.[t.discriminator], u = r.value.get(a);
+    return u && (a !== void 0 || s.direction !== "backward") ? u._zod.run(o, s) : t.unionFallback || s.direction === "backward" ? n(o, s) : (o.issues.push({
+      code: "invalid_union",
+      errors: [],
+      note: "No matching discriminator",
+      discriminator: t.discriminator,
+      options: Array.from(r.value.keys()).filter((c) => r.value.get(c) !== null),
+      input: i,
+      path: [t.discriminator],
+      inst: e
+    }), o);
+  };
+}), ru = /* @__PURE__ */ p("$ZodIntersection", (e, t) => {
+  U.init(e, t), e._zod.parse = (n, r) => {
+    const o = n.value, s = t.left._zod.run({ value: o, issues: [] }, r), i = t.right._zod.run({ value: o, issues: [] }, r);
+    return s instanceof Promise || i instanceof Promise ? Promise.all([s, i]).then(([u, c]) => ur(n, u, c)) : ur(n, s, i);
+  };
+});
+function cn(e, t) {
   if (e === t)
     return { valid: !0, data: e };
   if (e instanceof Date && t instanceof Date && +e == +t)
     return { valid: !0, data: e };
-  if (je(e) && je(t)) {
+  if (Fe(e) && Fe(t)) {
     const n = Object.keys(t), r = Object.keys(e).filter((s) => n.indexOf(s) !== -1), o = { ...e, ...t };
     Object.prototype.hasOwnProperty.call(o, "__proto__") && delete o.__proto__;
     for (const s of r) {
       if (s === "__proto__")
         continue;
-      const i = an(e[s], t[s]);
+      const i = cn(e[s], t[s]);
       if (!i.valid)
         return {
           valid: !1,
@@ -1919,7 +2018,7 @@ function an(e, t) {
       return { valid: !1, mergeErrorPath: [] };
     const n = [];
     for (let r = 0; r < e.length; r++) {
-      const o = e[r], s = t[r], i = an(o, s);
+      const o = e[r], s = t[r], i = cn(o, s);
       if (!i.valid)
         return {
           valid: !1,
@@ -1931,7 +2030,7 @@ function an(e, t) {
   }
   return { valid: !1, mergeErrorPath: [] };
 }
-function cr(e, t, n) {
+function ur(e, t, n) {
   const r = /* @__PURE__ */ new Map();
   let o;
   const s = /* @__PURE__ */ new Map(), i = (c, l) => {
@@ -1958,7 +2057,7 @@ function cr(e, t, n) {
     for (const l of a)
       !c.includes(l) && s.has(l) && e.issues.push(s.get(l));
   }
-  const u = an(t.value, n.value);
+  const u = cn(t.value, n.value);
   if (!u.valid) {
     if (pe(e))
       return e;
@@ -1966,12 +2065,12 @@ function cr(e, t, n) {
   }
   return e.value = u.data, e;
 }
-const Gc = /* @__PURE__ */ p("$ZodRecord", (e, t) => {
-  R.init(e, t);
-  const n = ie.memoizer;
+const ou = /* @__PURE__ */ p("$ZodRecord", (e, t) => {
+  U.init(e, t);
+  const n = ae.memoizer;
   n?.attach(e), e._zod.parse = (r, o) => {
     const s = r.value;
-    if (!je(s))
+    if (!Fe(s))
       return r.issues.push({
         expected: "record",
         code: "invalid_type",
@@ -2033,7 +2132,7 @@ const Gc = /* @__PURE__ */ p("$ZodRecord", (e, t) => {
         let l = t.keyType._zod.run({ value: c, issues: [] }, o);
         if (l instanceof Promise)
           throw new Error("Async schemas not supported in object keys currently");
-        if (typeof c == "string" && An.test(c) && l.issues.length) {
+        if (typeof c == "string" && In.test(c) && l.issues.length) {
           const m = t.keyType._zod.run({ value: Number(c), issues: [] }, o);
           if (m instanceof Promise)
             throw new Error("Async schemas not supported in object keys currently");
@@ -2068,12 +2167,12 @@ const Gc = /* @__PURE__ */ p("$ZodRecord", (e, t) => {
     }
     return i.length ? Promise.all(i).then(() => r) : r;
   };
-}), qc = /* @__PURE__ */ p("$ZodEnum", (e, t) => {
-  R.init(e, t);
-  const n = nn(t.entries), r = new Set(n);
-  e._zod.values = r, P(e, "pattern", (o) => {
-    const s = nn(o.def.entries).filter((i) => $i.has(typeof i));
-    return new RegExp(s.length ? `^(${s.map((i) => Ut(i.toString())).join("|")})$` : "^[^\\s\\S]$");
+}), su = /* @__PURE__ */ p("$ZodEnum", (e, t) => {
+  U.init(e, t);
+  const n = rn(t.entries), r = new Set(n);
+  e._zod.values = r, E(e, "pattern", (o) => {
+    const s = rn(o.def.entries).filter((i) => Mi.has(typeof i));
+    return new RegExp(s.length ? `^(${s.map((i) => je(i.toString())).join("|")})$` : "^[^\\s\\S]$");
   }), e._zod.parse = (o, s) => {
     const i = o.value;
     return r.has(i) || o.issues.push({
@@ -2083,69 +2182,84 @@ const Gc = /* @__PURE__ */ p("$ZodRecord", (e, t) => {
       inst: e
     }), o;
   };
-}), Xc = /* @__PURE__ */ p("$ZodTransform", (e, t) => {
-  R.init(e, t), e._zod.optin = "optional", ie.memoizer?.guard(e), e._zod.parse = (n, r) => {
+}), iu = /* @__PURE__ */ p("$ZodLiteral", (e, t) => {
+  U.init(e, t);
+  const n = new Set(t.values);
+  e._zod.values = n, E(e, "pattern", (r) => {
+    const o = r.def.values;
+    return new RegExp(o.length ? `^(${o.map((s) => typeof s == "string" ? je(s) : s ? je(s.toString()) : String(s)).join("|")})$` : "^[^\\s\\S]$");
+  }), e._zod.parse = (r, o) => {
+    const s = r.value;
+    return n.has(s) || r.issues.push({
+      code: "invalid_value",
+      values: t.values,
+      input: s,
+      inst: e
+    }), r;
+  };
+}), au = /* @__PURE__ */ p("$ZodTransform", (e, t) => {
+  U.init(e, t), e._zod.optin = "optional", ae.memoizer?.guard(e), e._zod.parse = (n, r) => {
     if (r.direction === "backward")
-      throw new _o(e.constructor.name);
+      throw new wo(e.constructor.name);
     const o = t.transform(n.value, n);
     if (r.async)
       return (o instanceof Promise ? o : Promise.resolve(o)).then((i) => (n.value = i, n));
     if (o instanceof Promise)
-      throw new Ae();
+      throw new Ie();
     return n.value = o, n;
   };
 });
-function ur(e, t) {
+function lr(e, t) {
   return e.value = t.issues.length ? void 0 : t.value, e;
 }
-const Ro = /* @__PURE__ */ p("$ZodOptional", (e, t) => {
-  R.init(e, t), P(e, "optin", (n) => n.def.innerType._zod.optin === "defaulted" ? "defaulted" : "optional"), e._zod.optout = "optional", P(e, "values", (n) => {
+const Zo = /* @__PURE__ */ p("$ZodOptional", (e, t) => {
+  U.init(e, t), E(e, "optin", (n) => n.def.innerType._zod.optin === "defaulted" ? "defaulted" : "optional"), e._zod.optout = "optional", E(e, "values", (n) => {
     const r = n.def.innerType._zod.values;
     return r ? /* @__PURE__ */ new Set([...r, void 0]) : void 0;
-  }), P(e, "pattern", (n) => {
+  }), E(e, "pattern", (n) => {
     const r = n.def.innerType._zod.pattern;
-    return r ? new RegExp(`^(${zn(r.source)})?$`) : void 0;
+    return r ? new RegExp(`^(${Pn(r.source)})?$`) : void 0;
   }), e._zod.parse = (n, r) => {
     if (n.value === void 0) {
       if (t.innerType._zod.optin !== "defaulted")
         return n;
       const o = t.innerType._zod.run({ value: n.value, issues: [] }, r);
-      return o instanceof Promise ? o.then((s) => ur(n, s)) : ur(n, o);
+      return o instanceof Promise ? o.then((s) => lr(n, s)) : lr(n, o);
     }
     return t.innerType._zod.run(n, r);
   };
-}), Qc = /* @__PURE__ */ p("$ZodExactOptional", (e, t) => {
-  Ro.init(e, t), P(e, "values", (n) => n.def.innerType._zod.values), P(e, "pattern", (n) => n.def.innerType._zod.pattern), e._zod.parse = (n, r) => t.innerType._zod.run(n, r);
-}), eu = /* @__PURE__ */ p("$ZodNullable", (e, t) => {
-  R.init(e, t), P(e, "optin", (n) => n.def.innerType._zod.optin), P(e, "optout", (n) => n.def.innerType._zod.optout), P(e, "pattern", (n) => {
+}), cu = /* @__PURE__ */ p("$ZodExactOptional", (e, t) => {
+  Zo.init(e, t), E(e, "values", (n) => n.def.innerType._zod.values), E(e, "pattern", (n) => n.def.innerType._zod.pattern), e._zod.parse = (n, r) => t.innerType._zod.run(n, r);
+}), uu = /* @__PURE__ */ p("$ZodNullable", (e, t) => {
+  U.init(e, t), E(e, "optin", (n) => n.def.innerType._zod.optin), E(e, "optout", (n) => n.def.innerType._zod.optout), E(e, "pattern", (n) => {
     const r = n.def.innerType._zod.pattern;
-    return r ? new RegExp(`^(${zn(r.source)}|null)$`) : void 0;
-  }), P(e, "values", (n) => n.def.innerType._zod.values ? /* @__PURE__ */ new Set([...n.def.innerType._zod.values, null]) : void 0), e._zod.parse = (n, r) => n.value === null ? n : t.innerType._zod.run(n, r);
-}), tu = /* @__PURE__ */ p("$ZodDefault", (e, t) => {
-  R.init(e, t), e._zod.optin = "defaulted", P(e, "values", (n) => n.def.innerType._zod.values), e._zod.parse = (n, r) => {
+    return r ? new RegExp(`^(${Pn(r.source)}|null)$`) : void 0;
+  }), E(e, "values", (n) => n.def.innerType._zod.values ? /* @__PURE__ */ new Set([...n.def.innerType._zod.values, null]) : void 0), e._zod.parse = (n, r) => n.value === null ? n : t.innerType._zod.run(n, r);
+}), lu = /* @__PURE__ */ p("$ZodDefault", (e, t) => {
+  U.init(e, t), e._zod.optin = "defaulted", E(e, "values", (n) => n.def.innerType._zod.values), e._zod.parse = (n, r) => {
     if (r.direction === "backward")
       return t.innerType._zod.run(n, r);
     if (n.value === void 0)
       return n.value = t.defaultValue, n;
     const o = t.innerType._zod.run(n, r);
-    return o instanceof Promise ? o.then((s) => lr(s, t)) : lr(o, t);
+    return o instanceof Promise ? o.then((s) => dr(s, t)) : dr(o, t);
   };
 });
-function lr(e, t) {
+function dr(e, t) {
   return e.value === void 0 && (e.value = t.defaultValue), e;
 }
-const nu = /* @__PURE__ */ p("$ZodPrefault", (e, t) => {
-  R.init(e, t), e._zod.optin = "defaulted", P(e, "values", (n) => n.def.innerType._zod.values), e._zod.parse = (n, r) => (r.direction === "backward" || n.value === void 0 && (n.value = t.defaultValue), t.innerType._zod.run(n, r));
-}), ru = /* @__PURE__ */ p("$ZodNonOptional", (e, t) => {
-  R.init(e, t), P(e, "values", (n) => {
+const du = /* @__PURE__ */ p("$ZodPrefault", (e, t) => {
+  U.init(e, t), e._zod.optin = "defaulted", E(e, "values", (n) => n.def.innerType._zod.values), e._zod.parse = (n, r) => (r.direction === "backward" || n.value === void 0 && (n.value = t.defaultValue), t.innerType._zod.run(n, r));
+}), fu = /* @__PURE__ */ p("$ZodNonOptional", (e, t) => {
+  U.init(e, t), E(e, "values", (n) => {
     const r = n.def.innerType._zod.values;
     return r ? new Set([...r].filter((o) => o !== void 0)) : void 0;
   }), e._zod.parse = (n, r) => {
     const o = t.innerType._zod.run(n, r);
-    return o instanceof Promise ? o.then((s) => dr(s, e)) : dr(o, e);
+    return o instanceof Promise ? o.then((s) => fr(s, e)) : fr(o, e);
   };
 });
-function dr(e, t) {
+function fr(e, t) {
   return !e.issues.length && e.value === void 0 && e.issues.push({
     code: "invalid_type",
     expected: "nonoptional",
@@ -2153,7 +2267,7 @@ function dr(e, t) {
     inst: t
   }), e;
 }
-function fr(e, t, n, r) {
+function hr(e, t, n, r) {
   return t.issues.length ? (e.value = n.catchValue({
     ...t,
     value: e.value,
@@ -2163,46 +2277,46 @@ function fr(e, t, n, r) {
     input: e.value
   }), e) : (e.value = t.value, t.memo && (e.memo = !0), e);
 }
-const ou = /* @__PURE__ */ p("$ZodCatch", (e, t) => {
-  R.init(e, t), P(e, "optin", (n) => n.def.innerType._zod.optin === "defaulted" ? "defaulted" : "optional"), P(e, "optout", (n) => n.def.innerType._zod.optout), P(e, "values", (n) => n.def.innerType._zod.values), e._zod.parse = (n, r) => {
+const hu = /* @__PURE__ */ p("$ZodCatch", (e, t) => {
+  U.init(e, t), E(e, "optin", (n) => n.def.innerType._zod.optin === "defaulted" ? "defaulted" : "optional"), E(e, "optout", (n) => n.def.innerType._zod.optout), E(e, "values", (n) => n.def.innerType._zod.values), e._zod.parse = (n, r) => {
     if (r.direction === "backward")
       return t.innerType._zod.run(n, r);
     const o = t.innerType._zod.run({ value: n.value, issues: [] }, r);
-    return o instanceof Promise ? o.then((s) => fr(n, s, t, r)) : fr(n, o, t, r);
+    return o instanceof Promise ? o.then((s) => hr(n, s, t, r)) : hr(n, o, t, r);
   };
-}), su = /* @__PURE__ */ p("$ZodPipe", (e, t) => {
-  R.init(e, t), P(e, "values", (n) => n.def.in._zod.values), P(e, "optin", (n) => n.def.in._zod.optin), P(e, "optout", (n) => n.def.out._zod.optout), P(e, "propValues", (n) => n.def.in._zod.propValues), e._zod.parse = (n, r) => {
+}), pu = /* @__PURE__ */ p("$ZodPipe", (e, t) => {
+  U.init(e, t), E(e, "values", (n) => n.def.in._zod.values), E(e, "optin", (n) => n.def.in._zod.optin), E(e, "optout", (n) => n.def.out._zod.optout), E(e, "propValues", (n) => n.def.in._zod.propValues), e._zod.parse = (n, r) => {
     if (r.direction === "backward") {
       const s = t.out._zod.run(n, r);
-      return s instanceof Promise ? s.then((i) => ct(i, t.in, r)) : ct(s, t.in, r);
+      return s instanceof Promise ? s.then((i) => ht(i, t.in, r)) : ht(s, t.in, r);
     }
     const o = t.in._zod.run(n, r);
-    return o instanceof Promise ? o.then((s) => ct(s, t.out, r)) : ct(o, t.out, r);
+    return o instanceof Promise ? o.then((s) => ht(s, t.out, r)) : ht(o, t.out, r);
   };
 });
-function ct(e, t, n) {
+function ht(e, t, n) {
   return e.issues.some((r) => r.code !== "unrecognized_keys") ? (e.aborted = !0, e) : t._zod.run({ value: e.value, issues: e.issues }, n);
 }
-const iu = /* @__PURE__ */ p("$ZodReadonly", (e, t) => {
-  R.init(e, t), P(e, "propValues", (n) => n.def.innerType._zod.propValues), P(e, "values", (n) => n.def.innerType._zod.values), P(e, "optin", (n) => n.def.innerType?._zod?.optin), P(e, "optout", (n) => n.def.innerType?._zod?.optout), e._zod.parse = (n, r) => {
+const mu = /* @__PURE__ */ p("$ZodReadonly", (e, t) => {
+  U.init(e, t), E(e, "propValues", (n) => n.def.innerType._zod.propValues), E(e, "values", (n) => n.def.innerType._zod.values), E(e, "optin", (n) => n.def.innerType?._zod?.optin), E(e, "optout", (n) => n.def.innerType?._zod?.optout), e._zod.parse = (n, r) => {
     if (r.direction === "backward")
       return t.innerType._zod.run(n, r);
     const o = t.innerType._zod.run(n, r);
-    return o instanceof Promise ? o.then(hr) : hr(o);
+    return o instanceof Promise ? o.then(pr) : pr(o);
   };
 });
-function hr(e) {
+function pr(e) {
   return e.memo || (e.value = Object.freeze(e.value)), e;
 }
-const au = /* @__PURE__ */ p("$ZodCustom", (e, t) => {
-  J.init(e, t), R.init(e, t), e._zod.parse = (n, r) => n, e._zod.check = (n) => {
+const gu = /* @__PURE__ */ p("$ZodCustom", (e, t) => {
+  K.init(e, t), U.init(e, t), e._zod.parse = (n, r) => n, e._zod.check = (n) => {
     const r = n.value, o = t.fn(r);
     if (o instanceof Promise)
-      return o.then((s) => pr(s, n, r, e));
-    pr(o, n, r, e);
+      return o.then((s) => mr(s, n, r, e));
+    mr(o, n, r, e);
   };
 });
-function pr(e, t, n, r) {
+function mr(e, t, n, r) {
   if (!e) {
     const o = {
       code: "custom",
@@ -2214,42 +2328,42 @@ function pr(e, t, n, r) {
       continue: !r._zod.def.abort
       // params: inst._zod.def.params,
     };
-    r._zod.def.params && (o.params = r._zod.def.params), t.issues.push(nt(o));
+    r._zod.def.params && (o.params = r._zod.def.params), t.issues.push(st(o));
   }
 }
-class cu extends Error {
+class vu extends Error {
   constructor() {
     super("Cannot parse a reference cycle that closes through a transform"), this.name = "ZodCyclicError";
   }
 }
-const cn = "~memo", mr = [];
-function Uo(e) {
+const un = "~memo", gr = [];
+function Do(e) {
   return e !== null && typeof e == "object";
 }
-function Kt(e) {
+function Gt(e) {
   return e.map((t) => t.path ? { ...t, path: t.path.slice() } : { ...t });
 }
-const Mo = /* @__PURE__ */ new WeakMap(), Ge = 0, gt = 1, Qe = 2;
-function vt(e, t, n) {
-  const r = Mo.get(e);
+const Lo = /* @__PURE__ */ new WeakMap(), Ye = 0, wt = 1, Qe = 2;
+function St(e, t, n) {
+  const r = Lo.get(e);
   if (r !== void 0)
-    return r ? Qe : Ge;
+    return r ? Qe : Ye;
   if (t.has(e))
     return Qe;
   t.add(e);
-  let o = Ge;
+  let o = Ye;
   const s = (l) => {
     if (o !== Qe && l?._zod) {
-      const f = vt(l, t);
+      const f = St(l, t);
       f > o && (o = f);
     }
   }, i = (l, f) => {
-    let h = Ge;
+    let h = Ye;
     for (const g of Reflect.ownKeys(l)) {
       const m = Object.getOwnPropertyDescriptor(l, g);
       if (!m.enumerable)
         continue;
-      const y = m.get ? gt : m.value?._zod ? vt(m.value, t) : Ge;
+      const y = m.get ? wt : m.value?._zod ? St(m.value, t) : Ye;
       y > h && (h = y);
     }
     return h;
@@ -2258,8 +2372,8 @@ function vt(e, t, n) {
   }, u = e._zod.def;
   switch (u.type) {
     case "object": {
-      const l = co(u);
-      a(l ? i(l) : gt), s(u.catchall);
+      const l = En(u);
+      a(l ? i(l) : wt), s(u.catchall);
       break;
     }
     case "array":
@@ -2304,7 +2418,7 @@ function vt(e, t, n) {
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
       const l = u._cachedInner ?? void 0;
-      a(l ? vt(l, t) : gt);
+      a(l ? St(l, t) : wt);
       break;
     }
     // a leaf by choice: `parts` are regex fragments, not data positions
@@ -2345,31 +2459,31 @@ function vt(e, t, n) {
         }
       }
   }
-  return t.delete(e), uu(e, o);
+  return t.delete(e), yu(e, o);
 }
-function uu(e, t) {
-  return t !== gt && Mo.set(e, t === Qe), t;
+function yu(e, t) {
+  return t !== wt && Lo.set(e, t === Qe), t;
 }
-function lu(e, t) {
+function _u(e, t) {
   let n = e.buckets.get(t);
   return n || (n = /* @__PURE__ */ new WeakMap(), e.buckets.set(t, n)), n;
 }
-let ut;
-const lt = [], du = {
+let pt;
+const mt = [], bu = {
   alloc(e, t, n) {
-    const r = ut;
+    const r = pt;
     if (!r)
       return n;
-    ut = void 0;
+    pt = void 0;
     const o = { value: n, issues: null };
-    return r.set(t.value, o), lt.push(o), n;
+    return r.set(t.value, o), mt.push(o), n;
   },
   guard(e) {
     var t;
     (t = e._zod).deferred ?? (t.deferred = []), e._zod.deferred.push(() => {
       const n = e._zod.parse, r = (o, s) => {
-        if (s.direction !== "backward" && hu(s, o.value))
-          throw new cu();
+        if (s.direction !== "backward" && Su(s, o.value))
+          throw new vu();
         return n(o, s);
       };
       e._zod.parse = r, e._zod.run === n && (e._zod.run = r);
@@ -2381,39 +2495,39 @@ const lt = [], du = {
     (t = e._zod).deferred ?? (t.deferred = []), e._zod.deferred.push(() => {
       const i = e._zod.parse, a = (u, c) => {
         if (n === void 0) {
-          const S = vt(e, /* @__PURE__ */ new Set());
-          if (S === Ge)
+          const w = St(e, /* @__PURE__ */ new Set());
+          if (w === Ye)
             return e._zod.parse = i, e._zod.run === a && (e._zod.run = i), i(u, c);
-          S === Qe || r ? n = !0 : r = !0;
+          w === Qe || r ? n = !0 : r = !0;
         }
         const l = u.value;
-        if (!Uo(l))
+        if (!Do(l))
           return i(u, c);
-        let f = c[cn];
-        f || (f = { buckets: /* @__PURE__ */ new WeakMap(), backEdges: void 0 }, c[cn] = f);
+        let f = c[un];
+        f || (f = { buckets: /* @__PURE__ */ new WeakMap(), backEdges: void 0 }, c[un] = f);
         let h;
-        o === c ? h = s : (h = lu(f, e), o = c, s = h);
+        o === c ? h = s : (h = _u(f, e), o = c, s = h);
         const g = h.get(l);
         if (g)
-          return u.value = g.value, g.issues ? g.issues.length && u.issues.push(...Kt(g.issues)) : (u.memo = !0, f.backEdges ?? (f.backEdges = /* @__PURE__ */ new WeakSet()), f.backEdges.add(g.value)), u;
-        ut = h;
-        const m = lt.length, y = i(u, c);
-        ut = void 0;
-        const v = lt.length > m ? lt.pop() : void 0;
-        return y instanceof Promise ? y.then((S) => (v && (v.issues = S.issues.length ? Kt(S.issues) : mr), S)) : (v && (v.issues = y.issues.length ? Kt(y.issues) : mr), y);
+          return u.value = g.value, g.issues ? g.issues.length && u.issues.push(...Gt(g.issues)) : (u.memo = !0, f.backEdges ?? (f.backEdges = /* @__PURE__ */ new WeakSet()), f.backEdges.add(g.value)), u;
+        pt = h;
+        const m = mt.length, y = i(u, c);
+        pt = void 0;
+        const v = mt.length > m ? mt.pop() : void 0;
+        return y instanceof Promise ? y.then((w) => (v && (v.issues = w.issues.length ? Gt(w.issues) : gr), w)) : (v && (v.issues = y.issues.length ? Gt(y.issues) : gr), y);
       };
       e._zod.parse = a, e._zod.run === i && (e._zod.run = a);
     });
   }
 };
-function fu() {
-  return du;
+function wu() {
+  return bu;
 }
-function hu(e, t) {
-  const n = e[cn]?.backEdges;
-  return n !== void 0 && Uo(t) && n.has(t);
+function Su(e, t) {
+  const n = e[un]?.backEdges;
+  return n !== void 0 && Do(t) && n.has(t);
 }
-const pu = () => {
+const ku = () => {
   const e = {
     string: { unit: "characters", verb: "to have" },
     file: { unit: "bytes", verb: "to have" },
@@ -2468,11 +2582,11 @@ const pu = () => {
   return (s) => {
     switch (s.code) {
       case "invalid_type": {
-        const i = o(s.expected), a = ji(s.input), u = o(a, s.input);
+        const i = o(s.expected), a = Ji(s.input), u = o(a, s.input);
         return `Invalid input: expected ${i}, received ${u}`;
       }
       case "invalid_value":
-        return s.values.length === 1 ? `Invalid input: expected ${po(s.values[0])}` : `Invalid option: expected one of ${Xn(s.values, "|")}`;
+        return s.values.length === 1 ? `Invalid input: expected ${go(s.values[0])}` : `Invalid option: expected one of ${Qn(s.values, "|")}`;
       case "too_big": {
         const i = s.exact ? "exactly " : s.inclusive ? "<=" : "<", a = t(s.origin);
         return a ? `Too big: expected ${s.origin ?? "value"} to have ${i}${s.maximum.toString()} ${a.unit ?? "elements"}` : `Too big: expected ${s.origin ?? "value"} to be ${i}${s.maximum.toString()}`;
@@ -2488,7 +2602,7 @@ const pu = () => {
       case "not_multiple_of":
         return `Invalid number: must be a multiple of ${s.divisor}`;
       case "unrecognized_keys":
-        return `Unrecognized key${s.keys.length > 1 ? "s" : ""}: ${Xn(s.keys, ", ")}`;
+        return `Unrecognized key${s.keys.length > 1 ? "s" : ""}: ${Qn(s.keys, ", ")}`;
       case "invalid_key":
         return `Invalid key in ${s.origin}`;
       case "invalid_union":
@@ -2500,13 +2614,13 @@ const pu = () => {
     }
   };
 };
-function mu() {
+function Pu() {
   return {
-    localeError: pu()
+    localeError: ku()
   };
 }
-var gr;
-class gu {
+var vr;
+class Eu {
   constructor() {
     this._map = /* @__PURE__ */ new WeakMap(), this._idmap = /* @__PURE__ */ new Map();
   }
@@ -2535,20 +2649,20 @@ class gu {
     return this._map.has(t);
   }
 }
-function vu() {
-  return new gu();
+function zu() {
+  return new Eu();
 }
-(gr = globalThis).__zod_globalRegistry ?? (gr.__zod_globalRegistry = vu());
+(vr = globalThis).__zod_globalRegistry ?? (vr.__zod_globalRegistry = zu());
 const qe = globalThis.__zod_globalRegistry;
-function Zo(e) {
+function Fo(e) {
   return e.checks && (e.checks = [...e.checks]), e;
 }
 // @__NO_SIDE_EFFECTS__
-function yu(e, t) {
-  return new e(Zo({ type: "string", ..._(t) }));
+function Ou(e, t) {
+  return new e(Fo({ type: "string", ..._(t) }));
 }
 // @__NO_SIDE_EFFECTS__
-function _u(e, t) {
+function Cu(e, t) {
   return new e({
     type: "string",
     format: "email",
@@ -2558,7 +2672,7 @@ function _u(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function bu(e, t) {
+function $u(e, t) {
   return new e({
     type: "string",
     format: "guid",
@@ -2568,7 +2682,7 @@ function bu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function wu(e, t) {
+function Nu(e, t) {
   return new e({
     type: "string",
     format: "uuid",
@@ -2578,7 +2692,7 @@ function wu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Su(e, t) {
+function Tu(e, t) {
   return new e({
     type: "string",
     format: "uuid",
@@ -2589,7 +2703,7 @@ function Su(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function ku(e, t) {
+function Iu(e, t) {
   return new e({
     type: "string",
     format: "uuid",
@@ -2600,7 +2714,7 @@ function ku(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Pu(e, t) {
+function Au(e, t) {
   return new e({
     type: "string",
     format: "uuid",
@@ -2611,7 +2725,7 @@ function Pu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function zu(e, t) {
+function Ru(e, t) {
   return new e({
     type: "string",
     format: "url",
@@ -2621,7 +2735,7 @@ function zu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Eu(e, t) {
+function Uu(e, t) {
   return new e({
     type: "string",
     format: "emoji",
@@ -2631,7 +2745,7 @@ function Eu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Ou(e, t) {
+function Mu(e, t) {
   return new e({
     type: "string",
     format: "nanoid",
@@ -2641,7 +2755,7 @@ function Ou(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Cu(e, t) {
+function Zu(e, t) {
   return new e({
     type: "string",
     format: "cuid",
@@ -2651,7 +2765,7 @@ function Cu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function $u(e, t) {
+function Du(e, t) {
   return new e({
     type: "string",
     format: "cuid2",
@@ -2661,7 +2775,7 @@ function $u(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Tu(e, t) {
+function Lu(e, t) {
   return new e({
     type: "string",
     format: "ulid",
@@ -2671,7 +2785,7 @@ function Tu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Nu(e, t) {
+function Fu(e, t) {
   return new e({
     type: "string",
     format: "xid",
@@ -2681,7 +2795,7 @@ function Nu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Au(e, t) {
+function ju(e, t) {
   return new e({
     type: "string",
     format: "ksuid",
@@ -2691,7 +2805,7 @@ function Au(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Iu(e, t) {
+function Bu(e, t) {
   return new e({
     type: "string",
     format: "ipv4",
@@ -2701,7 +2815,7 @@ function Iu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Ru(e, t) {
+function xu(e, t) {
   return new e({
     type: "string",
     format: "ipv6",
@@ -2711,7 +2825,7 @@ function Ru(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Uu(e, t) {
+function Wu(e, t) {
   return new e({
     type: "string",
     format: "cidrv4",
@@ -2721,7 +2835,7 @@ function Uu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Mu(e, t) {
+function Hu(e, t) {
   return new e({
     type: "string",
     format: "cidrv6",
@@ -2731,7 +2845,7 @@ function Mu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Zu(e, t) {
+function Vu(e, t) {
   return new e({
     type: "string",
     format: "base64",
@@ -2741,7 +2855,7 @@ function Zu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Du(e, t) {
+function Ju(e, t) {
   return new e({
     type: "string",
     format: "base64url",
@@ -2751,7 +2865,7 @@ function Du(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Fu(e, t) {
+function Ku(e, t) {
   return new e({
     type: "string",
     format: "e164",
@@ -2761,7 +2875,7 @@ function Fu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function ju(e, t) {
+function Gu(e, t) {
   return new e({
     type: "string",
     format: "jwt",
@@ -2771,7 +2885,7 @@ function ju(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Lu(e, t) {
+function Yu(e, t) {
   return new e({
     type: "string",
     format: "datetime",
@@ -2783,7 +2897,7 @@ function Lu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Bu(e, t) {
+function qu(e, t) {
   return new e({
     type: "string",
     format: "date",
@@ -2792,7 +2906,7 @@ function Bu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function xu(e, t) {
+function Xu(e, t) {
   return new e({
     type: "string",
     format: "time",
@@ -2802,7 +2916,7 @@ function xu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Wu(e, t) {
+function Qu(e, t) {
   return new e({
     type: "string",
     format: "duration",
@@ -2811,11 +2925,11 @@ function Wu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Hu(e, t) {
-  return new e(Zo({ type: "number", checks: [], ..._(t) }));
+function el(e, t) {
+  return new e(Fo({ type: "number", checks: [], ..._(t) }));
 }
 // @__NO_SIDE_EFFECTS__
-function Vu(e, t) {
+function tl(e, t) {
   return new e({
     type: "number",
     check: "number_format",
@@ -2825,28 +2939,28 @@ function Vu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Ju(e, t) {
+function nl(e, t) {
   return new e({
     type: "boolean",
     ..._(t)
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Ku(e) {
+function rl(e) {
   return new e({
     type: "unknown"
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Yu(e, t) {
+function ol(e, t) {
   return new e({
     type: "never",
     ..._(t)
   });
 }
 // @__NO_SIDE_EFFECTS__
-function vr(e, t) {
-  return new So({
+function yr(e, t) {
+  return new Po({
     check: "less_than",
     ..._(t),
     value: e,
@@ -2855,7 +2969,7 @@ function vr(e, t) {
 }
 // @__NO_SIDE_EFFECTS__
 function Yt(e, t) {
-  return new So({
+  return new Po({
     check: "less_than",
     ..._(t),
     value: e,
@@ -2863,8 +2977,8 @@ function Yt(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function yr(e, t) {
-  return new ko({
+function _r(e, t) {
+  return new Eo({
     check: "greater_than",
     ..._(t),
     value: e,
@@ -2872,8 +2986,8 @@ function yr(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Gt(e, t) {
-  return new ko({
+function qt(e, t) {
+  return new Eo({
     check: "greater_than",
     ..._(t),
     value: e,
@@ -2881,40 +2995,40 @@ function Gt(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function _r(e, t) {
-  return new Ha({
+function br(e, t) {
+  return new Xa({
     check: "multiple_of",
     ..._(t),
     value: e
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Do(e, t) {
-  return new Ja({
+function jo(e, t) {
+  return new ec({
     check: "max_length",
     ..._(t),
     maximum: e
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Et(e, t) {
-  return new Ka({
+function Ct(e, t) {
+  return new tc({
     check: "min_length",
     ..._(t),
     minimum: e
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Fo(e, t) {
-  return new Ya({
+function Bo(e, t) {
+  return new nc({
     check: "length_equals",
     ..._(t),
     length: e
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Gu(e, t) {
-  return new Ga({
+function sl(e, t) {
+  return new rc({
     check: "string_format",
     format: "regex",
     ..._(t),
@@ -2922,24 +3036,24 @@ function Gu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function qu(e) {
-  return new qa({
+function il(e) {
+  return new oc({
     check: "string_format",
     format: "lowercase",
     ..._(e)
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Xu(e) {
-  return new Xa({
+function al(e) {
+  return new sc({
     check: "string_format",
     format: "uppercase",
     ..._(e)
   });
 }
 // @__NO_SIDE_EFFECTS__
-function Qu(e, t) {
-  return new Qa({
+function cl(e, t) {
+  return new ic({
     check: "string_format",
     format: "includes",
     ..._(t),
@@ -2947,8 +3061,8 @@ function Qu(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function el(e, t) {
-  return new ec({
+function ul(e, t) {
+  return new ac({
     check: "string_format",
     format: "starts_with",
     ..._(t),
@@ -2956,8 +3070,8 @@ function el(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function tl(e, t) {
-  return new tc({
+function ll(e, t) {
+  return new cc({
     check: "string_format",
     format: "ends_with",
     ..._(t),
@@ -2965,34 +3079,34 @@ function tl(e, t) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function xe(e) {
-  return new nc({
+function We(e) {
+  return new uc({
     check: "overwrite",
     tx: e
   });
 }
 // @__NO_SIDE_EFFECTS__
-function nl(e) {
-  return /* @__PURE__ */ xe((t) => t.normalize(e));
+function dl(e) {
+  return /* @__PURE__ */ We((t) => t.normalize(e));
 }
 // @__NO_SIDE_EFFECTS__
-function rl() {
-  return /* @__PURE__ */ xe((e) => e.trim());
+function fl() {
+  return /* @__PURE__ */ We((e) => e.trim());
 }
 // @__NO_SIDE_EFFECTS__
-function ol() {
-  return /* @__PURE__ */ xe((e) => e.toLowerCase());
+function hl() {
+  return /* @__PURE__ */ We((e) => e.toLowerCase());
 }
 // @__NO_SIDE_EFFECTS__
-function sl() {
-  return /* @__PURE__ */ xe((e) => e.toUpperCase());
+function pl() {
+  return /* @__PURE__ */ We((e) => e.toUpperCase());
 }
 // @__NO_SIDE_EFFECTS__
-function il() {
-  return /* @__PURE__ */ xe((e) => Oi(e));
+function ml() {
+  return /* @__PURE__ */ We((e) => Ri(e));
 }
 // @__NO_SIDE_EFFECTS__
-function al(e, t, n) {
+function gl(e, t, n) {
   return new e({
     type: "array",
     element: t,
@@ -3003,7 +3117,7 @@ function al(e, t, n) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function cl(e, t, n) {
+function vl(e, t, n) {
   return new e({
     type: "custom",
     check: "custom",
@@ -3012,20 +3126,20 @@ function cl(e, t, n) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function ul(e, t) {
-  const n = /* @__PURE__ */ ll((r) => (r.addIssue = (o) => {
+function yl(e, t) {
+  const n = /* @__PURE__ */ _l((r) => (r.addIssue = (o) => {
     if (typeof o == "string")
-      r.issues.push(nt(o, r.value, n._zod.def));
+      r.issues.push(st(o, r.value, n._zod.def));
     else {
       const s = o;
-      s.fatal && (s.continue = !1), s.code ?? (s.code = "custom"), "input" in s || (s.input = r.value), s.inst ?? (s.inst = n), s.continue ?? (s.continue = !n._zod.def.abort), r.issues.push(nt(s));
+      s.fatal && (s.continue = !1), s.code ?? (s.code = "custom"), "input" in s || (s.input = r.value), s.inst ?? (s.inst = n), s.continue ?? (s.continue = !n._zod.def.abort), r.issues.push(st(s));
     }
   }, e(r.value, r)), t);
   return n;
 }
 // @__NO_SIDE_EFFECTS__
-function ll(e, t) {
-  const n = new J({
+function _l(e, t) {
+  const n = new K({
     check: "custom",
     ..._(t)
   });
@@ -3034,10 +3148,10 @@ function ll(e, t) {
 function et(e, ...t) {
   for (const n of t)
     for (const r of Reflect.ownKeys(n))
-      Object.prototype.propertyIsEnumerable.call(n, r) && Ce(e, r, n[r]);
+      Object.prototype.propertyIsEnumerable.call(n, r) && ye(e, r, n[r]);
   return e;
 }
-function jo(e) {
+function xo(e) {
   let t = e?.target ?? "draft-2020-12";
   return t === "draft-4" && (t = "draft-04"), t === "draft-7" && (t = "draft-07"), {
     processors: e.processors ?? {},
@@ -3058,7 +3172,7 @@ function jo(e) {
     external: e?.external ?? void 0
   };
 }
-function We(e, t, n, r, o) {
+function Pe(e, t, n, r, o) {
   const s = typeof t.unrepresentable == "function" ? t.unrepresentable({ zodSchema: e, path: r.path, message: o }) : t.unrepresentable;
   if (s === "any")
     return !1;
@@ -3094,12 +3208,12 @@ function F(e, t, n = { path: [], schemaPath: [] }) {
     f && (i.ref || (i.ref = f), F(f, t, l), t.seen.get(f).isParent = !0);
   }
   const u = t.metadataRegistry.get(e);
-  return u && et(i.schema, u), t.io === "input" && B(e) && (delete i.schema.examples, delete i.schema.default), t.io === "input" && "_prefault" in i.schema && ((r = i.schema).default ?? (r.default = i.schema._prefault)), delete i.schema._prefault, t.seen.get(e).schema;
+  return u && et(i.schema, u), t.io === "input" && x(e) && (delete i.schema.examples, delete i.schema.default), t.io === "input" && "_prefault" in i.schema && ((r = i.schema).default ?? (r.default = i.schema._prefault)), delete i.schema._prefault, t.seen.get(e).schema;
 }
-function br(e) {
+function wr(e) {
   return e.replace(/~/g, "~0").replace(/\//g, "~1");
 }
-function Lo(e, t) {
+function Wo(e, t) {
   const n = e.seen.get(t);
   if (!n)
     throw new Error("Unprocessed schema. This is a bug in Zod.");
@@ -3122,13 +3236,13 @@ function Lo(e, t) {
       if (f)
         return { ref: h(f) };
       const g = i[1].defId ?? i[1].schema.id ?? `schema${e.counter++}`;
-      return i[1].defId = g, { defId: g, ref: `${h("__shared")}#/${a}/${br(g)}` };
+      return i[1].defId = g, { defId: g, ref: `${h("__shared")}#/${a}/${wr(g)}` };
     }
     const u = "#", c = `${u}/${a}/`;
     if (i[1] === n && !i[1].schema.id)
       return { ref: u };
     const l = i[1].schema.id ?? `__schema${e.counter++}`;
-    return { defId: l, ref: c + br(l) };
+    return { defId: l, ref: c + wr(l) };
   }, s = (i) => {
     if (i[1].schema.$ref)
       return;
@@ -3172,7 +3286,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   e.external && (e.sharedDefsExtractedFor = e.external);
 }
-function Bo(e) {
+function Ho(e) {
   const t = e.anyOf;
   if (!Array.isArray(t) || t.length === 0 || e.type !== void 0)
     return;
@@ -3180,7 +3294,7 @@ function Bo(e) {
   for (const r of t) {
     if (!r || typeof r != "object")
       return;
-    Bo(r);
+    Ho(r);
     const o = Object.keys(r);
     if (o.length !== 1 || o[0] !== "type")
       return;
@@ -3193,18 +3307,18 @@ function Bo(e) {
   }
   delete e.anyOf, e.type = n.length === 1 ? n[0] : n;
 }
-const xo = /* @__PURE__ */ new Set(["type", "properties", "required", "additionalProperties"]), wr = ["oneOf", "anyOf"];
-function Sr(e) {
+const Vo = /* @__PURE__ */ new Set(["type", "properties", "required", "additionalProperties"]), Sr = ["oneOf", "anyOf"];
+function kr(e) {
   const t = e.additionalProperties;
   return t === void 0 || t === !1 || typeof t != "object" || t === null ? null : Object.keys(t).length ? t : null;
 }
-function un(e) {
+function ln(e) {
   const t = [];
   for (const s of e) {
     if (typeof s != "object" || s.type !== "object")
       return null;
     for (const i in s)
-      if (!xo.has(i))
+      if (!Vo.has(i))
         return null;
     t.push(s);
   }
@@ -3215,11 +3329,11 @@ function un(e) {
         continue;
       const a = [];
       for (const c of t) {
-        const l = c.properties?.[i] ?? Sr(c);
+        const l = c.properties?.[i] ?? kr(c);
         l != null && (a.some((f) => JSON.stringify(f) === JSON.stringify(l)) || a.push(l));
       }
-      const u = a.length === 1 ? a[0] : un(a) ?? { allOf: a };
-      Ce(n, i, u);
+      const u = a.length === 1 ? a[0] : ln(a) ?? { allOf: a };
+      ye(n, i, u);
     }
     for (const i of s.required ?? [])
       r.add(i);
@@ -3230,36 +3344,36 @@ function un(e) {
   else {
     const s = [];
     for (const i of t) {
-      const a = Sr(i);
+      const a = kr(i);
       a && !s.some((u) => JSON.stringify(u) === JSON.stringify(a)) && s.push(a);
     }
     s.length === 1 ? o.additionalProperties = s[0] : s.length > 1 && (o.additionalProperties = { allOf: s });
   }
   return o;
 }
-function dl(e) {
+function bl(e) {
   const t = e.allOf;
   if (!Array.isArray(t) || t.length < 2)
     return;
-  for (const o of xo)
+  for (const o of Vo)
     if (o in e)
       return;
-  const n = t.filter((o) => wr.some((s) => Array.isArray(o[s])));
+  const n = t.filter((o) => Sr.some((s) => Array.isArray(o[s])));
   let r = null;
   if (!n.length)
-    r = un(t);
+    r = ln(t);
   else {
-    const o = n[0], s = wr.find((u) => Array.isArray(o[u]));
+    const o = n[0], s = Sr.find((u) => Array.isArray(o[u]));
     if (Object.keys(o).length !== 1)
       return;
-    const i = t.filter((u) => u !== o), a = o[s].map((u) => un([...i, u]));
+    const i = t.filter((u) => u !== o), a = o[s].map((u) => ln([...i, u]));
     if (a.some((u) => !u))
       return;
     r = { [s]: a };
   }
   r && (delete e.allOf, et(e, r));
 }
-function Wo(e, t) {
+function Jo(e, t) {
   const n = e.seen.get(t);
   if (!n)
     throw new Error("Unprocessed schema. This is a bug in Zod.");
@@ -3297,7 +3411,7 @@ function Wo(e, t) {
       r(a[0]);
     if (e.target !== "openapi-3.0")
       for (const a of e.seen.entries())
-        Bo(a[1].def ?? a[1].schema);
+        Ho(a[1].def ?? a[1].schema);
     for (const a of e.deferred)
       a();
     if (e.intersections.length) {
@@ -3312,7 +3426,7 @@ function Wo(e, t) {
         }
       for (const u of e.intersections)
         for (const c of a.get(u) ?? [])
-          dl(c);
+          bl(c);
     }
   }
   const o = {};
@@ -3329,7 +3443,7 @@ function Wo(e, t) {
   if (!e.external || e.sharedEmitDoneFor !== e.external)
     for (const a of e.seen.entries()) {
       const u = a[1];
-      u.def && u.defId && (u.def.id === u.defId && delete u.def.id, Ce(i, u.defId, u.def));
+      u.def && u.defId && (u.def.id === u.defId && delete u.def.id, ye(i, u.defId, u.def));
     }
   e.external && (e.sharedEmitDoneFor = e.external), e.external || Object.keys(i).length > 0 && (e.target === "draft-2020-12" ? o.$defs = i : o.definitions = i);
   try {
@@ -3338,8 +3452,8 @@ function Wo(e, t) {
       value: {
         ...t["~standard"],
         jsonSchema: {
-          input: Ot(t, "input", e.processors),
-          output: Ot(t, "output", e.processors)
+          input: $t(t, "input", e.processors),
+          output: $t(t, "output", e.processors)
         }
       },
       enumerable: !1,
@@ -3349,7 +3463,7 @@ function Wo(e, t) {
     throw new Error("Error converting schema to JSON.");
   }
 }
-function B(e, t) {
+function x(e, t) {
   const n = t ?? { seen: /* @__PURE__ */ new Set() };
   if (n.seen.has(e))
     return !1;
@@ -3358,106 +3472,106 @@ function B(e, t) {
   if (r.type === "transform")
     return !0;
   if (r.type === "array")
-    return B(r.element, n);
+    return x(r.element, n);
   if (r.type === "set")
-    return B(r.valueType, n);
+    return x(r.valueType, n);
   if (r.type === "lazy")
-    return B(r.getter(), n);
+    return x(r.getter(), n);
   if (r.type === "promise" || r.type === "optional" || r.type === "nonoptional" || r.type === "nullable" || r.type === "readonly" || r.type === "default" || r.type === "prefault" || r.type === "catch")
-    return B(r.innerType, n);
+    return x(r.innerType, n);
   if (r.type === "intersection")
-    return B(r.left, n) || B(r.right, n);
+    return x(r.left, n) || x(r.right, n);
   if (r.type === "record" || r.type === "map")
-    return B(r.keyType, n) || B(r.valueType, n);
+    return x(r.keyType, n) || x(r.valueType, n);
   if (r.type === "pipe")
-    return e._zod.traits.has("$ZodCodec") ? !0 : B(r.in, n) || B(r.out, n);
+    return e._zod.traits.has("$ZodCodec") ? !0 : x(r.in, n) || x(r.out, n);
   if (r.type === "object") {
     for (const o in r.shape)
-      if (B(r.shape[o], n))
+      if (x(r.shape[o], n))
         return !0;
     return !1;
   }
   if (r.type === "union") {
     for (const o of r.options)
-      if (B(o, n))
+      if (x(o, n))
         return !0;
     return !1;
   }
   if (r.type === "tuple") {
     for (const o of r.items)
-      if (B(o, n))
+      if (x(o, n))
         return !0;
-    return !!(r.rest && B(r.rest, n));
+    return !!(r.rest && x(r.rest, n));
   }
   return !1;
 }
-const fl = (e, t = {}) => (n) => {
-  const r = jo({ ...n, processors: t });
-  return F(e, r), Lo(r, e), Wo(r, e);
-}, Ot = (e, t, n = {}) => (r) => {
-  const { libraryOptions: o, target: s } = r ?? {}, i = jo({ ...o ?? {}, target: s, io: t, processors: n });
-  return F(e, i), Lo(i, e), Wo(i, e);
-}, Le = (e, t, n) => {
-  (e[t] === void 0 || n > e[t]) && (e[t] = n);
+const wl = (e, t = {}) => (n) => {
+  const r = xo({ ...n, processors: t });
+  return F(e, r), Wo(r, e), Jo(r, e);
+}, $t = (e, t, n = {}) => (r) => {
+  const { libraryOptions: o, target: s } = r ?? {}, i = xo({ ...o ?? {}, target: s, io: t, processors: n });
+  return F(e, i), Wo(i, e), Jo(i, e);
 }, Be = (e, t, n) => {
+  (e[t] === void 0 || n > e[t]) && (e[t] = n);
+}, xe = (e, t, n) => {
   (e[t] === void 0 || n < e[t]) && (e[t] = n);
-}, kr = (e, t) => {
-  Le(e, "minimum", t), Be(e, "maximum", t);
-}, Ho = (e, t) => {
-  e.multipleOf ?? (e.multipleOf = []), e.multipleOf.includes(t) || e.multipleOf.push(t);
-}, Vo = (e, t) => {
-  e.patterns ?? (e.patterns = /* @__PURE__ */ new Set()), e.patterns.add(t);
-}, Jo = (e, t) => {
-  e.mime = e.mime ? e.mime.filter((n) => t.includes(n)) : [...t];
+}, Pr = (e, t) => {
+  Be(e, "minimum", t), xe(e, "maximum", t);
 }, Ko = (e, t) => {
+  e.multipleOf ?? (e.multipleOf = []), e.multipleOf.includes(t) || e.multipleOf.push(t);
+}, Go = (e, t) => {
+  e.patterns ?? (e.patterns = /* @__PURE__ */ new Set()), e.patterns.add(t);
+}, Yo = (e, t) => {
+  e.mime = e.mime ? e.mime.filter((n) => t.includes(n)) : [...t];
+}, qo = (e, t) => {
   e.format = t, t.includes("int") && (e.isInt = !0);
-}, Pr = (e, t) => Le(e, "minimum", t.minimum), zr = (e, t) => Be(e, "maximum", t.maximum), Er = (e) => (t, n) => {
-  Ko(t, n.format);
+}, Er = (e, t) => Be(e, "minimum", t.minimum), zr = (e, t) => xe(e, "maximum", t.maximum), Or = (e) => (t, n) => {
+  qo(t, n.format);
   const [r, o] = e[n.format];
-  Le(t, "minimum", r), Be(t, "maximum", o);
-}, hl = {
-  greater_than: (e, t) => Le(e, t.inclusive ? "minimum" : "exclusiveMinimum", t.value),
-  less_than: (e, t) => Be(e, t.inclusive ? "maximum" : "exclusiveMaximum", t.value),
-  multiple_of: (e, t) => Ho(e, t.value),
-  number_format: Er(mo),
-  bigint_format: Er(Ni),
-  min_length: Pr,
+  Be(t, "minimum", r), xe(t, "maximum", o);
+}, Sl = {
+  greater_than: (e, t) => Be(e, t.inclusive ? "minimum" : "exclusiveMinimum", t.value),
+  less_than: (e, t) => xe(e, t.inclusive ? "maximum" : "exclusiveMaximum", t.value),
+  multiple_of: (e, t) => Ko(e, t.value),
+  number_format: Or(vo),
+  bigint_format: Or(Di),
+  min_length: Er,
   max_length: zr,
-  length_equals: (e, t) => kr(e, t.length),
-  min_size: Pr,
+  length_equals: (e, t) => Pr(e, t.length),
+  min_size: Er,
   max_size: zr,
-  size_equals: (e, t) => kr(e, t.size),
+  size_equals: (e, t) => Pr(e, t.size),
   string_format: (e, t) => {
-    Ko(e, t.format), t.pattern && Vo(e, t.pattern), (t.format === "base64" || t.format === "base64url") && (e.contentEncoding = t.format), (t.local || t.precision === -1) && (e.laxFormat = !0);
+    qo(e, t.format), t.pattern && Go(e, t.pattern), (t.format === "base64" || t.format === "base64url") && (e.contentEncoding = t.format), (t.local || t.precision === -1) && (e.laxFormat = !0);
   },
-  mime_type: (e, t) => Jo(e, t.mime)
+  mime_type: (e, t) => Yo(e, t.mime)
 };
-function se(e) {
+function ie(e) {
   const t = {}, n = e._zod.def, r = e._zod.traits.has("$ZodCheck") ? [e, ...n.checks ?? []] : n.checks ?? [];
   for (const s of r)
-    hl[s._zod.def.check]?.(t, s._zod.def);
+    Sl[s._zod.def.check]?.(t, s._zod.def);
   const o = e._zod.bag;
-  o.minimum !== void 0 && Le(t, "minimum", o.minimum), o.exclusiveMinimum !== void 0 && Le(t, "exclusiveMinimum", o.exclusiveMinimum), o.maximum !== void 0 && Be(t, "maximum", o.maximum), o.exclusiveMaximum !== void 0 && Be(t, "exclusiveMaximum", o.exclusiveMaximum), o.multipleOf !== void 0 && Ho(t, o.multipleOf), o.format !== void 0 && (t.format ?? (t.format = o.format), o.format.includes("int") && (t.isInt = !0)), o.mime && Jo(t, o.mime);
+  o.minimum !== void 0 && Be(t, "minimum", o.minimum), o.exclusiveMinimum !== void 0 && Be(t, "exclusiveMinimum", o.exclusiveMinimum), o.maximum !== void 0 && xe(t, "maximum", o.maximum), o.exclusiveMaximum !== void 0 && xe(t, "exclusiveMaximum", o.exclusiveMaximum), o.multipleOf !== void 0 && Ko(t, o.multipleOf), o.format !== void 0 && (t.format ?? (t.format = o.format), o.format.includes("int") && (t.isInt = !0)), o.mime && Yo(t, o.mime);
   for (const s of o.patterns ?? [])
-    Vo(t, s);
+    Go(t, s);
   return t;
 }
-const pl = {
+const kl = {
   guid: "uuid",
   url: "uri",
   datetime: "date-time",
   json_string: "json-string",
   regex: ""
   // do not set
-}, ml = /* @__PURE__ */ new Map([
-  [To, Aa],
-  [Un, Ia]
-]), Yo = (e) => ml.get(e) ?? e, gl = (e, t, n, r) => {
+}, Pl = /* @__PURE__ */ new Map([
+  [Io, La],
+  [Un, Fa]
+]), Xo = (e) => Pl.get(e) ?? e, El = (e, t, n, r) => {
   const o = n;
   o.type = "string";
-  const { minimum: s, maximum: i, format: a, patterns: u, contentEncoding: c, laxFormat: l } = se(e);
-  if (typeof s == "number" && (o.minLength = s), typeof i == "number" && (o.maxLength = i), a && (o.format = pl[a] ?? a, o.format === "" && delete o.format, (a === "time" || l) && delete o.format), c && (o.contentEncoding = c), u && u.size > 0) {
-    const f = [...u].map(Yo);
+  const { minimum: s, maximum: i, format: a, patterns: u, contentEncoding: c, laxFormat: l } = ie(e);
+  if (typeof s == "number" && (o.minLength = s), typeof i == "number" && (o.maxLength = i), a && (o.format = kl[a] ?? a, o.format === "" && delete o.format, (a === "time" || l) && delete o.format), c && (o.contentEncoding = c), u && u.size > 0) {
+    const f = [...u].map(Xo);
     f.length === 1 ? o.pattern = f[0].source : f.length > 1 && (o.allOf = [
       ...f.map((h) => ({
         ...t.target === "draft-07" || t.target === "draft-04" || t.target === "openapi-3.0" ? { type: "string" } : {},
@@ -3465,70 +3579,92 @@ const pl = {
       }))
     ]);
   }
-}, vl = (e, t, n, r) => {
-  const o = n, { minimum: s, maximum: i, multipleOf: a, exclusiveMaximum: u, exclusiveMinimum: c, isInt: l } = se(e);
+}, zl = (e, t, n, r) => {
+  const o = n, { minimum: s, maximum: i, multipleOf: a, exclusiveMaximum: u, exclusiveMinimum: c, isInt: l } = ie(e);
   o.type = l ? "integer" : "number";
   const f = typeof c == "number" && c >= (s ?? Number.NEGATIVE_INFINITY), h = typeof u == "number" && u <= (i ?? Number.POSITIVE_INFINITY), g = t.target === "draft-04" || t.target === "openapi-3.0";
   if (f ? g ? (o.minimum = c, o.exclusiveMinimum = !0) : o.exclusiveMinimum = c : typeof s == "number" && (o.minimum = s), h ? g ? (o.maximum = u, o.exclusiveMaximum = !0) : o.exclusiveMaximum = u : typeof i == "number" && (o.maximum = i), a) {
     const m = /* @__PURE__ */ new Set();
-    for (const S of a)
-      Number.isFinite(S) && S !== 0 ? m.add(Math.abs(S)) : We(e, t, o, r, `A multipleOf divisor of ${S} cannot be represented in JSON Schema`);
+    for (const w of a)
+      Number.isFinite(w) && w !== 0 ? m.add(Math.abs(w)) : Pe(e, t, o, r, `A multipleOf divisor of ${w} cannot be represented in JSON Schema`);
     const [y, ...v] = m;
-    y !== void 0 && (o.multipleOf = y), v.length && (o.allOf = [...o.allOf ?? [], ...v.map((S) => ({ multipleOf: S }))]);
+    y !== void 0 && (o.multipleOf = y), v.length && (o.allOf = [...o.allOf ?? [], ...v.map((w) => ({ multipleOf: w }))]);
   }
-}, yl = (e, t, n, r) => {
+}, Ol = (e, t, n, r) => {
   n.type = "boolean";
-}, _l = (e, t, n, r) => {
+}, Cl = (e, t, n, r) => {
   n.not = {};
-}, bl = (e, t, n, r) => {
-}, wl = (e, t, n, r) => {
-  const o = e._zod.def, s = nn(o.entries);
+}, $l = (e, t, n, r) => {
+}, Nl = (e, t, n, r) => {
+  const o = e._zod.def, s = rn(o.entries);
   if (s.length === 0) {
     n.not = {};
     return;
   }
   s.every((i) => typeof i == "number") && (n.type = "number"), s.every((i) => typeof i == "string") && (n.type = "string"), n.enum = s;
-}, Sl = (e, t, n, r) => {
-  We(e, t, n, r, "Custom types cannot be represented in JSON Schema");
-}, kl = (e, t, n, r) => {
-  We(e, t, n, r, "Transforms cannot be represented in JSON Schema");
-}, Pl = (e, t, n, r) => {
-  const o = n, s = e._zod.def, { minimum: i, maximum: a } = se(e);
+}, Tl = (e, t, n, r) => {
+  const o = e._zod.def;
+  if (o.values.length === 0) {
+    n.not = {};
+    return;
+  }
+  const s = [];
+  for (const i of o.values)
+    if (i === void 0) {
+      if (Pe(e, t, n, r, "Literal `undefined` cannot be represented in JSON Schema"))
+        return;
+    } else if (typeof i == "bigint") {
+      if (Pe(e, t, n, r, "BigInt literals cannot be represented in JSON Schema"))
+        return;
+      s.push(Number(i));
+    } else
+      s.push(i);
+  if (s.length !== 0) if (s.length === 1) {
+    const i = s[0];
+    n.type = i === null ? "null" : typeof i, t.target === "draft-04" || t.target === "openapi-3.0" ? n.enum = [i] : n.const = i;
+  } else
+    s.every((i) => typeof i == "number") && (n.type = "number"), s.every((i) => typeof i == "string") && (n.type = "string"), s.every((i) => typeof i == "boolean") && (n.type = "boolean"), s.every((i) => i === null) && (n.type = "null"), n.enum = s;
+}, Il = (e, t, n, r) => {
+  Pe(e, t, n, r, "Custom types cannot be represented in JSON Schema");
+}, Al = (e, t, n, r) => {
+  Pe(e, t, n, r, "Transforms cannot be represented in JSON Schema");
+}, Rl = (e, t, n, r) => {
+  const o = n, s = e._zod.def, { minimum: i, maximum: a } = ie(e);
   typeof i == "number" && (o.minItems = i), typeof a == "number" && (o.maxItems = a), o.type = "array", o.items = F(s.element, t, {
     ...r,
     path: [...r.path, "items"]
   });
 };
-function Ct(e) {
+function Nt(e) {
   const t = e._zod.def;
-  return t.type === "pipe" && t.in._zod.traits.has("$ZodTransform") ? Ct(t.out) : t.type === "catch" ? Ct(t.innerType) : e._zod.optin;
+  return t.type === "pipe" && t.in._zod.traits.has("$ZodTransform") ? Nt(t.out) : t.type === "catch" ? Nt(t.innerType) : e._zod.optin;
 }
-const zl = (e, t, n, r) => {
+const Ul = (e, t, n, r) => {
   const o = n, s = e._zod.def, i = s.shape;
-  if (Object.getOwnPropertySymbols(i).length && We(e, t, o, r, "Symbol keys cannot be represented in JSON Schema"))
+  if (Object.getOwnPropertySymbols(i).length && Pe(e, t, o, r, "Symbol keys cannot be represented in JSON Schema"))
     return;
   o.type = "object", o.properties = {};
   for (const c in i)
-    Ce(o.properties, c, F(i[c], t, {
+    ye(o.properties, c, F(i[c], t, {
       ...r,
       path: [...r.path, "properties", c]
     }));
   const u = [];
   for (const c of Object.keys(i)) {
     const l = s.shape[c];
-    (t.io === "input" ? Ct(l) === void 0 : l._zod.optout === void 0) && u.push(c);
+    (t.io === "input" ? Nt(l) === void 0 : l._zod.optout === void 0) && u.push(c);
   }
   u.length > 0 && (o.required = u), s.catchall?._zod.def.type === "never" ? o.additionalProperties = !1 : s.catchall ? s.catchall && (o.additionalProperties = F(s.catchall, t, {
     ...r,
     path: [...r.path, "additionalProperties"]
   })) : t.io === "output" && (o.additionalProperties = !1);
-}, El = (e, t, n, r) => {
+}, Ml = (e, t, n, r) => {
   const o = e._zod.def, s = o.inclusive === !1, i = o.options.map((a, u) => F(a, t, {
     ...r,
     path: [...r.path, s ? "oneOf" : "anyOf", u]
   }));
   s ? n.oneOf = i : n.anyOf = i;
-}, Ol = (e, t, n, r) => {
+}, Zl = (e, t, n, r) => {
   const o = e._zod.def, s = F(o.left, t, {
     ...r,
     path: [...r.path, "allOf", 0]
@@ -3541,7 +3677,7 @@ const zl = (e, t, n, r) => {
   ];
   n.allOf = u, t.intersections.push(u);
 };
-function ln(e, t, n) {
+function dn(e, t, n) {
   if (t.$ref) {
     if (n.has(t))
       return t;
@@ -3549,33 +3685,33 @@ function ln(e, t, n) {
     const m = e.get(t)?.def;
     if (!m)
       return t;
-    const y = ln(e, m, n);
+    const y = dn(e, m, n);
     return y === m ? t : y;
   }
   for (const m of ["anyOf", "oneOf"]) {
     const y = t[m];
     if (!Array.isArray(y))
       continue;
-    const v = y.map((S) => ln(e, S, n));
-    v.some((S, W) => S !== y[W]) && (t = { ...t, [m]: v });
+    const v = y.map((w) => dn(e, w, n));
+    v.some((w, N) => w !== y[N]) && (t = { ...t, [m]: v });
   }
   const r = Array.isArray(t.type) ? t.type : [t.type], o = !r.includes("string") && r.some((m) => m === "number" || m === "integer"), s = t.enum ?? (t.const !== void 0 ? [t.const] : void 0);
   if (!o && !s?.some((m) => typeof m == "number"))
     return t;
   const { minimum: i, maximum: a, exclusiveMinimum: u, exclusiveMaximum: c, multipleOf: l, format: f, id: h, ...g } = t;
-  return g.enum ? g.enum = g.enum.map((m) => typeof m == "number" ? String(m) : m) : typeof g.const == "number" && (g.const = String(g.const)), o && (g.type = "string", s || (g.pattern = (r.includes("number") ? An : La).source)), g;
+  return g.enum ? g.enum = g.enum.map((m) => typeof m == "number" ? String(m) : m) : typeof g.const == "number" && (g.const = String(g.const)), o && (g.type = "string", s || (g.pattern = (r.includes("number") ? In : Ka).source)), g;
 }
-const dn = /* @__PURE__ */ new WeakMap();
-function Cl(e) {
+const fn = /* @__PURE__ */ new WeakMap();
+function Dl(e) {
   const t = /* @__PURE__ */ new Map();
   for (const r of e.seen.values())
     r.def && !t.has(r.schema) && t.set(r.schema, r);
   const n = /* @__PURE__ */ new Map();
-  for (const r of dn.get(e) ?? []) {
+  for (const r of fn.get(e) ?? []) {
     const o = e.seen.get(r), s = (o?.def ?? o?.schema)?.propertyNames;
     if (!s || s === !0 || n.has(s))
       continue;
-    const i = ln(t, s, /* @__PURE__ */ new Set());
+    const i = dn(t, s, /* @__PURE__ */ new Set());
     i !== s && n.set(s, i);
   }
   if (n.size)
@@ -3585,10 +3721,10 @@ function Cl(e) {
         s && (o.propertyNames = s);
       }
 }
-const $l = (e, t, n, r) => {
+const Ll = (e, t, n, r) => {
   const o = n, s = e._zod.def;
   o.type = "object";
-  const i = s.keyType, a = se(i).patterns;
+  const i = s.keyType, a = ie(i).patterns;
   if (s.mode === "loose" && a && a.size > 0) {
     const l = F(s.valueType, t, {
       ...r,
@@ -3596,56 +3732,56 @@ const $l = (e, t, n, r) => {
     });
     o.patternProperties = {};
     for (const f of a)
-      Ce(o.patternProperties, Yo(f).source, l);
+      ye(o.patternProperties, Xo(f).source, l);
   } else {
     if (t.target === "draft-07" || t.target === "draft-2020-12") {
       o.propertyNames = F(s.keyType, t, {
         ...r,
         path: [...r.path, "propertyNames"]
       });
-      let l = dn.get(t);
-      l || (l = [], dn.set(t, l), t.deferred.push(() => Cl(t))), l.push(e);
+      let l = fn.get(t);
+      l || (l = [], fn.set(t, l), t.deferred.push(() => Dl(t))), l.push(e);
     }
     o.additionalProperties = F(s.valueType, t, {
       ...r,
       path: [...r.path, "additionalProperties"]
     });
   }
-  const u = i._zod.values, c = t.io === "input" && Ct(s.valueType) !== void 0;
+  const u = i._zod.values, c = t.io === "input" && Nt(s.valueType) !== void 0;
   if (u && !s.partial && !c) {
     const l = [...u].filter((f) => typeof f == "string" || typeof f == "number");
     l.length > 0 && (o.required = l.map(String));
   }
-}, Tl = (e, t, n, r) => {
+}, Fl = (e, t, n, r) => {
   const o = e._zod.def, s = F(o.innerType, t, r), i = t.seen.get(e);
   t.target === "openapi-3.0" ? (i.ref = o.innerType, n.nullable = !0) : n.anyOf = [s, { type: "null" }];
-}, Nl = (e, t, n, r) => {
+}, jl = (e, t, n, r) => {
   const o = e._zod.def;
   F(o.innerType, t, r);
   const s = t.seen.get(e);
   s.ref = o.innerType;
 }, Mn = /* @__PURE__ */ Symbol();
-function Go(e, t, n, r, o) {
+function Qo(e, t, n, r, o) {
   let s = !1;
   const i = JSON.stringify(e, (a, u) => typeof u != "bigint" ? u : (s = !0, null));
-  return s ? (We(t, n, r, o, "BigInt defaults cannot be represented in JSON Schema"), Mn) : JSON.parse(i);
+  return s ? (Pe(t, n, r, o, "BigInt defaults cannot be represented in JSON Schema"), Mn) : JSON.parse(i);
 }
-const Al = (e, t, n, r) => {
+const Bl = (e, t, n, r) => {
   const o = e._zod.def;
   F(o.innerType, t, r);
   const s = t.seen.get(e);
   s.ref = o.innerType;
-  const i = Go(o.defaultValue, e, t, n, r);
+  const i = Qo(o.defaultValue, e, t, n, r);
   i !== Mn && (n.default = i);
-}, Il = (e, t, n, r) => {
+}, xl = (e, t, n, r) => {
   const o = e._zod.def;
   F(o.innerType, t, r);
   const s = t.seen.get(e);
   if (s.ref = o.innerType, t.io !== "input")
     return;
-  const i = Go(o.defaultValue, e, t, n, r);
+  const i = Qo(o.defaultValue, e, t, n, r);
   i !== Mn && (n._prefault = i);
-}, Rl = (e, t, n, r) => {
+}, Wl = (e, t, n, r) => {
   const o = e._zod.def;
   F(o.innerType, t, r);
   const s = t.seen.get(e);
@@ -3654,27 +3790,27 @@ const Al = (e, t, n, r) => {
   try {
     i = o.catchValue(void 0);
   } catch {
-    We(e, t, n, r, "Dynamic catch values are not supported in JSON Schema");
+    Pe(e, t, n, r, "Dynamic catch values are not supported in JSON Schema");
     return;
   }
   n.default = i;
-}, Ul = (e, t, n, r) => {
+}, Hl = (e, t, n, r) => {
   const o = e._zod.def, s = o.in._zod.traits.has("$ZodTransform"), i = t.io === "input" ? s ? o.out : o.in : o.out;
   F(i, t, r);
   const a = t.seen.get(e);
   a.ref = i;
-}, Ml = (e, t, n, r) => {
+}, Vl = (e, t, n, r) => {
   const o = e._zod.def;
   F(o.innerType, t, r);
   const s = t.seen.get(e);
   s.ref = o.innerType, n.readOnly = !0;
-}, qo = (e, t, n, r) => {
+}, es = (e, t, n, r) => {
   const o = e._zod.def;
   F(o.innerType, t, r);
   const s = t.seen.get(e);
   s.ref = o.innerType;
-}, Or = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
-function dt(e, t, n) {
+}, Cr = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
+function gt(e, t, n) {
   Object.defineProperty(e, t, {
     configurable: !0,
     enumerable: !1,
@@ -3687,13 +3823,13 @@ function dt(e, t, n) {
     }
   });
 }
-const Zl = (e, t) => {
-  Qi.init(e, t), e.name = "ZodError";
+const Jl = (e, t) => {
+  ia.init(e, t), e.name = "ZodError";
   const n = Object.getPrototypeOf(e);
-  Or.has(n) || (Or.add(n), dt(n, "format", (r) => (o) => na(r, o)), dt(n, "flatten", (r) => (o) => ta(r, o)), dt(n, "addIssue", (r) => (o) => {
-    r.issues.push(o), r.message = JSON.stringify(r.issues, rn, 2);
-  }), dt(n, "addIssues", (r) => (o) => {
-    r.issues.push(...o), r.message = JSON.stringify(r.issues, rn, 2);
+  Cr.has(n) || (Cr.add(n), gt(n, "format", (r) => (o) => ua(r, o)), gt(n, "flatten", (r) => (o) => ca(r, o)), gt(n, "addIssue", (r) => (o) => {
+    r.issues.push(o), r.message = JSON.stringify(r.issues, on, 2);
+  }), gt(n, "addIssues", (r) => (o) => {
+    r.issues.push(...o), r.message = JSON.stringify(r.issues, on, 2);
   }), Object.defineProperty(n, "isEmpty", {
     configurable: !0,
     enumerable: !1,
@@ -3701,19 +3837,19 @@ const Zl = (e, t) => {
       return this.issues.length === 0;
     }
   }));
-}, ne = /* @__PURE__ */ p("ZodError", Zl, void 0, {
+}, re = /* @__PURE__ */ p("ZodError", Jl, void 0, {
   Parent: Error
-}), Dl = /* @__PURE__ */ Cn(ne), Fl = /* @__PURE__ */ $n(ne), jl = /* @__PURE__ */ Tn(ne), Ll = /* @__PURE__ */ Nn(ne), Bl = /* @__PURE__ */ ca(ne), xl = /* @__PURE__ */ ua(ne), Wl = /* @__PURE__ */ la(ne), Hl = /* @__PURE__ */ da(ne), Vl = /* @__PURE__ */ fa(ne), Jl = /* @__PURE__ */ ha(ne), Kl = /* @__PURE__ */ pa(ne), Yl = /* @__PURE__ */ ma(ne);
-function Gl() {
-  ie.localeError || de(mu());
+}), Kl = /* @__PURE__ */ Cn(re), Gl = /* @__PURE__ */ $n(re), Yl = /* @__PURE__ */ Nn(re), ql = /* @__PURE__ */ Tn(re), Xl = /* @__PURE__ */ ma(re), Ql = /* @__PURE__ */ ga(re), ed = /* @__PURE__ */ va(re), td = /* @__PURE__ */ ya(re), nd = /* @__PURE__ */ _a(re), rd = /* @__PURE__ */ ba(re), od = /* @__PURE__ */ wa(re), sd = /* @__PURE__ */ Sa(re);
+function id() {
+  ae.localeError || de(Pu());
 }
-function Ft() {
-  ie.memoizer || de({ memoizer: fu() });
+function jt() {
+  ae.memoizer || de({ memoizer: wu() });
 }
-const U = /* @__PURE__ */ p("ZodType", (e, t) => (Gl(), R.init(e, t), e.def = t, e.type = t.type, e), {
+const M = /* @__PURE__ */ p("ZodType", (e, t) => (id(), U.init(e, t), e.def = t, e.type = t.type, e), {
   check(...e) {
     const t = this.def;
-    return this.clone(Y(t, {
+    return this.clone(q(t, {
       checks: [
         ...t.checks ?? [],
         ...e.map((n) => typeof n == "function" ? { _zod: { check: n, def: { check: "custom" }, onattach: [] } } : n)
@@ -3733,55 +3869,55 @@ const U = /* @__PURE__ */ p("ZodType", (e, t) => (Gl(), R.init(e, t), e.def = t,
     return e.add(this, t), this;
   },
   refine(e, t) {
-    return this.check(Vd(e, t));
+    return this.check(of(e, t));
   },
   superRefine(e, t) {
-    return this.check(Jd(e, t));
+    return this.check(sf(e, t));
   },
   overwrite(e) {
-    return this.check(/* @__PURE__ */ xe(e));
+    return this.check(/* @__PURE__ */ We(e));
   },
   optional() {
-    return Nr(this);
+    return Ir(this);
   },
   exactOptional() {
-    return Id(this);
+    return Hd(this);
   },
   nullable() {
     return Ar(this);
   },
   nullish() {
-    return Nr(Ar(this));
+    return Ir(Ar(this));
   },
   nonoptional(e) {
-    return Fd(this, e);
+    return qd(this, e);
   },
   array() {
     return V(this);
   },
   or(e) {
-    return Cd([this, e]);
+    return Zd([this, e]);
   },
   and(e) {
-    return Td(this, e);
+    return jd(this, e);
   },
   transform(e) {
-    return Ir(this, Ad(e));
+    return Rr(this, Wd(e));
   },
   default(e) {
-    return Md(this, e);
+    return Kd(this, e);
   },
   prefault(e) {
-    return Dd(this, e);
+    return Yd(this, e);
   },
   catch(e) {
-    return Ld(this, e);
+    return Qd(this, e);
   },
   pipe(e) {
-    return Ir(this, e);
+    return Rr(this, e);
   },
   readonly() {
-    return Wd(this);
+    return nf(this);
   },
   describe(e) {
     const t = this.clone();
@@ -3804,11 +3940,11 @@ const U = /* @__PURE__ */ p("ZodType", (e, t) => (Gl(), R.init(e, t), e.def = t,
   },
   // Overrides core's `~standard` to add `jsonSchema`. Must stay a prototype entry: redefining it per instance demotes instances to dictionary mode.
   get "~standard"() {
-    return vo(this, "~standard", {
-      ...zo(this),
+    return _o(this, "~standard", {
+      ...Oo(this),
       jsonSchema: {
-        input: Ot(this, "input"),
-        output: Ot(this, "output")
+        input: $t(this, "input"),
+        output: $t(this, "output")
       }
     });
   },
@@ -3816,16 +3952,16 @@ const U = /* @__PURE__ */ p("ZodType", (e, t) => (Gl(), R.init(e, t), e.def = t,
     ke(this, "~standard", e);
   },
   parse: function e(t, n) {
-    return Dl(this, t, n, { callee: e });
+    return Kl(this, t, n, { callee: e });
   },
   parseAsync: async function e(t, n) {
-    return await Fl(this, t, n, { callee: e });
+    return await Gl(this, t, n, { callee: e });
   },
   safeParse(e, t) {
-    return jl(this, e, t);
+    return Yl(this, e, t);
   },
   async safeParseAsync(e, t) {
-    return Ll(this, e, t);
+    return ql(this, e, t);
   },
   // `spa` is an alias: same function object as `safeParseAsync`, as before.
   get spa() {
@@ -3835,37 +3971,37 @@ const U = /* @__PURE__ */ p("ZodType", (e, t) => (Gl(), R.init(e, t), e.def = t,
     ke(this, "spa", e);
   },
   validate(e, t) {
-    return sa(this, e, t);
+    return fa(this, e, t);
   },
   validateAsync(e, t) {
-    return aa(this, e, t);
+    return pa(this, e, t);
   },
   encode: function e(t, n) {
-    return Bl(this, t, n, { callee: e });
+    return Xl(this, t, n, { callee: e });
   },
   decode: function e(t, n) {
-    return xl(this, t, n, { callee: e });
+    return Ql(this, t, n, { callee: e });
   },
   encodeAsync: async function e(t, n) {
-    return await Wl(this, t, n, { callee: e });
+    return await ed(this, t, n, { callee: e });
   },
   decodeAsync: async function e(t, n) {
-    return await Hl(this, t, n, { callee: e });
+    return await td(this, t, n, { callee: e });
   },
   safeEncode(e, t) {
-    return Vl(this, e, t);
+    return nd(this, e, t);
   },
   safeDecode(e, t) {
-    return Jl(this, e, t);
+    return rd(this, e, t);
   },
   async safeEncodeAsync(e, t) {
-    return Kl(this, e, t);
+    return od(this, e, t);
   },
   async safeDecodeAsync(e, t) {
-    return Yl(this, e, t);
+    return sd(this, e, t);
   },
   toJSONSchema(e) {
-    return fl(this, {})(e);
+    return wl(this, {})(e);
   },
   // Reads through to the registry on every access, so it must not cache.
   get description() {
@@ -3875,226 +4011,226 @@ const U = /* @__PURE__ */ p("ZodType", (e, t) => (Gl(), R.init(e, t), e.def = t,
   get _def() {
     return this._zod.def;
   }
-}), Xo = /* @__PURE__ */ p(
+}), ts = /* @__PURE__ */ p(
   "_ZodString",
   (e, t) => {
-    Rn.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => gl(e, n, r);
+    Rn.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => El(e, n, r);
   },
-  /* @__PURE__ */ yo({
-    format: (e) => se(e).format ?? null,
-    minLength: (e) => se(e).minimum ?? null,
-    maxLength: (e) => se(e).maximum ?? null
+  /* @__PURE__ */ bo({
+    format: (e) => ie(e).format ?? null,
+    minLength: (e) => ie(e).minimum ?? null,
+    maxLength: (e) => ie(e).maximum ?? null
   }, {
     regex(...e) {
-      return this.check(/* @__PURE__ */ Gu(...e));
+      return this.check(/* @__PURE__ */ sl(...e));
     },
     includes(...e) {
-      return this.check(/* @__PURE__ */ Qu(...e));
+      return this.check(/* @__PURE__ */ cl(...e));
     },
     startsWith(...e) {
-      return this.check(/* @__PURE__ */ el(...e));
+      return this.check(/* @__PURE__ */ ul(...e));
     },
     endsWith(...e) {
-      return this.check(/* @__PURE__ */ tl(...e));
+      return this.check(/* @__PURE__ */ ll(...e));
     },
     min(...e) {
-      return this.check(/* @__PURE__ */ Et(...e));
+      return this.check(/* @__PURE__ */ Ct(...e));
     },
     max(...e) {
-      return this.check(/* @__PURE__ */ Do(...e));
+      return this.check(/* @__PURE__ */ jo(...e));
     },
     length(...e) {
-      return this.check(/* @__PURE__ */ Fo(...e));
+      return this.check(/* @__PURE__ */ Bo(...e));
     },
     nonempty(...e) {
-      return this.check(/* @__PURE__ */ Et(1, ...e));
+      return this.check(/* @__PURE__ */ Ct(1, ...e));
     },
     lowercase(e) {
-      return this.check(/* @__PURE__ */ qu(e));
+      return this.check(/* @__PURE__ */ il(e));
     },
     uppercase(e) {
-      return this.check(/* @__PURE__ */ Xu(e));
+      return this.check(/* @__PURE__ */ al(e));
     },
     trim() {
-      return this.check(/* @__PURE__ */ rl());
+      return this.check(/* @__PURE__ */ fl());
     },
     normalize(...e) {
-      return this.check(/* @__PURE__ */ nl(...e));
+      return this.check(/* @__PURE__ */ dl(...e));
     },
     toLowerCase() {
-      return this.check(/* @__PURE__ */ ol());
+      return this.check(/* @__PURE__ */ hl());
     },
     toUpperCase() {
-      return this.check(/* @__PURE__ */ sl());
+      return this.check(/* @__PURE__ */ pl());
     },
     slugify() {
-      return this.check(/* @__PURE__ */ il());
+      return this.check(/* @__PURE__ */ ml());
     }
   })
-), ql = /* @__PURE__ */ p("ZodString", (e, t) => {
-  Rn.init(e, t), Xo.init(e, t);
+), ad = /* @__PURE__ */ p("ZodString", (e, t) => {
+  Rn.init(e, t), ts.init(e, t);
 }, {
   email(e) {
-    return this.check(/* @__PURE__ */ _u(nd, e));
+    return this.check(/* @__PURE__ */ Cu(fd, e));
   },
   url(e) {
-    return this.check(/* @__PURE__ */ zu(od, e));
+    return this.check(/* @__PURE__ */ Ru(pd, e));
   },
   jwt(e) {
-    return this.check(/* @__PURE__ */ ju(_d, e));
+    return this.check(/* @__PURE__ */ Gu($d, e));
   },
   emoji(e) {
-    return this.check(/* @__PURE__ */ Eu(sd, e));
+    return this.check(/* @__PURE__ */ Uu(md, e));
   },
   guid(e) {
-    return this.check(/* @__PURE__ */ bu(rd, e));
+    return this.check(/* @__PURE__ */ $u(hd, e));
   },
   uuid(e) {
-    return this.check(/* @__PURE__ */ wu(ft, e));
+    return this.check(/* @__PURE__ */ Nu(vt, e));
   },
   uuidv4(e) {
-    return this.check(/* @__PURE__ */ Su(ft, e));
+    return this.check(/* @__PURE__ */ Tu(vt, e));
   },
   uuidv6(e) {
-    return this.check(/* @__PURE__ */ ku(ft, e));
+    return this.check(/* @__PURE__ */ Iu(vt, e));
   },
   uuidv7(e) {
-    return this.check(/* @__PURE__ */ Pu(ft, e));
+    return this.check(/* @__PURE__ */ Au(vt, e));
   },
   nanoid(e) {
-    return this.check(/* @__PURE__ */ Ou(id, e));
+    return this.check(/* @__PURE__ */ Mu(gd, e));
   },
   cuid(e) {
-    return this.check(/* @__PURE__ */ Cu(ad, e));
+    return this.check(/* @__PURE__ */ Zu(vd, e));
   },
   cuid2(e) {
-    return this.check(/* @__PURE__ */ $u(cd, e));
+    return this.check(/* @__PURE__ */ Du(yd, e));
   },
   ulid(e) {
-    return this.check(/* @__PURE__ */ Tu(ud, e));
+    return this.check(/* @__PURE__ */ Lu(_d, e));
   },
   base64(e) {
-    return this.check(/* @__PURE__ */ Zu(gd, e));
+    return this.check(/* @__PURE__ */ Vu(zd, e));
   },
   base64url(e) {
-    return this.check(/* @__PURE__ */ Du(vd, e));
+    return this.check(/* @__PURE__ */ Ju(Od, e));
   },
   xid(e) {
-    return this.check(/* @__PURE__ */ Nu(ld, e));
+    return this.check(/* @__PURE__ */ Fu(bd, e));
   },
   ksuid(e) {
-    return this.check(/* @__PURE__ */ Au(dd, e));
+    return this.check(/* @__PURE__ */ ju(wd, e));
   },
   ipv4(e) {
-    return this.check(/* @__PURE__ */ Iu(fd, e));
+    return this.check(/* @__PURE__ */ Bu(Sd, e));
   },
   ipv6(e) {
-    return this.check(/* @__PURE__ */ Ru(hd, e));
+    return this.check(/* @__PURE__ */ xu(kd, e));
   },
   cidrv4(e) {
-    return this.check(/* @__PURE__ */ Uu(pd, e));
+    return this.check(/* @__PURE__ */ Wu(Pd, e));
   },
   cidrv6(e) {
-    return this.check(/* @__PURE__ */ Mu(md, e));
+    return this.check(/* @__PURE__ */ Hu(Ed, e));
   },
   e164(e) {
-    return this.check(/* @__PURE__ */ Fu(yd, e));
+    return this.check(/* @__PURE__ */ Ku(Cd, e));
   },
   datetime(e) {
-    return this.check(/* @__PURE__ */ Lu(Xl, e));
+    return this.check(/* @__PURE__ */ Yu(cd, e));
   },
   date(e) {
-    return this.check(/* @__PURE__ */ Bu(Ql, e));
+    return this.check(/* @__PURE__ */ qu(ud, e));
   },
   time(e) {
-    return this.check(/* @__PURE__ */ xu(ed, e));
+    return this.check(/* @__PURE__ */ Xu(ld, e));
   },
   duration(e) {
-    return this.check(/* @__PURE__ */ Wu(td, e));
+    return this.check(/* @__PURE__ */ Qu(dd, e));
   }
 });
-function T(e) {
-  return /* @__PURE__ */ yu(ql, e);
+function $(e) {
+  return /* @__PURE__ */ Ou(ad, e);
 }
-const I = /* @__PURE__ */ p("ZodStringFormat", (e, t) => {
-  A.init(e, t), Xo.init(e, t);
-}), Xl = /* @__PURE__ */ p("ZodISODateTime", (e, t) => {
-  Sc.init(e, t), I.init(e, t);
-}), Ql = /* @__PURE__ */ p("ZodISODate", (e, t) => {
-  kc.init(e, t), I.init(e, t);
-}), ed = /* @__PURE__ */ p("ZodISOTime", (e, t) => {
-  Pc.init(e, t), I.init(e, t);
-}), td = /* @__PURE__ */ p("ZodISODuration", (e, t) => {
-  zc.init(e, t), I.init(e, t);
-}), nd = /* @__PURE__ */ p("ZodEmail", (e, t) => {
-  cc.init(e, t), I.init(e, t);
-}), rd = /* @__PURE__ */ p("ZodGUID", (e, t) => {
-  ic.init(e, t), I.init(e, t);
-}), ft = /* @__PURE__ */ p("ZodUUID", (e, t) => {
-  ac.init(e, t), I.init(e, t);
-}), od = /* @__PURE__ */ p("ZodURL", (e, t) => {
-  pc.init(e, t), I.init(e, t);
-}), sd = /* @__PURE__ */ p("ZodEmoji", (e, t) => {
-  mc.init(e, t), I.init(e, t);
-}), id = /* @__PURE__ */ p("ZodNanoID", (e, t) => {
-  gc.init(e, t), I.init(e, t);
-}), ad = /* @__PURE__ */ p("ZodCUID", (e, t) => {
-  vc.init(e, t), I.init(e, t);
-}), cd = /* @__PURE__ */ p("ZodCUID2", (e, t) => {
-  yc.init(e, t), I.init(e, t);
-}), ud = /* @__PURE__ */ p("ZodULID", (e, t) => {
-  _c.init(e, t), I.init(e, t);
-}), ld = /* @__PURE__ */ p("ZodXID", (e, t) => {
-  bc.init(e, t), I.init(e, t);
-}), dd = /* @__PURE__ */ p("ZodKSUID", (e, t) => {
-  wc.init(e, t), I.init(e, t);
-}), fd = /* @__PURE__ */ p("ZodIPv4", (e, t) => {
-  Ec.init(e, t), I.init(e, t);
-}), hd = /* @__PURE__ */ p("ZodIPv6", (e, t) => {
-  Cc.init(e, t), I.init(e, t);
-}), pd = /* @__PURE__ */ p("ZodCIDRv4", (e, t) => {
-  $c.init(e, t), I.init(e, t);
-}), md = /* @__PURE__ */ p("ZodCIDRv6", (e, t) => {
-  Nc.init(e, t), I.init(e, t);
-}), gd = /* @__PURE__ */ p("ZodBase64", (e, t) => {
-  Ac.init(e, t), I.init(e, t);
-}), vd = /* @__PURE__ */ p("ZodBase64URL", (e, t) => {
-  Rc.init(e, t), I.init(e, t);
-}), yd = /* @__PURE__ */ p("ZodE164", (e, t) => {
-  Uc.init(e, t), I.init(e, t);
-}), _d = /* @__PURE__ */ p("ZodJWT", (e, t) => {
-  Zc.init(e, t), I.init(e, t);
-}), Qo = /* @__PURE__ */ p(
+const Z = /* @__PURE__ */ p("ZodStringFormat", (e, t) => {
+  R.init(e, t), ts.init(e, t);
+}), cd = /* @__PURE__ */ p("ZodISODateTime", (e, t) => {
+  $c.init(e, t), Z.init(e, t);
+}), ud = /* @__PURE__ */ p("ZodISODate", (e, t) => {
+  Nc.init(e, t), Z.init(e, t);
+}), ld = /* @__PURE__ */ p("ZodISOTime", (e, t) => {
+  Tc.init(e, t), Z.init(e, t);
+}), dd = /* @__PURE__ */ p("ZodISODuration", (e, t) => {
+  Ic.init(e, t), Z.init(e, t);
+}), fd = /* @__PURE__ */ p("ZodEmail", (e, t) => {
+  mc.init(e, t), Z.init(e, t);
+}), hd = /* @__PURE__ */ p("ZodGUID", (e, t) => {
+  hc.init(e, t), Z.init(e, t);
+}), vt = /* @__PURE__ */ p("ZodUUID", (e, t) => {
+  pc.init(e, t), Z.init(e, t);
+}), pd = /* @__PURE__ */ p("ZodURL", (e, t) => {
+  wc.init(e, t), Z.init(e, t);
+}), md = /* @__PURE__ */ p("ZodEmoji", (e, t) => {
+  Sc.init(e, t), Z.init(e, t);
+}), gd = /* @__PURE__ */ p("ZodNanoID", (e, t) => {
+  kc.init(e, t), Z.init(e, t);
+}), vd = /* @__PURE__ */ p("ZodCUID", (e, t) => {
+  Pc.init(e, t), Z.init(e, t);
+}), yd = /* @__PURE__ */ p("ZodCUID2", (e, t) => {
+  Ec.init(e, t), Z.init(e, t);
+}), _d = /* @__PURE__ */ p("ZodULID", (e, t) => {
+  zc.init(e, t), Z.init(e, t);
+}), bd = /* @__PURE__ */ p("ZodXID", (e, t) => {
+  Oc.init(e, t), Z.init(e, t);
+}), wd = /* @__PURE__ */ p("ZodKSUID", (e, t) => {
+  Cc.init(e, t), Z.init(e, t);
+}), Sd = /* @__PURE__ */ p("ZodIPv4", (e, t) => {
+  Ac.init(e, t), Z.init(e, t);
+}), kd = /* @__PURE__ */ p("ZodIPv6", (e, t) => {
+  Uc.init(e, t), Z.init(e, t);
+}), Pd = /* @__PURE__ */ p("ZodCIDRv4", (e, t) => {
+  Mc.init(e, t), Z.init(e, t);
+}), Ed = /* @__PURE__ */ p("ZodCIDRv6", (e, t) => {
+  Dc.init(e, t), Z.init(e, t);
+}), zd = /* @__PURE__ */ p("ZodBase64", (e, t) => {
+  Lc.init(e, t), Z.init(e, t);
+}), Od = /* @__PURE__ */ p("ZodBase64URL", (e, t) => {
+  jc.init(e, t), Z.init(e, t);
+}), Cd = /* @__PURE__ */ p("ZodE164", (e, t) => {
+  Bc.init(e, t), Z.init(e, t);
+}), $d = /* @__PURE__ */ p("ZodJWT", (e, t) => {
+  Wc.init(e, t), Z.init(e, t);
+}), ns = /* @__PURE__ */ p(
   "ZodNumber",
   (e, t) => {
-    No.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => vl(e, n, r, o), e.isFinite = !0;
+    Ao.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => zl(e, n, r, o), e.isFinite = !0;
   },
-  /* @__PURE__ */ yo({
+  /* @__PURE__ */ bo({
     minValue: (e) => {
-      const { minimum: t, exclusiveMinimum: n } = se(e);
+      const { minimum: t, exclusiveMinimum: n } = ie(e);
       return Math.max(t ?? Number.NEGATIVE_INFINITY, n ?? Number.NEGATIVE_INFINITY);
     },
     maxValue: (e) => {
-      const { maximum: t, exclusiveMaximum: n } = se(e);
+      const { maximum: t, exclusiveMaximum: n } = ie(e);
       return Math.min(t ?? Number.POSITIVE_INFINITY, n ?? Number.POSITIVE_INFINITY);
     },
     isInt: (e) => {
-      const { isInt: t, multipleOf: n } = se(e);
+      const { isInt: t, multipleOf: n } = ie(e);
       return !!t || !!n?.some(Number.isSafeInteger);
     },
-    format: (e) => se(e).format ?? null
+    format: (e) => ie(e).format ?? null
   }, {
     gt(e, t) {
-      return this.check(/* @__PURE__ */ yr(e, t));
+      return this.check(/* @__PURE__ */ _r(e, t));
     },
     gte(e, t) {
-      return this.check(/* @__PURE__ */ Gt(e, t));
+      return this.check(/* @__PURE__ */ qt(e, t));
     },
     min(e, t) {
-      return this.check(/* @__PURE__ */ Gt(e, t));
+      return this.check(/* @__PURE__ */ qt(e, t));
     },
     lt(e, t) {
-      return this.check(/* @__PURE__ */ vr(e, t));
+      return this.check(/* @__PURE__ */ yr(e, t));
     },
     lte(e, t) {
       return this.check(/* @__PURE__ */ Yt(e, t));
@@ -4103,127 +4239,127 @@ const I = /* @__PURE__ */ p("ZodStringFormat", (e, t) => {
       return this.check(/* @__PURE__ */ Yt(e, t));
     },
     int(e) {
-      return this.check(Cr(e));
+      return this.check($r(e));
     },
     safe(e) {
-      return this.check(Cr(e));
+      return this.check($r(e));
     },
     positive(e) {
-      return this.check(/* @__PURE__ */ yr(0, e));
+      return this.check(/* @__PURE__ */ _r(0, e));
     },
     nonnegative(e) {
-      return this.check(/* @__PURE__ */ Gt(0, e));
+      return this.check(/* @__PURE__ */ qt(0, e));
     },
     negative(e) {
-      return this.check(/* @__PURE__ */ vr(0, e));
+      return this.check(/* @__PURE__ */ yr(0, e));
     },
     nonpositive(e) {
       return this.check(/* @__PURE__ */ Yt(0, e));
     },
     multipleOf(e, t) {
-      return this.check(/* @__PURE__ */ _r(e, t));
+      return this.check(/* @__PURE__ */ br(e, t));
     },
     step(e, t) {
-      return this.check(/* @__PURE__ */ _r(e, t));
+      return this.check(/* @__PURE__ */ br(e, t));
     },
     finite() {
       return this;
     }
   })
 );
-function te(e) {
-  return /* @__PURE__ */ Hu(Qo, e);
+function ne(e) {
+  return /* @__PURE__ */ el(ns, e);
 }
-const bd = /* @__PURE__ */ p("ZodNumberFormat", (e, t) => {
-  Dc.init(e, t), Qo.init(e, t);
+const Nd = /* @__PURE__ */ p("ZodNumberFormat", (e, t) => {
+  Hc.init(e, t), ns.init(e, t);
 });
-function Cr(e) {
-  return /* @__PURE__ */ Vu(bd, e);
+function $r(e) {
+  return /* @__PURE__ */ tl(Nd, e);
 }
-const wd = /* @__PURE__ */ p("ZodBoolean", (e, t) => {
-  Fc.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => yl(e, n, r);
+const Td = /* @__PURE__ */ p("ZodBoolean", (e, t) => {
+  Vc.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Ol(e, n, r);
 });
 function ce(e) {
-  return /* @__PURE__ */ Ju(wd, e);
+  return /* @__PURE__ */ nl(Td, e);
 }
-const Sd = /* @__PURE__ */ p("ZodUnknown", (e, t) => {
-  jc.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => bl();
+const Id = /* @__PURE__ */ p("ZodUnknown", (e, t) => {
+  Jc.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => $l();
 });
-function $r() {
-  return /* @__PURE__ */ Ku(Sd);
+function Nr() {
+  return /* @__PURE__ */ rl(Id);
 }
-const kd = /* @__PURE__ */ p("ZodNever", (e, t) => {
-  Lc.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => _l(e, n, r);
+const Ad = /* @__PURE__ */ p("ZodNever", (e, t) => {
+  Kc.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Cl(e, n, r);
 });
-function Pd(e) {
-  return /* @__PURE__ */ Yu(kd, e);
+function Rd(e) {
+  return /* @__PURE__ */ ol(Ad, e);
 }
-const zd = /* @__PURE__ */ p("ZodArray", (e, t) => {
-  Ft(), Wc.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => Pl(e, n, r, o), e.element = t.element;
+const Ud = /* @__PURE__ */ p("ZodArray", (e, t) => {
+  jt(), qc.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Rl(e, n, r, o), e.element = t.element;
 }, {
   min(e, t) {
-    return this.check(/* @__PURE__ */ Et(e, t));
+    return this.check(/* @__PURE__ */ Ct(e, t));
   },
   nonempty(e) {
-    return this.check(/* @__PURE__ */ Et(1, e));
+    return this.check(/* @__PURE__ */ Ct(1, e));
   },
   max(e, t) {
-    return this.check(/* @__PURE__ */ Do(e, t));
+    return this.check(/* @__PURE__ */ jo(e, t));
   },
   length(e, t) {
-    return this.check(/* @__PURE__ */ Fo(e, t));
+    return this.check(/* @__PURE__ */ Bo(e, t));
   },
   unwrap() {
     return this.element;
   }
 });
 function V(e, t) {
-  return /* @__PURE__ */ al(zd, e, t);
+  return /* @__PURE__ */ gl(Ud, e, t);
 }
-const Ed = /* @__PURE__ */ p("ZodObject", (e, t) => {
-  Ft(), Jc.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => zl(e, n, r, o), Hi(e, "shape", (n) => n._zod.def.shape, !1);
+const Md = /* @__PURE__ */ p("ZodObject", (e, t) => {
+  jt(), eu.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Ul(e, n, r, o), Xi(e, "shape", (n) => n._zod.def.shape, !1);
 }, {
   keyof() {
-    return jt(Object.keys(this._zod.def.shape));
+    return ut(Object.keys(this._zod.def.shape));
   },
   catchall(e) {
-    return this.clone(Y(this._zod.def, { catchall: e }));
+    return this.clone(q(this._zod.def, { catchall: e }));
   },
   passthrough() {
-    return this.clone(Y(this._zod.def, { catchall: $r() }));
+    return this.clone(q(this._zod.def, { catchall: Nr() }));
   },
   loose() {
-    return this.clone(Y(this._zod.def, { catchall: $r() }));
+    return this.clone(q(this._zod.def, { catchall: Nr() }));
   },
   strict() {
-    return this.clone(Y(this._zod.def, { catchall: Pd() }));
+    return this.clone(q(this._zod.def, { catchall: Rd() }));
   },
   strip() {
-    return this.clone(Y(this._zod.def, { catchall: void 0 }));
+    return this.clone(q(this._zod.def, { catchall: void 0 }));
   },
   extend(e) {
-    return Ri(this, e);
+    return ji(this, e);
   },
   safeExtend(e) {
-    return Ui(this, e);
+    return Bi(this, e);
   },
   merge(e) {
-    return Mi(this, e);
+    return xi(this, e);
   },
   pick(e) {
-    return Ai(this, e);
+    return Li(this, e);
   },
   omit(e) {
-    return Ii(this, e);
+    return Fi(this, e);
   },
   partial(...e) {
-    return Qn(es, this, e[0]);
+    return er(ss, this, e[0]);
   },
   exactPartial(...e) {
-    return Qn(ts, this, e[0], "exactPartial");
+    return er(is, this, e[0], "exactPartial");
   },
   required(...e) {
-    return Zi(ns, this, e[0]);
+    return Wi(as, this, e[0]);
   }
 });
 function O(e, t) {
@@ -4232,35 +4368,46 @@ function O(e, t) {
     shape: e ?? {},
     ..._(t)
   };
-  return new Ed(n);
+  return new Md(n);
 }
-const Od = /* @__PURE__ */ p("ZodUnion", (e, t) => {
-  Kc.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => El(e, n, r, o), e.options = t.options;
+const rs = /* @__PURE__ */ p("ZodUnion", (e, t) => {
+  Mo.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Ml(e, n, r, o), e.options = t.options;
 });
-function Cd(e, t) {
-  return new Od({
+function Zd(e, t) {
+  return new rs({
     type: "union",
     options: e,
     ..._(t)
   });
 }
-const $d = /* @__PURE__ */ p("ZodIntersection", (e, t) => {
-  Yc.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => Ol(e, n, r, o);
+const Dd = /* @__PURE__ */ p("ZodDiscriminatedUnion", (e, t) => {
+  rs.init(e, t), nu.init(e, t);
 });
-function Td(e, t) {
-  return new $d({
+function Ld(e, t, n) {
+  return new Dd({
+    type: "union",
+    options: t,
+    discriminator: e,
+    ..._(n)
+  });
+}
+const Fd = /* @__PURE__ */ p("ZodIntersection", (e, t) => {
+  ru.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Zl(e, n, r, o);
+});
+function jd(e, t) {
+  return new Fd({
     type: "intersection",
     left: e,
     right: t
   });
 }
 const Tr = /* @__PURE__ */ p("ZodRecord", (e, t) => {
-  Ft(), Gc.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => $l(e, n, r, o), e.keyType = t.keyType, e.valueType = t.valueType;
+  jt(), ou.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Ll(e, n, r, o), e.keyType = t.keyType, e.valueType = t.valueType;
 });
-function rt(e, t, n) {
+function it(e, t, n) {
   return !t || !t._zod ? new Tr({
     type: "record",
-    keyType: T(),
+    keyType: $(),
     valueType: e,
     ..._(t)
   }) : new Tr({
@@ -4270,8 +4417,8 @@ function rt(e, t, n) {
     ..._(n)
   });
 }
-const fn = /* @__PURE__ */ p("ZodEnum", (e, t) => {
-  qc.init(e, t), U.init(e, t), e._zod.processJSONSchema = (r, o, s) => wl(e, r, o), e.enum = t.entries, e.options = [...e._zod.values];
+const hn = /* @__PURE__ */ p("ZodEnum", (e, t) => {
+  su.init(e, t), M.init(e, t), e._zod.processJSONSchema = (r, o, s) => Nl(e, r, o), e.enum = t.entries, e.options = [...e._zod.values];
   const n = new Set(Object.keys(t.entries));
   e.extract = (r, o) => {
     const s = {};
@@ -4280,7 +4427,7 @@ const fn = /* @__PURE__ */ p("ZodEnum", (e, t) => {
         s[i] = t.entries[i];
       else
         throw new Error(`Key ${i} not found in enum`);
-    return new fn({
+    return new hn({
       ...t,
       checks: [],
       ..._(o),
@@ -4293,7 +4440,7 @@ const fn = /* @__PURE__ */ p("ZodEnum", (e, t) => {
         delete s[i];
       else
         throw new Error(`Key ${i} not found in enum`);
-    return new fn({
+    return new hn({
       ...t,
       checks: [],
       ..._(o),
@@ -4301,154 +4448,179 @@ const fn = /* @__PURE__ */ p("ZodEnum", (e, t) => {
     });
   };
 });
-function jt(e, t) {
+function ut(e, t) {
   const n = Array.isArray(e) ? Object.fromEntries(e.map((r) => [r, r])) : e;
-  return new fn({
+  return new hn({
     type: "enum",
     entries: n,
     ..._(t)
   });
 }
-const Nd = /* @__PURE__ */ p("ZodTransform", (e, t) => {
-  Ft(), Xc.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => kl(e, n, r, o), e._zod.parse = (n, r) => {
+const Bd = /* @__PURE__ */ p("ZodLiteral", (e, t) => {
+  iu.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Tl(e, n, r, o), e.values = new Set(t.values), Object.defineProperty(e, "value", {
+    get() {
+      if (t.values.length > 1)
+        throw new Error("This schema contains multiple valid literal values. Use `.values` instead.");
+      return t.values[0];
+    }
+  });
+});
+function os(e, t) {
+  return new Bd({
+    type: "literal",
+    values: Array.isArray(e) ? e : [e],
+    ..._(t)
+  });
+}
+const xd = /* @__PURE__ */ p("ZodTransform", (e, t) => {
+  jt(), au.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Al(e, n, r, o), e._zod.parse = (n, r) => {
     if (r.direction === "backward")
-      throw new _o(e.constructor.name);
+      throw new wo(e.constructor.name);
     n.addIssue = (s) => {
       if (typeof s == "string")
-        n.issues.push(nt(s, n.value, t));
+        n.issues.push(st(s, n.value, t));
       else {
         const i = s;
-        i.fatal && (i.continue = !1), i.code ?? (i.code = "custom"), "input" in i || (i.input = n.value), i.inst ?? (i.inst = e), n.issues.push(nt(i));
+        i.fatal && (i.continue = !1), i.code ?? (i.code = "custom"), "input" in i || (i.input = n.value), i.inst ?? (i.inst = e), n.issues.push(st(i));
       }
     };
     const o = t.transform(n.value, n);
     return o instanceof Promise ? o.then((s) => (n.value = s, n)) : (n.value = o, n);
   };
 });
-function Ad(e) {
-  return new Nd({
+function Wd(e) {
+  return new xd({
     type: "transform",
     transform: e
   });
 }
-const es = /* @__PURE__ */ p("ZodOptional", (e, t) => {
-  Ro.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => qo(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
+const ss = /* @__PURE__ */ p("ZodOptional", (e, t) => {
+  Zo.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => es(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
 });
-function Nr(e) {
-  return new es({
+function Ir(e) {
+  return new ss({
     type: "optional",
     innerType: e
   });
 }
-const ts = /* @__PURE__ */ p("ZodExactOptional", (e, t) => {
-  Qc.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => qo(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
+const is = /* @__PURE__ */ p("ZodExactOptional", (e, t) => {
+  cu.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => es(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
 });
-function Id(e) {
-  return new ts({
+function Hd(e) {
+  return new is({
     type: "optional",
     innerType: e
   });
 }
-const Rd = /* @__PURE__ */ p("ZodNullable", (e, t) => {
-  eu.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => Tl(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
+const Vd = /* @__PURE__ */ p("ZodNullable", (e, t) => {
+  uu.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Fl(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
 });
 function Ar(e) {
-  return new Rd({
+  return new Vd({
     type: "nullable",
     innerType: e
   });
 }
-const Ud = /* @__PURE__ */ p("ZodDefault", (e, t) => {
-  tu.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => Al(e, n, r, o), e.unwrap = () => e._zod.def.innerType, e.removeDefault = e.unwrap;
+const Jd = /* @__PURE__ */ p("ZodDefault", (e, t) => {
+  lu.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Bl(e, n, r, o), e.unwrap = () => e._zod.def.innerType, e.removeDefault = e.unwrap;
 });
-function Md(e, t) {
-  return new Ud({
+function Kd(e, t) {
+  return new Jd({
     type: "default",
     innerType: e,
     get defaultValue() {
-      return typeof t == "function" ? t() : ho(t);
+      return typeof t == "function" ? t() : mo(t);
     }
   });
 }
-const Zd = /* @__PURE__ */ p("ZodPrefault", (e, t) => {
-  nu.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => Il(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
+const Gd = /* @__PURE__ */ p("ZodPrefault", (e, t) => {
+  du.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => xl(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
 });
-function Dd(e, t) {
-  return new Zd({
+function Yd(e, t) {
+  return new Gd({
     type: "prefault",
     innerType: e,
     get defaultValue() {
-      return typeof t == "function" ? t() : ho(t);
+      return typeof t == "function" ? t() : mo(t);
     }
   });
 }
-const ns = /* @__PURE__ */ p("ZodNonOptional", (e, t) => {
-  ru.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => Nl(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
+const as = /* @__PURE__ */ p("ZodNonOptional", (e, t) => {
+  fu.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => jl(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
 });
-function Fd(e, t) {
-  return new ns({
+function qd(e, t) {
+  return new as({
     type: "nonoptional",
     innerType: e,
     ..._(t)
   });
 }
-const jd = /* @__PURE__ */ p("ZodCatch", (e, t) => {
-  ou.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => Rl(e, n, r, o), e.unwrap = () => e._zod.def.innerType, e.removeCatch = e.unwrap;
+const Xd = /* @__PURE__ */ p("ZodCatch", (e, t) => {
+  hu.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Wl(e, n, r, o), e.unwrap = () => e._zod.def.innerType, e.removeCatch = e.unwrap;
 });
-function Ld(e, t) {
-  return new jd({
+function Qd(e, t) {
+  return new Xd({
     type: "catch",
     innerType: e,
-    catchValue: typeof t == "function" ? t : Ji(t)
+    catchValue: typeof t == "function" ? t : ea(t)
   });
 }
-const Bd = /* @__PURE__ */ p("ZodPipe", (e, t) => {
-  su.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => Ul(e, n, r, o), e.in = t.in, e.out = t.out;
+const ef = /* @__PURE__ */ p("ZodPipe", (e, t) => {
+  pu.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Hl(e, n, r, o), e.in = t.in, e.out = t.out;
 });
-function Ir(e, t) {
-  return new Bd({
+function Rr(e, t) {
+  return new ef({
     type: "pipe",
     in: e,
     out: t
     // ...util.normalizeParams(params),
   });
 }
-const xd = /* @__PURE__ */ p("ZodReadonly", (e, t) => {
-  iu.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => Ml(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
+const tf = /* @__PURE__ */ p("ZodReadonly", (e, t) => {
+  mu.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Vl(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
 });
-function Wd(e) {
-  return new xd({
+function nf(e) {
+  return new tf({
     type: "readonly",
     innerType: e
   });
 }
-const Hd = /* @__PURE__ */ p("ZodCustom", (e, t) => {
-  au.init(e, t), U.init(e, t), e._zod.processJSONSchema = (n, r, o) => Sl(e, n, r, o);
+const rf = /* @__PURE__ */ p("ZodCustom", (e, t) => {
+  gu.init(e, t), M.init(e, t), e._zod.processJSONSchema = (n, r, o) => Il(e, n, r, o);
 });
-function Vd(e, t = {}) {
-  return /* @__PURE__ */ cl(Hd, e, t);
+function of(e, t = {}) {
+  return /* @__PURE__ */ vl(rf, e, t);
 }
-function Jd(e, t) {
-  return /* @__PURE__ */ ul(e, t);
+function sf(e, t) {
+  return /* @__PURE__ */ yl(e, t);
 }
-const Kd = ["hour", "day", "week", "month"], rs = ["online", "error", "offline", "sleep", "maintenance"], Yd = ["ok", "degraded", "error"], Gd = ["pool", "network"], qd = jt(Kd), we = te().int().nonnegative(), he = te().int().nonnegative(), C = te().nonnegative(), w = te().nullable();
+const af = ["hour", "day", "week", "month"], cs = ["online", "error", "offline", "sleep", "maintenance"], cf = [
+  "total",
+  "offline",
+  "error",
+  "sleep",
+  "low",
+  "normal",
+  "high",
+  "maintenance"
+], uf = ["ok", "degraded", "error"], lf = ["pool", "network"], df = ut(af), be = ne().int().nonnegative(), he = ne().int().nonnegative(), I = ne().nonnegative(), S = ne().nullable();
 O({
-  statusCode: te().int(),
-  error: T(),
-  message: T()
+  statusCode: ne().int(),
+  error: $(),
+  message: $()
 });
-const Zn = O({ id: T(), name: T() }), Dn = O({
-  id: T(),
-  displayName: T(),
-  vendor: T().nullable(),
-  nominalHashrateThs: C.nullable(),
-  nominalPowerW: C.nullable()
-}), Fn = O({
-  start: te().int(),
-  end: te().int(),
-  granularity: qd,
-  timezone: T()
-}), Xd = O({
+const Zn = O({ id: $(), name: $() }), Dn = O({
+  id: $(),
+  displayName: $(),
+  vendor: $().nullable(),
+  nominalHashrateThs: I.nullable(),
+  nominalPowerW: I.nullable()
+}), Ln = O({
+  start: ne().int(),
+  end: ne().int(),
+  granularity: df,
+  timezone: $()
+}), ff = O({
   miners: ce(),
   pool: ce(),
   /** The pool's recent payouts carry the subsidy / fee split. */
@@ -4462,63 +4634,77 @@ const Zn = O({ id: T(), name: T() }), Dn = O({
   /** At least one month has a cost on Cost Input. */
   costs: ce(),
   /** The pool's or market's last sync error while its device is discovered: wired but failing. Else null. */
-  errors: O({ pool: T().nullable(), market: T().nullable() })
-}), Qd = O({
-  site: O({ name: T(), timezone: T() }),
+  errors: O({ pool: $().nullable(), market: $().nullable() })
+}), hf = O({
+  code: ut(["ERR_CONFIG_MISSING", "ERR_CONFIG_INVALID"]),
+  message: $(),
+  /** The site config as the app resolved it; null when its config names none. */
+  siteConfig: $().nullable(),
+  /** The hardware catalogue, likewise. */
+  catalogue: $().nullable()
+}), pf = O({
+  configured: os(!0),
+  site: O({ name: $(), timezone: $() }),
   miningUnits: V(Zn),
   models: V(Dn),
-  meters: V(O({ id: T(), label: T(), siteMeter: ce() })),
-  sources: Xd,
+  meters: V(O({ id: $(), label: $(), siteMeter: ce() })),
+  sources: ff,
   /** First and last stored miner sample; null before the first sample. */
-  history: O({ firstTs: we.nullable(), lastTs: we.nullable() }),
+  history: O({ firstTs: be.nullable(), lastTs: be.nullable() }),
   collector: O({
     kernelConnected: ce(),
-    lastSampleAt: we.nullable(),
-    status: jt(Yd),
-    lastError: T().nullable(),
+    lastSampleAt: be.nullable(),
+    status: ut(uf),
+    lastError: $().nullable(),
     /** Devices the last sample read offline because their worker's cached list left them out. */
-    missingDevices: te().int().nonnegative(),
+    missingDevices: ne().int().nonnegative(),
     /** Which workers left devices out, while any did. Else null. */
-    warning: T().nullable(),
-    sampleIntervalSec: te().positive()
+    warning: $().nullable(),
+    sampleIntervalSec: ne().positive()
   })
-}), qt = O({
-  site: w,
-  byUnit: rt(T(), w),
-  byModel: rt(T(), w)
-}), Xt = O({
-  hashrateThs: C,
-  powerW: C,
-  efficiencyWThs: w
-}), ef = O({
-  online: C,
-  error: C,
-  offline: C,
-  sleep: C,
-  maintenance: C
-}), os = O({
+}), mf = O({
+  configured: os(!1),
+  problem: hf
+}), gf = Ld("configured", [
+  pf,
+  mf
+]), Xt = O({
+  site: S,
+  byUnit: it($(), S),
+  byModel: it($(), S)
+}), Qt = O({
+  hashrateThs: I,
+  powerW: I,
+  efficiencyWThs: S
+}), vf = O({
+  online: I,
+  error: I,
+  offline: I,
+  sleep: I,
+  maintenance: I
+}), us = O({
   /** Seconds the samples cover. */
-  coveredSec: C,
-  hashrateThs: qt,
-  powerW: qt,
-  energyMWh: C,
-  efficiencyWThs: qt,
-  nominal: Xt.extend({
-    byUnit: rt(T(), Xt),
-    byModel: rt(T(), Xt)
+  coveredSec: I,
+  hashrateThs: Xt,
+  powerW: Xt,
+  energyMWh: I,
+  efficiencyWThs: Xt,
+  nominal: Qt.extend({
+    byUnit: it($(), Qt),
+    byModel: it($(), Qt)
   }),
   /** Average miners in the fleet. */
-  miners: C,
-  status: ef
-}), tf = os.extend({ ts: we }), nf = O({
-  range: Fn,
+  miners: I,
+  status: vf
+}), yf = us.extend({ ts: be }), _f = O({
+  range: Ln,
   units: V(Zn),
   models: V(Dn),
   /** Buckets with at least one sample, in time order. */
-  buckets: V(tf),
+  buckets: V(yf),
   /** The whole period; null when it has no samples. */
-  summary: os.nullable()
-}), hn = O({
+  summary: us.nullable()
+}), Tt = O({
   total: he,
   offline: he,
   error: he,
@@ -4527,136 +4713,144 @@ const Zn = O({ id: T(), name: T() }), Dn = O({
   normal: he,
   high: he,
   maintenance: he,
-  powerW: C
-}), rf = Dn.extend(hn.shape), ss = O({
+  powerW: I
+}), bf = Dn.extend(Tt.shape), ls = O({
   /** When the latest sample was taken; null before the first one. */
-  ts: we.nullable(),
-  intervalS: C.optional(),
-  models: V(rf),
+  ts: be.nullable(),
+  intervalS: I.optional(),
+  models: V(bf),
   /** Every configured mining unit; the counts are absent for a unit with no miners sampled. */
-  units: V(Zn.extend(hn.partial().shape)),
-  site: hn.nullable()
-}), Rr = O({ id: T(), label: T() }), of = O({
-  range: Fn,
+  units: V(Zn.extend(Tt.partial().shape)),
+  site: Tt.nullable()
+}), Ur = O({ id: $(), label: $() }), wf = O({
+  range: Ln,
   /** The power meters other than the site meter. */
-  meters: V(Rr),
-  siteMeter: Rr.nullable(),
+  meters: V(Ur),
+  siteMeter: Ur.nullable(),
   buckets: V(
     O({
-      ts: we,
+      ts: be,
       /** MWh per meter id; null when the meter has no sample in the bucket. */
-      byMeter: rt(T(), C.nullable()),
-      siteMeterMWh: C.nullable()
+      byMeter: it($(), I.nullable()),
+      siteMeterMWh: I.nullable()
     })
   )
-}), is = O({
+}), ds = O({
   // Pool payouts.
   payouts: he,
   /** Net of the pool fee: what the pool paid. */
-  btc: C,
+  btc: I,
   /** The pool's fee on those payouts; null when the pool doesn't report it. */
-  poolFeeBtc: C.nullable(),
+  poolFeeBtc: I.nullable(),
   /** Net plus the pool fee. */
-  grossBtc: C.nullable(),
+  grossBtc: I.nullable(),
   /** Block subsidy and transaction fees within `btc` (`split` on the report says where from). */
-  subsidyBtc: C.nullable(),
-  feesBtc: C.nullable(),
-  feePercent: w,
+  subsidyBtc: I.nullable(),
+  feesBtc: I.nullable(),
+  feePercent: S,
   // Market, from the market-data worker.
   /** Mean daily BTC price. */
-  priceUsd: w,
+  priceUsd: S,
   /** Each payout at its day's price (production-date price). */
-  revenueUsd: w,
-  grossRevenueUsd: w,
-  networkHashrateHs: w,
-  networkHashpriceUsdPerPhsDay: w,
-  networkHashpriceBtcPerPhsDay: w,
+  revenueUsd: S,
+  grossRevenueUsd: S,
+  networkHashrateHs: S,
+  networkHashpriceUsdPerPhsDay: S,
+  networkHashpriceBtcPerPhsDay: S,
   /** The network's typical transaction fee rate: the mean of its daily median block fee rates. */
-  networkFeeRateSatsVb: w,
+  networkFeeRateSatsVb: S,
   // Operations, from the miner samples.
   /** Seconds the miner samples cover. */
-  coveredSec: C,
-  hashrateThs: w,
-  powerW: w,
-  energyMWh: C,
-  nominalHashrateThs: w,
-  nominalPowerW: w,
-  nominalEnergyMWh: C,
+  coveredSec: I,
+  hashrateThs: S,
+  powerW: S,
+  energyMWh: I,
+  nominalHashrateThs: S,
+  nominalPowerW: S,
+  nominalEnergyMWh: I,
   /** Share of miner-time online (mining in any power mode). */
-  uptimePercent: w,
+  uptimePercent: S,
   /** Hashrate over the fleet's nominal hashrate. */
-  capacityFactorPercent: w,
+  capacityFactorPercent: S,
   // Costs, from Cost Input: each month's totals prorated over the time the bucket covers.
-  energyCostUsd: w,
-  operationsCostUsd: w,
-  allInCostUsd: w,
+  energyCostUsd: S,
+  operationsCostUsd: S,
+  allInCostUsd: S,
   // Derived. Net figures use `btc` and `revenueUsd`, gross ones `grossBtc` and `grossRevenueUsd`.
-  revenueUsdPerMWh: w,
-  grossRevenueUsdPerMWh: w,
-  revenueSatsPerMWh: w,
-  grossRevenueSatsPerMWh: w,
-  hashRevenueUsdPerPhsDay: w,
-  grossHashRevenueUsdPerPhsDay: w,
-  hashRevenueSatsPerPhsDay: w,
-  grossHashRevenueSatsPerPhsDay: w,
-  energyCostUsdPerMWh: w,
-  operationsCostUsdPerMWh: w,
-  allInCostUsdPerMWh: w,
-  hashCostUsdPerPhsDay: w,
-  hashCostSatsPerPhsDay: w,
+  revenueUsdPerMWh: S,
+  grossRevenueUsdPerMWh: S,
+  revenueSatsPerMWh: S,
+  grossRevenueSatsPerMWh: S,
+  hashRevenueUsdPerPhsDay: S,
+  grossHashRevenueUsdPerPhsDay: S,
+  hashRevenueSatsPerPhsDay: S,
+  grossHashRevenueSatsPerPhsDay: S,
+  energyCostUsdPerMWh: S,
+  operationsCostUsdPerMWh: S,
+  allInCostUsdPerMWh: S,
+  hashCostUsdPerPhsDay: S,
+  hashCostSatsPerPhsDay: S,
   /** All-in cost per BTC mined. */
-  productionCostUsdPerBtc: w
-}), sf = is.extend({ ts: we }), af = O({
-  range: Fn,
+  productionCostUsdPerBtc: S
+}), Sf = ds.extend({ ts: be }), kf = O({
+  range: Ln,
   /** The latest BTC price (report price); null without market data. */
-  latestPriceUsd: w,
+  latestPriceUsd: S,
   /** Where the subsidy / fee split comes from; null when no payout has one. */
-  split: jt(Gd).nullable(),
+  split: ut(lf).nullable(),
   /** Buckets with miner samples or payouts, in time order. */
-  buckets: V(sf),
+  buckets: V(Sf),
   /** The whole period; null when it has no samples and no payouts. */
-  summary: is.nullable()
-}), Ur = te().nonnegative().max(1e12).nullable(), as = O({
-  month: te().int().min(1).max(12),
-  energyUsd: Ur,
-  operationsUsd: Ur
-}), cf = 2e3, uf = 2100, cs = te().int().min(cf).max(uf), us = O({
-  year: cs,
-  months: V(as.extend({ updatedAt: we.nullable() })).length(12)
+  summary: ds.nullable()
+}), Mr = ne().nonnegative().max(1e12).nullable(), fs = O({
+  month: ne().int().min(1).max(12),
+  energyUsd: Mr,
+  operationsUsd: Mr
+}), Pf = 2e3, Ef = 2100, hs = ne().int().min(Pf).max(Ef), ps = O({
+  year: hs,
+  months: V(fs.extend({ updatedAt: be.nullable() })).length(12)
 });
 O({
-  year: cs,
-  months: V(as).min(1).max(12)
+  year: hs,
+  months: V(fs).min(1).max(12)
 });
-const Te = {
+const Ne = {
   SITE: "/api/reporting/site",
   OPERATIONS: "/api/reporting/operations",
   MINERS: "/api/reporting/miners",
   CONSUMPTION: "/api/reporting/consumption",
   FINANCIALS: "/api/reporting/financials",
   COSTS: "/api/reporting/costs"
-}, ot = "reporting", jn = "Check that the reporting app is running in the stack (`mdk run`), then reload.", He = (e, t, n = {}) => bs({
+}, at = "reporting", Fn = "Check that the reporting app is running in the stack (`mdk run`), then reload.", He = (e, t, n = {}) => zs({
   url: e,
   parse: (r) => t.parse(r),
-  queryKey: [ot, e],
-  refetchInterval: Ls.ONE_MIN,
+  queryKey: [at, e],
+  refetchInterval: Vs.ONE_MIN,
   keepPrevious: n.keepPrevious === !0,
-  unreachableHint: jn
-}), lf = () => {
-  const { apiUrl: e } = ye();
-  return He(e(Te.SITE), Qd);
-}, Ln = ws(lf, {
+  unreachableHint: Fn
+}), ms = () => {
+  const { apiUrl: e } = ge();
+  return He(e(Ne.SITE), gf);
+}, jn = Os(ms, {
   name: "Site",
   // Both states in the same centred block.
-  loading: /* @__PURE__ */ d("div", { className: "reporting-center", children: /* @__PURE__ */ d(Nt, {}) }),
-  error: (e) => /* @__PURE__ */ d("div", { className: "reporting-center", children: /* @__PURE__ */ d(Tt, { title: "The reporting app is not reachable", error: e }) })
-});
-Ln.Gate;
-const re = Ln.useGated, oe = Ln.withGate, Ve = (e) => {
-  const { apiUrl: t } = ye();
+  loading: /* @__PURE__ */ d("div", { className: "reporting-center", children: /* @__PURE__ */ d(Rt, {}) }),
+  error: (e) => /* @__PURE__ */ d("div", { className: "reporting-center", children: /* @__PURE__ */ d(At, { title: "The reporting app is not reachable", error: e }) })
+}), zf = ({ children: e }) => {
+  const t = jn.useGated();
+  return t.configured ? e : /* @__PURE__ */ d("div", { className: "reporting-center", children: /* @__PURE__ */ d(lo, { problem: t.problem }) });
+}, Of = ({ children: e }) => /* @__PURE__ */ d(jn.Gate, { children: /* @__PURE__ */ d(zf, { children: e }) }), oe = () => {
+  const e = jn.useGated();
+  if (!e.configured) throw new Error("useSiteInfo needs a configured site");
+  return e;
+}, se = (e) => {
+  const t = (n) => /* @__PURE__ */ d(Of, { children: /* @__PURE__ */ d(e, { ...n }) });
+  return t.displayName = `WithSite(${e.displayName ?? e.name})`, t;
+}, Ve = (e) => {
+  const { apiUrl: t } = ge();
   return He(
-    `${t(Te.OPERATIONS)}?${Sn(e)}`,
-    nf,
+    `${t(Ne.OPERATIONS)}?${Sn(e)}`,
+    _f,
     {
       keepPrevious: !0
     }
@@ -4667,6 +4861,7 @@ const re = Ln.useGated, oe = Ln.withGate, Ve = (e) => {
     label: "Hashrate",
     cut: (e) => e.hashrateThs,
     nominal: (e) => e.hashrateThs,
+    nominalLine: !0,
     scales: _n
   },
   power: {
@@ -4674,30 +4869,32 @@ const re = Ln.useGated, oe = Ln.withGate, Ve = (e) => {
     label: "Power Consumption",
     cut: (e) => e.powerW,
     nominal: (e) => e.powerW,
-    scales: At
+    nominalLine: !1,
+    scales: ct
   },
   efficiency: {
     key: "efficiency",
     label: "Efficiency",
     cut: (e) => e.efficiencyWThs,
     nominal: (e) => e.efficiencyWThs,
+    nominalLine: !0,
     // One unit, whatever the size.
-    scales: [{ unit: $.EFFICIENCY_W_PER_TH_S, factor: 1 }]
+    scales: [{ unit: A.EFFICIENCY_W_PER_TH_S, factor: 1 }]
   }
-}, Mr = [
-  k.blue,
-  k.green,
-  k.purple,
-  k.orange,
-  k.red,
-  k.yellow,
-  k.SKY_BLUE,
-  k.VIOLET,
-  k.LIGHT_BLUE,
-  k.grey
-], E = {
-  actual: k.METALLIC_BLUE,
-  nominal: k.red,
+}, Zr = [
+  P.blue,
+  P.green,
+  P.purple,
+  P.orange,
+  P.red,
+  P.yellow,
+  P.SKY_BLUE,
+  P.VIOLET,
+  P.LIGHT_BLUE,
+  P.grey
+], z = {
+  actual: P.METALLIC_BLUE,
+  nominal: P.red,
   // Miner statuses, as MDK's chart colours name them (mining, sleeping).
   online: Je.mining,
   error: Je.error,
@@ -4705,60 +4902,68 @@ const re = Ln.useGated, oe = Ln.withGate, Ve = (e) => {
   sleep: Je.sleeping,
   maintenance: Je.maintenance,
   // Power modes.
-  low: k.yellow,
-  normal: k.green,
-  high: k.SKY_BLUE,
+  low: P.yellow,
+  normal: P.green,
+  high: P.SKY_BLUE,
   // Money series, the same on every Financials page.
   // As the design draws them: revenue green, cost purple (production cost
   // green beside the orange BTC price), the network's hashprice blue.
-  revenue: k.green,
-  cost: k.purple,
-  productionCost: k.green,
-  network: k.blue,
+  revenue: P.green,
+  cost: P.purple,
+  productionCost: P.green,
+  network: P.blue,
   // Hash Balance's site revenue chart, in its own design: the site's hash
   // revenue red and hashprice purple, where the cost chart beside it draws the
   // same figures as revenue green and network blue.
-  hashRevenue: k.red,
-  hashprice: k.purple,
-  subsidy: k.VIOLET,
-  fees: k.SKY_BLUE,
-  feePercent: k.red,
-  feeRate: k.purple,
-  price: k.orange,
+  hashRevenue: P.red,
+  hashprice: P.purple,
+  // Hash Balance's Cost / Revenue / Network Hashprice chart, in its design:
+  // hash cost blue, the site's hash revenue red, the network's hashprice green.
+  hashCost: P.blue,
+  networkHashprice: P.green,
+  // Energy Balance's charts, in their design: Site Energy Revenue red, and on
+  // Site Revenue vs Cost the all-in cost orange beside revenue green.
+  energyRevenue: P.red,
+  allInCost: P.orange,
+  subsidy: P.VIOLET,
+  fees: P.SKY_BLUE,
+  feePercent: P.red,
+  feeRate: P.purple,
+  price: P.orange,
   // Cost Summary's operations / energy split.
-  energyCost: k.SKY_BLUE,
-  operationsCost: k.VIOLET
-}, Bn = (e) => Mr[e % Mr.length] ?? k.blue, G = "all", Lt = (e) => e.buckets.map((t) => fi(t.ts, e.range.granularity, e.range.timezone));
-function yt(e, t, n = {}) {
-  const r = n.model ?? G, o = n.title ?? t.label, s = n.withNominal ?? !0, i = e.buckets.map(
-    (f) => r === G ? t.cut(f).site : t.cut(f).byModel[r] ?? null
+  energyCost: P.SKY_BLUE,
+  operationsCost: P.VIOLET
+}, Bn = (e) => Zr[e % Zr.length] ?? P.blue, X = "all", Bt = (e) => e.buckets.map((t) => gi(t.ts, e.range.granularity, e.range.timezone));
+function kt(e, t, n = {}) {
+  const r = n.model ?? X, o = n.title ?? t.label, s = n.withNominal ?? t.nominalLine, i = e.buckets.map(
+    (f) => r === X ? t.cut(f).site : t.cut(f).byModel[r] ?? null
   ), a = e.buckets.map((f) => {
-    if (r === G) return t.nominal(f.nominal);
+    if (r === X) return t.nominal(f.nominal);
     const h = f.nominal.byModel[r];
     return h === void 0 ? null : t.nominal(h);
-  }), u = Yr(s ? [...i, ...a] : i, t.scales), c = u.unit, l = [
+  }), u = qr(s ? [...i, ...a] : i, t.scales), c = u.unit, l = [
     {
-      label: o,
+      label: n.actualLabel ?? o,
       values: u.values.slice(0, i.length),
-      color: E.actual,
+      color: z.actual,
       type: "line"
     }
   ];
   return s && l.push({
     label: `Nominal ${o}`,
     values: u.values.slice(i.length),
-    color: E.nominal,
+    color: z.nominal,
     type: "line",
     dashed: !0
   }), {
-    labels: Lt(e),
+    labels: Bt(e),
     unit: c,
     series: l,
     empty: e.buckets.length === 0
   };
 }
-function df(e, t, n, r = G) {
-  const o = n === "model" ? e.models.map((c) => ({ id: c.id, label: c.displayName })) : e.units.filter((c) => r === G || c.id === r).map((c) => ({ id: c.id, label: c.name })), s = e.summary === null ? null : t.cut(e.summary), i = o.map((c) => s === null ? null : (n === "model" ? s.byModel[c.id] : s.byUnit[c.id]) ?? null), { unit: a, values: u } = Yr(i, t.scales);
+function Cf(e, t, n, r = X) {
+  const o = n === "model" ? e.models.map((c) => ({ id: c.id, label: c.displayName })) : e.units.filter((c) => r === X || c.id === r).map((c) => ({ id: c.id, label: c.name })), s = e.summary === null ? null : t.cut(e.summary), i = o.map((c) => s === null ? null : (n === "model" ? s.byModel[c.id] : s.byUnit[c.id]) ?? null), { unit: a, values: u } = qr(i, t.scales);
   return {
     labels: o.map((c) => c.label),
     unit: a,
@@ -4772,54 +4977,54 @@ function df(e, t, n, r = G) {
     empty: e.summary === null
   };
 }
-function ff(e, t, n = G) {
+function $f(e, t, n = X) {
   const r = e.summary;
   if (r === null) return null;
-  if (n === G) return { actual: t.cut(r).site, nominal: t.nominal(r.nominal) };
+  if (n === X) return { actual: t.cut(r).site, nominal: t.nominal(r.nominal) };
   const o = r.nominal.byModel[n];
   return {
     actual: t.cut(r).byModel[n] ?? null,
     nominal: o === void 0 ? null : t.nominal(o)
   };
 }
-const hf = {
+const Nf = {
   online: "Online",
   error: "Error",
   offline: "Offline",
   sleep: "Sleep",
   maintenance: "Maintenance"
-}, ls = (e, t = rs) => ({
-  labels: Lt(e),
+}, gs = (e, t = cs) => ({
+  labels: Bt(e),
   // No unit over the axis; the tooltip still counts miners.
   valueUnit: "miners",
   series: t.map((n) => ({
-    label: hf[n],
+    label: Nf[n],
     values: e.buckets.map((r) => r.status[n]),
-    color: E[n],
+    color: z[n],
     stack: "status"
   })),
   empty: e.buckets.length === 0
-}), pf = (e) => ({
-  hashrate: yt(e, Ze.hashrate, { title: "Hashrate" }),
-  power: yt(e, Ze.power, { title: "Power Consumption", withNominal: !1 }),
-  efficiency: yt(e, Ze.efficiency, { title: "Site Efficiency" }),
-  status: ls(e),
+}), Tf = (e) => ({
+  hashrate: kt(e, Ze.hashrate, { title: "Hashrate" }),
+  power: kt(e, Ze.power, { title: "Power Consumption" }),
+  efficiency: kt(e, Ze.efficiency, { title: "Site Efficiency" }),
+  status: gs(e),
   empty: e.buckets.length === 0
-}), mf = (e) => q(Ve(e), pf), gf = (e) => Q(e, 0), vf = (e) => e.empty, yf = () => {
-  const e = re().site.timezone, t = Pe(Oe(), e, { preset: "30d" }), n = mf(t.query), r = D(n, vf), o = n.status === "ready" ? n.data : void 0;
-  return /* @__PURE__ */ d(_e, { title: "Dashboard", actions: /* @__PURE__ */ d(Ee, { state: t, timezone: e }), children: /* @__PURE__ */ b("div", { className: "reporting-grid", children: [
-    /* @__PURE__ */ d(N, { title: "Hashrate", state: r, expandable: !0, children: o === void 0 ? null : /* @__PURE__ */ d(Z, { height: 240, ...o.hashrate }) }),
-    /* @__PURE__ */ d(N, { title: "Power Consumption", state: r, expandable: !0, children: o === void 0 ? null : /* @__PURE__ */ d(Z, { height: 240, ...o.power }) }),
-    /* @__PURE__ */ d(N, { title: "Site Efficiency", state: r, expandable: !0, titleExtra: /* @__PURE__ */ d(ro, {}), children: o === void 0 ? null : /* @__PURE__ */ d(Z, { height: 240, ...o.efficiency }) }),
-    /* @__PURE__ */ d(N, { title: "Miners Status", state: r, expandable: !0, children: o === void 0 ? null : /* @__PURE__ */ d(Z, { stacked: !0, formatValue: gf, ...o.status }) })
+}), If = (e) => J(Ve(e), Tf), Af = (e) => B(e, 0), Rf = (e) => e.empty, Uf = () => {
+  const e = oe().site.timezone, t = Ee(Ce(), e, { preset: "30d" }), n = If(t.query), r = D(n, Rf), o = n.status === "ready" ? n.data : void 0;
+  return /* @__PURE__ */ d(ve, { title: "Dashboard", actions: /* @__PURE__ */ d(Oe, { state: t, timezone: e }), children: /* @__PURE__ */ b("div", { className: "reporting-grid", children: [
+    /* @__PURE__ */ d(T, { title: "Hashrate", state: r, expandable: !0, children: o === void 0 ? null : /* @__PURE__ */ d(L, { height: 240, ...o.hashrate }) }),
+    /* @__PURE__ */ d(T, { title: "Power Consumption", state: r, expandable: !0, children: o === void 0 ? null : /* @__PURE__ */ d(L, { height: 240, ...o.power }) }),
+    /* @__PURE__ */ d(T, { title: "Site Efficiency", state: r, expandable: !0, titleExtra: /* @__PURE__ */ d(io, {}), children: o === void 0 ? null : /* @__PURE__ */ d(L, { height: 240, ...o.efficiency }) }),
+    /* @__PURE__ */ d(T, { title: "Miners Status", state: r, expandable: !0, children: o === void 0 ? null : /* @__PURE__ */ d(L, { stacked: !0, formatValue: Af, ...o.status }) })
   ] }) });
-}, Zr = (e) => Bs[e - 1]?.label ?? String(e), _f = [
+}, Dr = (e) => Js[e - 1]?.label ?? String(e), Mf = [
   { key: "energyUsd", header: "Monthly Energy Cost", label: "energy" },
   { key: "operationsUsd", header: "Monthly Operations Cost", label: "operations" }
-], pn = (e, t) => Number(ni(e, t).slice(0, 4)), bf = (e, t, n = Date.now()) => {
+], pn = (e, t) => Number(ii(e, t).slice(0, 4)), Zf = (e, t, n = Date.now()) => {
   const r = pn(n, t), o = r + 1, s = Math.min(e === null ? r : pn(e, t), r);
   return Array.from({ length: o - s + 1 }, (i, a) => o - a);
-}, mn = (e) => e === null ? "" : xs(e, 2), gn = (e) => e.months.map((t) => ({
+}, mn = (e) => e === null ? "" : Ks(e, 2), gn = (e) => e.months.map((t) => ({
   month: t.month,
   energyUsd: mn(t.energyUsd),
   operationsUsd: mn(t.operationsUsd)
@@ -4828,11 +5033,11 @@ const hf = {
   if (t === "") return null;
   const n = Number(t);
   return Number.isFinite(n) && n >= 0 ? n : void 0;
-}, wf = (e) => {
+}, Df = (e) => {
   const t = ue(e);
   return t === void 0 ? e : mn(t);
-}, ds = (e) => ue(e.energyUsd) !== void 0 && ue(e.operationsUsd) !== void 0;
-function Sf(e, t, n) {
+}, vs = (e) => ue(e.energyUsd) !== void 0 && ue(e.operationsUsd) !== void 0;
+function Lf(e, t, n) {
   const r = [];
   for (const o of n) {
     const s = ue(o.energyUsd), i = ue(o.operationsUsd);
@@ -4842,84 +5047,84 @@ function Sf(e, t, n) {
   }
   return r.length === 0 ? null : { year: e, months: r };
 }
-const kf = (e, t) => gn(e).some(
-  (n, r) => ue(n.energyUsd) !== ue(t[r]?.energyUsd ?? "") || ue(n.operationsUsd) !== ue(t[r]?.operationsUsd ?? "") || t[r] !== void 0 && !ds(t[r])
-), fs = (e, t) => `${e}?year=${t}`, Pf = (e) => {
-  const { apiUrl: t } = ye();
-  return He(fs(t(Te.COSTS), e), us);
-}, zf = () => {
-  const e = Ss(), { apiUrl: t } = ye(), [n, r] = L(!1), [o, s] = L(null);
-  return { save: X(
+const Ff = (e, t) => gn(e).some(
+  (n, r) => ue(n.energyUsd) !== ue(t[r]?.energyUsd ?? "") || ue(n.operationsUsd) !== ue(t[r]?.operationsUsd ?? "") || t[r] !== void 0 && !vs(t[r])
+), ys = (e, t) => `${e}?year=${t}`, jf = (e) => {
+  const { apiUrl: t } = ge();
+  return He(ys(t(Ne.COSTS), e), ps);
+}, Bf = () => {
+  const e = Cs(), { apiUrl: t } = ge(), [n, r] = j(!1), [o, s] = j(null);
+  return { save: ee(
     async (a) => {
-      const u = t(Te.COSTS);
+      const u = t(Ne.COSTS);
       r(!0), s(null);
       try {
-        const c = await ri(u, (l) => us.parse(l), {
+        const c = await ai(u, (l) => ps.parse(l), {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(a)
         });
-        return e.setQueryData([ot, fs(u, a.year)], c), await e.invalidateQueries({ queryKey: [ot] }), !0;
+        return e.setQueryData([at, ys(u, a.year)], c), await e.invalidateQueries({ queryKey: [at] }), !0;
       } catch (c) {
-        return s(oi(c, u, { unreachableHint: jn })), !1;
+        return s(ci(c, u, { unreachableHint: Fn })), !1;
       } finally {
         r(!1);
       }
     },
     [e, t]
   ), saving: n, error: o };
-}, Ef = () => {
-  const { site: e, history: t } = re(), n = Ie(
-    () => bf(t.firstTs, e.timezone),
+}, xf = () => {
+  const { site: e, history: t } = oe(), n = Ae(
+    () => Zf(t.firstTs, e.timezone),
     [t.firstTs, e.timezone]
-  ), [r, o] = L(() => pn(Date.now(), e.timezone)), s = Pf(r);
-  return /* @__PURE__ */ b(_e, { title: "Cost Input", children: [
+  ), [r, o] = j(() => pn(Date.now(), e.timezone)), s = jf(r);
+  return /* @__PURE__ */ b(ve, { title: "Cost Input", children: [
     /* @__PURE__ */ b("div", { className: "reporting-page__header", children: [
-      /* @__PURE__ */ d(me, { variant: "body", children: "Monthly Costs" }),
-      /* @__PURE__ */ b(Gr, { value: String(r), onValueChange: (i) => o(Number(i)), children: [
-        /* @__PURE__ */ d(qr, { className: "reporting-period__granularity", children: /* @__PURE__ */ d(Xr, {}) }),
-        /* @__PURE__ */ d(Qr, { children: n.map((i) => /* @__PURE__ */ d(tn, { value: String(i), children: i }, i)) })
+      /* @__PURE__ */ d(we, { variant: "body", children: "Monthly Costs" }),
+      /* @__PURE__ */ b(Xr, { value: String(r), onValueChange: (i) => o(Number(i)), children: [
+        /* @__PURE__ */ d(Qr, { className: "reporting-period__granularity", children: /* @__PURE__ */ d(eo, {}) }),
+        /* @__PURE__ */ d(to, { children: n.map((i) => /* @__PURE__ */ d(nn, { value: String(i), children: i }, i)) })
       ] })
     ] }),
-    s.status === "loading" ? /* @__PURE__ */ d(Nt, {}) : null,
-    s.status === "error" ? /* @__PURE__ */ d(Tt, { title: "Could not load", error: s.message }) : null,
+    s.status === "loading" ? /* @__PURE__ */ d(Rt, {}) : null,
+    s.status === "error" ? /* @__PURE__ */ d(At, { title: "Could not load", error: s.message }) : null,
     s.status === "ready" ? (
       // A new draft for each year and each save.
-      /* @__PURE__ */ d(Cf, { year: r, saved: s.data }, `${r}-${Of(s.data)}`)
+      /* @__PURE__ */ d(Hf, { year: r, saved: s.data }, `${r}-${Wf(s.data)}`)
     ) : null
   ] });
-}, Of = (e) => e.months.reduce((t, n) => Math.max(t, n.updatedAt ?? 0), 0), Cf = ({ year: e, saved: t }) => {
-  const [n, r] = L(() => gn(t)), { save: o, saving: s, error: i } = zf(), a = Ie(() => Sf(e, t, n), [e, t, n]), u = n.every(ds), c = Ie(() => {
+}, Wf = (e) => e.months.reduce((t, n) => Math.max(t, n.updatedAt ?? 0), 0), Hf = ({ year: e, saved: t }) => {
+  const [n, r] = j(() => gn(t)), { save: o, saving: s, error: i } = Bf(), a = Ae(() => Lf(e, t, n), [e, t, n]), u = n.every(vs), c = Ae(() => {
     const f = (h, g, m) => r((y) => y.map((v) => v.month === h ? { ...v, [g]: m } : v));
     return [
       {
         id: "month",
         header: "Month",
         enableSorting: !1,
-        cell: ({ row: h }) => Zr(h.original.month)
+        cell: ({ row: h }) => Dr(h.original.month)
       },
-      ..._f.map(({ key: h, header: g, label: m }) => ({
+      ...Mf.map(({ key: h, header: g, label: m }) => ({
         id: h,
         header: g,
         enableSorting: !1,
         cell: ({ row: { original: y } }) => /* @__PURE__ */ d(
-          Ws,
+          Gs,
           {
             inputMode: "decimal",
             prefix: "$",
             wrapperClassName: "reporting-costs__input",
-            "aria-label": `${Zr(y.month)} ${m} cost`,
+            "aria-label": `${Dr(y.month)} ${m} cost`,
             "aria-invalid": ue(y[h]) === void 0,
             value: y[h],
             placeholder: "Cost in USD",
             onChange: (v) => f(y.month, h, v.target.value),
-            onBlur: () => f(y.month, h, wf(y[h]))
+            onBlur: () => f(y.month, h, Df(y[h]))
           }
         )
       }))
     ];
-  }, []), l = kf(t, n);
-  return /* @__PURE__ */ b(ge, { children: [
+  }, []), l = Ff(t, n);
+  return /* @__PURE__ */ b(Q, { children: [
     /* @__PURE__ */ d("div", { className: "reporting-costs__scroll", children: /* @__PURE__ */ d(
       bn,
       {
@@ -4931,11 +5136,11 @@ const kf = (e, t) => gn(e).some(
       }
     ) }),
     /* @__PURE__ */ b("div", { className: "reporting-costs__footer", children: [
-      u ? null : /* @__PURE__ */ d(me, { variant: "secondary", size: "xs", color: "error", className: "reporting-error", children: "Enter amounts as non-negative numbers, or leave them blank." }),
-      i === null ? null : /* @__PURE__ */ d(me, { variant: "secondary", size: "xs", color: "error", className: "reporting-error", children: i }),
-      l ? /* @__PURE__ */ d(De, { variant: "secondary", disabled: s, onClick: () => r(gn(t)), children: "Discard changes" }) : null,
+      u ? null : /* @__PURE__ */ d(we, { variant: "secondary", size: "xs", color: "error", className: "reporting-error", children: "Enter amounts as non-negative numbers, or leave them blank." }),
+      i === null ? null : /* @__PURE__ */ d(we, { variant: "secondary", size: "xs", color: "error", className: "reporting-error", children: i }),
+      l ? /* @__PURE__ */ d(tt, { variant: "secondary", disabled: s, onClick: () => r(gn(t)), children: "Discard changes" }) : null,
       /* @__PURE__ */ d(
-        De,
+        tt,
         {
           variant: "primary",
           disabled: a === null || s,
@@ -4948,11 +5153,11 @@ const kf = (e, t) => gn(e).some(
     ] })
   ] });
 }, xn = () => {
-  const e = ti();
-  return /* @__PURE__ */ d(De, { variant: "secondary", onClick: () => {
-    e(`../${x.COST_INPUT}`);
+  const e = si();
+  return /* @__PURE__ */ d(tt, { variant: "secondary", onClick: () => {
+    e(`../${W.COST_INPUT}`);
   }, children: "Set Monthly Cost" });
-}, $f = "var(--mdk-color-primary)", Tf = (e) => {
+}, Vf = "var(--mdk-color-primary)", Jf = (e) => {
   const t = [e.detail, e.subtitle].filter((n) => n !== void 0);
   return t.length === 0 ? void 0 : t.map((n) => /* @__PURE__ */ d("div", { children: n }, n));
 }, Ue = ({ tiles: e, columns: t, className: n }) => {
@@ -4969,8 +5174,8 @@ const kf = (e, t) => gn(e).some(
         ...s,
         value: o.value,
         ...o.tag === void 0 ? {} : { tag: o.tag },
-        ...o.accent === !0 ? { color: $f } : {},
-        detail: Tf(o)
+        ...o.accent === !0 ? { color: Vf } : {},
+        detail: Jf(o)
       },
       i
     ) : /* @__PURE__ */ d(
@@ -4978,12 +5183,12 @@ const kf = (e, t) => gn(e).some(
       {
         ...s,
         className: "reporting-tile--not-wired",
-        detail: /* @__PURE__ */ d(Rt, { source: o.missing, size: "inline" })
+        detail: /* @__PURE__ */ d(Mt, { source: o.missing, size: "inline" })
       },
       i
     );
   }) });
-}, Wn = 10, hs = ["USD", "BTC"], Hn = (e) => e === "USD" ? 2 : 8, Vn = (e, t) => t === null ? e : e.map((n) => n.needs === "costs" ? { ...n, missing: t } : n), H = (e, t, n) => {
+}, Wn = 10, _s = ["USD", "BTC"], Hn = (e) => e === "USD" ? 2 : 8, Vn = (e, t) => t === null ? e : e.map((n) => n.needs === "costs" ? { ...n, missing: t } : n), H = (e, t, n) => {
   for (const r of e) {
     if (r === "pool" && !t.pool)
       return t.errors.pool === null ? "pool" : "poolUnreachable";
@@ -4995,22 +5200,22 @@ const kf = (e, t) => gn(e).some(
     if (r === "split" && o && n.split === null) return "split";
   }
   return e.includes("costs") && n !== void 0 && n.summary !== null && n.summary.allInCostUsd === null ? n.buckets.some((r) => r.allInCostUsd !== null) ? "costsPartial" : "costs" : null;
-}, ee = (e, t, n, r) => {
+}, te = (e, t, n, r) => {
   const o = n.map(({ read: i, ...a }) => ({ ...a, values: e.buckets.map(i) })), s = {
-    labels: Lt(e),
+    labels: Bt(e),
     unit: t,
     series: o,
     empty: o.every((i) => i.values.every((a) => a === null || a === 0))
   };
   return r !== void 0 && (s.rightUnit = r), s;
-}, $t = (e, t, n = 1) => e === null || t === null || t === 0 ? null : e / t * n, Dr = (e) => e === null ? null : e / 1e3;
-function Nf(e) {
+}, It = (e, t, n = 1) => e === null || t === null || t === 0 ? null : e / t * n, Lr = (e) => e === null ? null : e / 1e3;
+function Kf(e) {
   const t = e.summary, n = (r, o, s, i = !1) => ({
     name: r,
     needs: "costs",
     accent: i,
-    value: le(o, $.USD_PER_MWH),
-    subtitle: `${Ye(s)} in the period`
+    value: le(o, A.USD_PER_MWH),
+    subtitle: `${Ge(s)} in the period`
   });
   return {
     tiles: [
@@ -5018,95 +5223,95 @@ function Nf(e) {
       n("Energy Cost", t?.energyCostUsdPerMWh ?? null, t?.energyCostUsd ?? null),
       n("Operations Cost", t?.operationsCostUsdPerMWh ?? null, t?.operationsCostUsd ?? null)
     ],
-    productionCost: ee(e, hi, [
-      { label: "BTC Price", color: E.price, read: (r) => Dr(r.priceUsd) },
+    productionCost: te(e, yi, [
+      { label: "BTC Price", color: z.price, read: (r) => Lr(r.priceUsd) },
       {
         label: "Production Cost",
-        color: E.productionCost,
-        read: (r) => Dr(r.productionCostUsdPerBtc)
+        color: z.productionCost,
+        read: (r) => Lr(r.productionCostUsdPerBtc)
       }
     ]),
-    allInCost: ee(e, $.USD_PER_MWH, [
-      { label: "All-in Cost", color: E.cost, read: (r) => r.allInCostUsdPerMWh }
+    allInCost: te(e, A.USD_PER_MWH, [
+      { label: "All-in Cost", color: z.cost, read: (r) => r.allInCostUsdPerMWh }
     ]),
     split: t === null || t.energyCostUsdPerMWh === null || t.operationsCostUsdPerMWh === null ? null : {
       slices: [
         {
           label: "Operations",
           value: t.operationsCostUsdPerMWh,
-          color: E.operationsCost
+          color: z.operationsCost
         },
-        { label: "Energy", value: t.energyCostUsdPerMWh, color: E.energyCost }
+        { label: "Energy", value: t.energyCostUsdPerMWh, color: z.energyCost }
       ]
     }
   };
 }
-const Af = (e) => e === "USD" ? $.USD_PER_MWH : $.BTC_PER_MWH, Qt = (e, t) => t === "USD" ? { revenue: e.revenueUsdPerMWh, cost: e.allInCostUsdPerMWh } : {
-  revenue: e.revenueSatsPerMWh === null ? null : e.revenueSatsPerMWh / It,
-  cost: $t(e.allInCostUsdPerMWh, e.priceUsd)
+const Gf = (e) => e === "USD" ? A.USD_PER_MWH : A.BTC_PER_MWH, en = (e, t) => t === "USD" ? { revenue: e.revenueUsdPerMWh, cost: e.allInCostUsdPerMWh } : {
+  revenue: e.revenueSatsPerMWh === null ? null : e.revenueSatsPerMWh / Ut,
+  cost: It(e.allInCostUsdPerMWh, e.priceUsd)
 };
-function If(e, t, n, r = null) {
-  const o = Af(t), s = e.summary, i = (c, l, f = !1) => ({
+function Yf(e, t, n, r = null) {
+  const o = Gf(t), s = e.summary, i = (c, l, f = !1) => ({
     name: c,
-    value: le(l ?? null, $.USD_PER_MWH),
+    value: le(l ?? null, A.USD_PER_MWH),
     ...f ? { needs: "costs" } : {}
   }), a = (c, l) => ({
     name: c,
-    value: le(l == null ? null : l / Wt, $.POWER_MW, 2)
+    value: le(l == null ? null : l / Ht, A.POWER_MW, 2)
   }), u = [
     {
       label: "Revenue",
-      color: E.revenue,
-      read: (c) => Qt(c, t).revenue
+      color: z.revenue,
+      read: (c) => en(c, t).revenue
     }
   ];
   return n && u.unshift({
     label: "All-In Cost",
-    color: E.cost,
-    read: (c) => Qt(c, t).cost
+    color: z.allInCost,
+    read: (c) => en(c, t).cost
   }), {
     revenueTiles: [
       {
-        name: "Bitcoin Revenue",
-        value: bt(s?.btc ?? null, "BTC"),
+        name: "Bitcoin revenue",
+        value: Pt(s?.btc ?? null, "BTC"),
         subtitle: "From pool payouts",
         ...r === null ? {} : { missing: r }
       }
     ],
-    revenue: ee(e, o, [
+    revenue: te(e, o, [
       {
         label: "Site Energy Revenue",
-        color: E.revenue,
-        read: (c) => Qt(c, t).revenue
+        color: z.energyRevenue,
+        read: (c) => en(c, t).revenue
       }
     ]),
-    revenueVsCost: ee(e, o, u),
-    power: ee(e, $.POWER_MW, [
+    revenueVsCost: te(e, o, u),
+    power: te(e, A.POWER_MW, [
       {
         label: "Power Consumption",
-        color: E.actual,
+        color: z.actual,
         type: "line",
-        read: (c) => $t(c.powerW, Wt)
+        read: (c) => It(c.powerW, Ht)
       },
       {
-        label: "Nominal Power Consumption",
-        color: E.nominal,
+        label: "Nominal Energy Consumption",
+        color: z.nominal,
         type: "line",
         dashed: !0,
-        read: (c) => $t(c.nominalPowerW, Wt)
+        read: (c) => It(c.nominalPowerW, Ht)
       }
     ]),
     costTiles: [
       a("Avg Power Consumption", s?.powerW),
       i("Avg Energy Cost", s?.energyCostUsdPerMWh, !0),
       i("Avg All-In Cost", s?.allInCostUsdPerMWh, !0),
-      a("Avg Nominal Power Consumption", s?.nominalPowerW),
+      a("Avg Nominal Energy Consumption", s?.nominalPowerW),
       i("Avg Operations Cost", s?.operationsCostUsdPerMWh, !0),
       i("Avg Energy Revenue", s?.revenueUsdPerMWh)
     ]
   };
 }
-const Rf = 1e18, Fr = (e) => e === null ? null : e / It, jr = (e, t) => t === "USD" ? {
+const qf = 1e18, Fr = (e) => e === null ? null : e / Ut, jr = (e, t) => t === "USD" ? {
   revenue: e.hashRevenueUsdPerPhsDay,
   cost: e.hashCostUsdPerPhsDay,
   network: e.networkHashpriceUsdPerPhsDay
@@ -5114,48 +5319,49 @@ const Rf = 1e18, Fr = (e) => e === null ? null : e / It, jr = (e, t) => t === "U
   revenue: Fr(e.hashRevenueSatsPerPhsDay),
   cost: Fr(e.hashCostSatsPerPhsDay),
   network: e.networkHashpriceBtcPerPhsDay
-}, Uf = (e) => e === "USD" ? $.USD_PER_PH_S_DAY : $.BTC_PER_PH_S_DAY;
-function Mf(e, t, n) {
-  const r = Uf(t), o = Hn(t), s = e.summary === null ? null : jr(e.summary, t), i = (c, l) => ({
+}, Xf = (e) => e === "USD" ? A.USD_PER_PH_S_DAY : A.BTC_PER_PH_S_DAY;
+function Qf(e, t, n) {
+  const r = Xf(t), o = Hn(t), s = e.summary === null ? null : jr(e.summary, t), i = (c, l) => ({
     name: c,
     value: le(l ?? null, r, o)
   }), a = (c) => (l) => jr(l, t)[c], u = [
-    { label: "Hash Revenue", color: E.revenue, read: a("revenue") },
-    { label: "Network Hashprice", color: E.network, read: a("network") }
+    { label: "Hash Revenue", color: z.hashRevenue, read: a("revenue") },
+    { label: "Network Hashprice", color: z.networkHashprice, read: a("network") }
   ];
-  return n && u.unshift({ label: "Hash Cost", color: E.cost, read: a("cost") }), {
+  return n && u.unshift({ label: "Hash Cost", color: z.hashCost, read: a("cost") }), {
     revenueTiles: [
       i("Avg Hash Revenue", s?.revenue),
       i("Avg Network Hashprice", s?.network)
     ],
     costTiles: [
-      { ...i("Avg Hash Cost", s?.cost), needs: "costs" },
+      // The tab's headline figure, in MDK's primary colour, as in the design.
+      { ...i("Avg Hash Cost", s?.cost), needs: "costs", accent: !0 },
       i("Avg Hash Revenue", s?.revenue),
       i("Avg Network Hashprice", s?.network)
     ],
-    siteRevenue: ee(e, r, [
-      { label: "Site Hash Revenue", color: E.hashRevenue, read: a("revenue") }
+    siteRevenue: te(e, r, [
+      { label: "Site Hash Revenue", color: z.hashRevenue, read: a("revenue") }
     ]),
-    networkHashrate: ee(e, $.HASHRATE_EH_S, [
+    networkHashrate: te(e, A.HASHRATE_EH_S, [
       {
         label: "Network Hashrate",
-        color: E.price,
+        color: z.price,
         type: "line",
-        read: (c) => c.networkHashrateHs === null ? null : c.networkHashrateHs / Rf
+        read: (c) => c.networkHashrateHs === null ? null : c.networkHashrateHs / qf
       }
     ]),
-    networkHashprice: ee(e, r, [
-      { label: "Network Hashprice", color: E.hashprice, read: a("network") }
+    networkHashprice: te(e, r, [
+      { label: "Network Hashprice", color: z.hashprice, read: a("network") }
     ]),
-    costRevenueNetwork: ee(e, r, u)
+    costRevenueNetwork: te(e, r, u)
   };
 }
-const ps = [
-  { value: "BTC", label: Gn.BTC },
-  { value: "sats", label: Gn.sats },
+const bs = [
+  { value: "BTC", label: qn.BTC },
+  { value: "sats", label: qn.sats },
   { value: "receipt", label: "USD at Receipt" },
   { value: "report", label: "USD at Report" }
-], Zf = (e) => ps.some((t) => t.value === e), Df = (e) => Zf(e) && !eo(e), ht = (e, t, n, r, o, s, i) => ({
+], eh = (e) => bs.some((t) => t.value === e), th = (e) => eh(e) && !no(e), yt = (e, t, n, r, o, s, i) => ({
   name: e,
   caption: t,
   ...i === null ? {} : { missing: i },
@@ -5163,409 +5369,432 @@ const ps = [
   tag: "Net",
   subtitle: r === null ? "Gross: pool fee not reported" : `Gross ${le(r, o, s)}`
 });
-function Ff(e, t, n) {
+function nh(e, t, n) {
   const r = e.summary, o = H(["pool"], t), s = H(["pool", "market"], t), i = r?.btc ?? null, a = i === null || e.latestPriceUsd === null ? null : i * e.latestPriceUsd, u = (h, g) => h == null ? le(null, "") : g(h), c = [
     {
       name: "Total Bitcoin",
-      value: bt(i, n),
+      value: Pt(i, n),
       accent: !0,
       // The same amount in the other unit, as the design shows it.
-      ...i === null ? {} : { detail: bt(i, n === "BTC" ? "sats" : "BTC") },
+      ...i === null ? {} : { detail: Pt(i, n === "BTC" ? "sats" : "BTC") },
       subtitle: "From pool payouts",
       ...o === null ? {} : { missing: o }
     },
     {
       name: "Revenue at Receipt Price",
-      value: Ye(r?.revenueUsd ?? null),
-      subtitle: `Effective ${Ye($t(r?.revenueUsd ?? null, i))}/BTC`,
+      value: Ge(r?.revenueUsd ?? null),
+      subtitle: `Effective ${Ge(It(r?.revenueUsd ?? null, i))}/BTC`,
       ...s === null ? {} : { missing: s }
     },
     {
       name: "Revenue at Report Price",
-      value: Ye(a),
-      subtitle: `Current ${Ye(e.latestPriceUsd)}/BTC`,
+      value: Ge(a),
+      subtitle: `Current ${Ge(e.latestPriceUsd)}/BTC`,
       ...s === null ? {} : { missing: s }
     }
   ], l = [
-    ht(
+    yt(
       "Avg Mining Revenue per MWh",
       "At Prod. Date Price",
       r?.revenueUsdPerMWh ?? null,
       r?.grossRevenueUsdPerMWh ?? null,
-      $.USD_PER_MWH,
+      A.USD_PER_MWH,
       2,
       s
     ),
-    ht(
+    yt(
       "Avg Hash Revenue",
       "At Prod. Date Price",
       r?.hashRevenueUsdPerPhsDay ?? null,
       r?.grossHashRevenueUsdPerPhsDay ?? null,
-      $.USD_PER_PH_S_DAY,
+      A.USD_PER_PH_S_DAY,
       2,
       s
     ),
-    ht(
+    yt(
       "Avg Mining Revenue per MWh",
       "In Bitcoin Terms",
       r?.revenueSatsPerMWh ?? null,
       r?.grossRevenueSatsPerMWh ?? null,
-      $.SATS_PER_MWH,
+      A.SATS_PER_MWH,
       0,
       o
     ),
-    ht(
+    yt(
       "Avg Hash Revenue",
       "In Bitcoin Terms",
       r?.hashRevenueSatsPerPhsDay ?? null,
       r?.grossHashRevenueSatsPerPhsDay ?? null,
-      $.SATS_PER_PH_S_DAY,
+      A.SATS_PER_PH_S_DAY,
       0,
       o
     ),
     {
       name: "Avg Power Consumption",
-      value: u(r?.powerW, (h) => _t(tt(h, At)))
+      value: u(r?.powerW, (h) => nt(De(h, ct)))
     },
     {
       name: "Avg Hashrate",
-      value: u(r?.hashrateThs, (h) => _t(tt(h, _n)))
+      value: u(r?.hashrateThs, (h) => nt(De(h, _n)))
     },
-    { name: "Mining Uptime", value: le(r?.uptimePercent ?? null, $.PERCENT, 1) },
+    { name: "Mining Uptime", value: le(r?.uptimePercent ?? null, A.PERCENT, 1) },
     {
       name: "Hashrate Capacity Factor",
-      value: le(r?.capacityFactorPercent ?? null, $.PERCENT, 1)
+      value: le(r?.capacityFactorPercent ?? null, A.PERCENT, 1)
     }
   ], f = r === null || r.subsidyBtc === null || r.feesBtc === null ? null : {
     unit: n,
     slices: [
-      { label: "Subsidy", value: r.subsidyBtc, color: E.subsidy },
-      { label: "Fees", value: r.feesBtc, color: E.fees }
+      { label: "Subsidy", value: r.subsidyBtc, color: z.subsidy },
+      { label: "Fees", value: r.feesBtc, color: z.fees }
     ]
   };
   return { totals: c, metrics: l, split: f, empty: r === null || r.payouts === 0 };
 }
-const jf = {
-  BTC: { unit: mt.BTC_LABEL, read: (e) => e.btc },
-  sats: { unit: $.SATS, read: (e) => e.btc * It },
-  receipt: { unit: mt.USD_LABEL, read: (e) => e.revenueUsd },
+const rh = {
+  BTC: { unit: bt.BTC_LABEL, read: (e) => e.btc },
+  sats: { unit: A.SATS, read: (e) => e.btc * Ut },
+  receipt: { unit: bt.USD_LABEL, read: (e) => e.revenueUsd },
   report: {
-    unit: mt.USD_LABEL,
+    unit: bt.USD_LABEL,
     read: (e, t) => t === null ? null : e.btc * t
   }
-}, Lf = (e) => e.split === null || e.split.slices.every((t) => t.value === 0);
-function Bf(e, t, n) {
-  const { unit: r, read: o } = jf[t];
-  return ee(e, r, [
-    { label: n, color: E.revenue, read: (s) => o(s, e.latestPriceUsd) }
+}, oh = (e) => e.split === null || e.split.slices.every((t) => t.value === 0);
+function sh(e, t, n) {
+  const { unit: r, read: o } = rh[t];
+  return te(e, r, [
+    { label: n, color: z.revenue, read: (s) => o(s, e.latestPriceUsd) }
   ]);
 }
-const xf = (e, t = "BTC") => {
-  const n = (r) => r === null || t === "BTC" ? r : r * It;
-  return ee(
+const ih = (e, t = "BTC") => {
+  const n = (r) => r === null || t === "BTC" ? r : r * Ut;
+  return te(
     e,
-    t === "BTC" ? mt.BTC_LABEL : $.SATS,
+    t === "BTC" ? bt.BTC_LABEL : A.SATS,
     [
       {
         label: "Subsidy",
-        color: E.subsidy,
+        color: z.subsidy,
         stack: "split",
         read: (r) => n(r.subsidyBtc)
       },
-      { label: "Fees", color: E.fees, stack: "split", read: (r) => n(r.feesBtc) },
+      { label: "Fees", color: z.fees, stack: "split", read: (r) => n(r.feesBtc) },
       {
         label: "Fee %",
-        color: E.feePercent,
+        color: z.feePercent,
         type: "line",
         axis: "right",
         read: (r) => r.feePercent
       }
     ],
-    $.PERCENT
+    A.PERCENT
   );
-}, Wf = (e) => ee(e, $.SATS_PER_VBYTE, [
-  { label: "Average Fee Rate", color: E.feeRate, read: (t) => t.networkFeeRateSatsVb }
-]), st = (e) => {
-  const { apiUrl: t } = ye();
+}, ah = (e) => te(e, A.SATS_PER_VBYTE, [
+  { label: "Average Fee Rate", color: z.feeRate, read: (t) => t.networkFeeRateSatsVb }
+]), lt = (e) => {
+  const { apiUrl: t } = ge();
   return He(
-    `${t(Te.FINANCIALS)}?${Sn(e)}`,
-    af,
+    `${t(Ne.FINANCIALS)}?${Sn(e)}`,
+    kf,
     {
       keepPrevious: !0
     }
   );
-}, Hf = (e, t, n) => {
-  const { site: r, sources: o } = re();
-  return q(
-    st(e),
-    X(
+}, ch = (e, t, n) => {
+  const { site: r, sources: o } = oe();
+  return J(
+    lt(e),
+    ee(
       (s) => ({
-        ...Ff(s, o, t),
-        chart: Bf(s, n, r.name)
+        ...nh(s, o, t),
+        chart: sh(s, n, r.name)
       }),
       [o, t, n, r.name]
     )
   );
-}, Vf = (e, t) => q(
-  st(e),
-  X(
+}, uh = (e, t) => J(
+  lt(e),
+  ee(
     (n) => ({
-      chart: xf(n, t),
-      feeRate: Wf(n),
+      chart: ih(n, t),
+      feeRate: ah(n),
       report: n
     }),
     [t]
   )
-), Jf = (e) => q(
-  st(e),
-  X((t) => ({ ...Nf(t), report: t }), [])
-), Kf = (e, t, n) => q(
-  st(e),
-  X(
-    (r) => ({ ...Mf(r, t, n), report: r }),
+), lh = (e) => J(
+  lt(e),
+  ee((t) => ({ ...Kf(t), report: t }), [])
+), dh = (e, t, n) => J(
+  lt(e),
+  ee(
+    (r) => ({ ...Qf(r, t, n), report: r }),
     [t, n]
   )
-), Yf = (e, t, n) => {
-  const { sources: r } = re();
-  return q(
-    st(e),
-    X(
+), fh = (e, t, n) => {
+  const { sources: r } = oe();
+  return J(
+    lt(e),
+    ee(
       (o) => ({
-        ...If(o, t, n, H(["pool"], r)),
+        ...Yf(o, t, n, H(["pool"], r)),
         report: o
       }),
       [t, n, r]
     )
   );
-}, Gf = (e) => e.productionCost.empty, qf = (e) => e.allInCost.empty, Xf = (e) => e.split === null || e.split.slices.every((t) => t.value === 0), Qf = () => {
-  const { site: e, sources: t } = re(), n = Pe(Oe(), e.timezone, { preset: "12m" }), r = Jf(n.query), o = r.status === "ready" ? r.data : void 0, s = H(["costs"], t, o?.report), i = s === "costsPartial" ? null : s;
+}, hh = 0.46, ph = (e) => e.productionCost.empty, mh = (e) => e.allInCost.empty, gh = (e) => e.split === null || e.split.slices.every((t) => t.value === 0), vh = () => {
+  const { site: e, sources: t } = oe(), n = Ee(Ce(), e.timezone, { preset: "12m" }), r = lh(n.query), o = r.status === "ready" ? r.data : void 0, s = H(["costs"], t, o?.report), i = s === "costsPartial" ? null : s;
   return /* @__PURE__ */ b(
-    _e,
+    ve,
     {
       title: "Cost Summary",
       headerAction: /* @__PURE__ */ d(xn, {}),
-      actions: /* @__PURE__ */ d(Ee, { state: n, timezone: e.timezone }),
+      actions: /* @__PURE__ */ d(Oe, { state: n, timezone: e.timezone }),
       children: [
         /* @__PURE__ */ d(
-          N,
+          T,
           {
             title: "Production Cost / Price",
-            state: D(r, Gf, i),
-            children: o === void 0 ? null : /* @__PURE__ */ d(Z, { showDataLabels: !0, ...o.productionCost })
+            state: D(r, ph, i),
+            children: o === void 0 ? null : /* @__PURE__ */ d(
+              L,
+              {
+                height: 400,
+                showDataLabels: !0,
+                categoryPercentage: hh,
+                ...o.productionCost
+              }
+            )
           }
         ),
         /* @__PURE__ */ b("div", { className: "reporting-costs-row", children: [
           /* @__PURE__ */ d(
-            N,
+            T,
             {
               title: "Operations / Energy Cost",
-              state: D(r, Xf, s),
+              state: D(r, gh, s),
               notWiredSize: "short",
               children: o?.split == null ? null : /* @__PURE__ */ d(
                 wn,
                 {
                   data: o.split.slices,
-                  unit: $.USD_PER_MWH,
+                  unit: A.USD_PER_MWH,
                   height: 200,
                   borderWidth: 6,
                   minSliceAngle: Wn,
                   legendPosition: "bottom",
-                  formatValue: Vr
+                  formatValue: Jr
                 }
               )
             }
           ),
           o === void 0 ? /* @__PURE__ */ d("div", {}) : /* @__PURE__ */ d(Ue, { columns: 1, tiles: Vn(o.tiles, s) }),
-          /* @__PURE__ */ d(N, { title: "Avg All-in Cost", state: D(r, qf, i), children: o === void 0 ? null : /* @__PURE__ */ d(Z, { height: 220, ...o.allInCost }) })
+          /* @__PURE__ */ d(T, { title: "Avg All-in Cost", state: D(r, mh, i), children: o === void 0 ? null : /* @__PURE__ */ d(L, { ...o.allInCost }) })
         ] })
       ]
     }
   );
-}, eh = [
+}, yh = [
   { value: "revenue", label: "Energy Revenue" },
   { value: "cost", label: "Energy Cost" }
-], en = (e) => (t) => e(t).empty, th = () => {
-  const { site: e, sources: t } = re(), n = Pe(Oe(), e.timezone, { preset: "12m" }), [r, o] = L("revenue"), [s, i] = L("USD"), a = H(["costs"], t), u = Yf(n.query, s, a === null), c = u.status === "ready" ? u.data : void 0, l = H(["pool", "market"], t), f = H(["costs"], t, c?.report), h = Hn(s), g = (v) => Q(v, h), m = /* @__PURE__ */ d(Fe, { options: hs, value: s, onChange: i }), y = /* @__PURE__ */ d(
-    N,
+], _h = 0.5, bh = 0, tn = (e) => (t) => e(t).empty, wh = () => {
+  const { site: e, sources: t } = oe(), n = Ee(Ce(), e.timezone, { preset: "12m" }), [r, o] = j("revenue"), [s, i] = j("USD"), a = H(["costs"], t), u = fh(n.query, s, a === null), c = u.status === "ready" ? u.data : void 0, l = H(["pool", "market"], t), f = H(["costs"], t, c?.report), h = Hn(s), g = (N) => B(N, h), m = s === "USD" ? bh : h, y = (N) => B(N, m), v = /* @__PURE__ */ d(Le, { options: _s, value: s, onChange: i }), w = /* @__PURE__ */ d(
+    T,
     {
       title: "Power",
       state: D(
         u,
-        en((v) => v.power)
+        tn((N) => N.power)
       ),
-      children: c === void 0 ? null : /* @__PURE__ */ d(Z, { ...c.power })
+      children: c === void 0 ? null : /* @__PURE__ */ d(L, { ...c.power })
     }
   );
   return /* @__PURE__ */ b(
-    _e,
+    ve,
     {
       title: "Energy Balance",
       headerAction: /* @__PURE__ */ d(xn, {}),
-      actions: /* @__PURE__ */ d(Ee, { state: n, timezone: e.timezone }),
+      actions: /* @__PURE__ */ d(Oe, { state: n, timezone: e.timezone }),
       children: [
         /* @__PURE__ */ d(
-          Fe,
+          Le,
           {
             fullWidth: !0,
-            options: eh,
+            options: yh,
             value: r,
             onChange: o,
-            itemAriaLabel: (v) => `Show ${v}`
+            itemAriaLabel: (N) => `Show ${N}`
           }
         ),
-        r === "revenue" ? /* @__PURE__ */ b(ge, { children: [
-          c === void 0 ? null : /* @__PURE__ */ d(Ue, { tiles: c.revenueTiles }),
+        r === "revenue" ? /* @__PURE__ */ b(Q, { children: [
           /* @__PURE__ */ d(
-            N,
+            T,
             {
               title: "Site Energy Revenue",
               state: D(
                 u,
-                en((v) => v.revenue),
+                tn((N) => N.revenue),
                 l
               ),
-              headerAction: m,
-              children: c === void 0 ? null : /* @__PURE__ */ d(Z, { showDataLabels: !0, formatValue: g, ...c.revenue })
+              headerAction: v,
+              children: c === void 0 ? null : /* @__PURE__ */ d(L, { showDataLabels: !0, formatValue: g, ...c.revenue })
             }
           ),
-          y
-        ] }) : /* @__PURE__ */ b(ge, { children: [
+          c === void 0 ? null : /* @__PURE__ */ d(Ue, { columns: 1, tiles: c.revenueTiles }),
+          w
+        ] }) : /* @__PURE__ */ b(Q, { children: [
           c === void 0 ? null : /* @__PURE__ */ d(Ue, { columns: 3, tiles: Vn(c.costTiles, f) }),
           /* @__PURE__ */ d(
-            N,
+            T,
             {
               title: "Site Revenue vs Cost",
               state: D(
                 u,
-                en((v) => v.revenueVsCost),
+                tn((N) => N.revenueVsCost),
                 l
               ),
-              headerAction: m,
-              children: c === void 0 ? null : /* @__PURE__ */ d(Z, { showDataLabels: !0, formatValue: g, ...c.revenueVsCost })
+              headerAction: v,
+              children: c === void 0 ? null : /* @__PURE__ */ d(
+                L,
+                {
+                  showDataLabels: !0,
+                  categoryPercentage: _h,
+                  formatValue: y,
+                  ...c.revenueVsCost
+                }
+              )
             }
           ),
-          f === null ? null : /* @__PURE__ */ d(Rt, { source: f, size: "inline" }),
-          y
+          f === null ? null : /* @__PURE__ */ d(Mt, { source: f, size: "inline" }),
+          w
         ] })
       ]
     }
   );
-}, nh = [
+}, Sh = [
   { value: "revenue", label: "Hash Revenue" },
   { value: "cost", label: "Hash Cost" }
-], pt = (e) => (t) => e(t).empty, rh = () => {
-  const { site: e, sources: t } = re(), n = Pe(Oe(), e.timezone, { preset: "12m" }), [r, o] = L("revenue"), [s, i] = L("USD"), a = H(["costs"], t), u = Kf(n.query, s, a === null), c = u.status === "ready" ? u.data : void 0, l = H(["pool", "market"], t), f = H(["market"], t), h = H(["costs"], t, c?.report), g = Hn(s), m = (v) => Q(v, g), y = /* @__PURE__ */ d(Fe, { options: hs, value: s, onChange: i });
+], kh = 0.65, _t = (e) => (t) => e(t).empty, Ph = () => {
+  const { site: e, sources: t } = oe(), n = Ee(Ce(), e.timezone, { preset: "12m" }), [r, o] = j("revenue"), [s, i] = j("USD"), a = H(["costs"], t), u = dh(n.query, s, a === null), c = u.status === "ready" ? u.data : void 0, l = H(["pool", "market"], t), f = H(["market"], t), h = H(["costs"], t, c?.report), g = Hn(s), m = (v) => B(v, g), y = /* @__PURE__ */ d(Le, { options: _s, value: s, onChange: i });
   return /* @__PURE__ */ b(
-    _e,
+    ve,
     {
       title: "Hash Balance",
       headerAction: /* @__PURE__ */ d(xn, {}),
-      actions: /* @__PURE__ */ d(Ee, { state: n, timezone: e.timezone }),
+      actions: /* @__PURE__ */ d(Oe, { state: n, timezone: e.timezone }),
       children: [
         /* @__PURE__ */ d(
-          Fe,
+          Le,
           {
             fullWidth: !0,
-            options: nh,
+            options: Sh,
             value: r,
             onChange: o,
             itemAriaLabel: (v) => `Show ${v}`
           }
         ),
-        r === "revenue" ? /* @__PURE__ */ b(ge, { children: [
+        r === "revenue" ? /* @__PURE__ */ b(Q, { children: [
           /* @__PURE__ */ d(
-            N,
+            T,
             {
               title: "Site Hash Revenue",
               state: D(
                 u,
-                pt((v) => v.siteRevenue),
+                _t((v) => v.siteRevenue),
                 l
               ),
               headerAction: y,
-              children: c === void 0 ? null : /* @__PURE__ */ d(Z, { showDataLabels: !0, formatValue: m, ...c.siteRevenue })
+              children: c === void 0 ? null : /* @__PURE__ */ d(L, { showDataLabels: !0, formatValue: m, ...c.siteRevenue })
             }
           ),
           /* @__PURE__ */ b("div", { className: "reporting-hash-grid", children: [
             c === void 0 ? /* @__PURE__ */ d("div", {}) : /* @__PURE__ */ d(Ue, { columns: 2, tiles: c.revenueTiles, className: "reporting-hash-grid__tiles" }),
             /* @__PURE__ */ d(
-              N,
+              T,
               {
                 title: "Network Hashrate",
                 className: "reporting-hash-grid__hashrate",
                 state: D(
                   u,
-                  pt((v) => v.networkHashrate),
+                  _t((v) => v.networkHashrate),
                   f
                 ),
-                children: c === void 0 ? null : /* @__PURE__ */ d(Z, { height: 200, ...c.networkHashrate })
+                children: c === void 0 ? null : /* @__PURE__ */ d(L, { height: 200, ...c.networkHashrate })
               }
             ),
             /* @__PURE__ */ d(
-              N,
+              T,
               {
                 title: "Bitcoin Network Hashprice",
                 className: "reporting-hash-grid__hashprice",
                 state: D(
                   u,
-                  pt((v) => v.networkHashprice),
+                  _t((v) => v.networkHashprice),
                   f
                 ),
-                children: c === void 0 ? null : /* @__PURE__ */ d(Z, { height: 340, formatValue: m, ...c.networkHashprice })
+                children: c === void 0 ? null : /* @__PURE__ */ d(L, { height: 340, formatValue: m, ...c.networkHashprice })
               }
             )
           ] })
-        ] }) : /* @__PURE__ */ b(ge, { children: [
-          c === void 0 ? null : /* @__PURE__ */ d(Ue, { tiles: Vn(c.costTiles, h) }),
+        ] }) : /* @__PURE__ */ b(Q, { children: [
+          c === void 0 ? null : /* @__PURE__ */ d(Ue, { columns: 3, tiles: Vn(c.costTiles, h) }),
           /* @__PURE__ */ d(
-            N,
+            T,
             {
               title: "Cost / Revenue / Network Hashprice",
               state: D(
                 u,
-                pt((v) => v.costRevenueNetwork),
+                _t((v) => v.costRevenueNetwork),
                 l
               ),
               headerAction: y,
-              children: c === void 0 ? null : /* @__PURE__ */ d(Z, { formatValue: m, ...c.costRevenueNetwork })
+              children: c === void 0 ? null : /* @__PURE__ */ d(
+                L,
+                {
+                  categoryPercentage: kh,
+                  formatValue: m,
+                  ...c.costRevenueNetwork
+                }
+              )
             }
           ),
-          h === null ? null : /* @__PURE__ */ d(Rt, { source: h, size: "inline" })
+          h === null ? null : /* @__PURE__ */ d(Mt, { source: h, size: "inline" })
         ] })
       ]
     }
   );
-}, oh = (e) => e.chart.empty, sh = () => {
-  const { site: e, sources: t } = re(), n = Pe(Oe(), e.timezone, { preset: "12m" }), [r, o] = L("BTC"), [s, i] = L(null), a = s ?? r, u = (m) => {
+}, Eh = (e) => e.chart.empty, zh = () => {
+  const { site: e, sources: t } = oe(), n = Ee(Ce(), e.timezone, { preset: "12m" }), [r, o] = j("BTC"), [s, i] = j(null), a = s ?? r, u = (m) => {
     o(m), i(null);
   }, c = (m) => {
-    eo(m) ? u(m) : Df(m) && i(m);
-  }, l = Hf(n.query, r, a), f = l.status === "ready" ? l.data : void 0, h = H(["pool"], t), g = h ?? (f !== void 0 && !f.empty && f.split === null ? "split" : null);
+    no(m) ? u(m) : th(m) && i(m);
+  }, l = ch(n.query, r, a), f = l.status === "ready" ? l.data : void 0, h = H(["pool"], t), g = h ?? (f !== void 0 && !f.empty && f.split === null ? "split" : null);
   return /* @__PURE__ */ b(
-    _e,
+    ve,
     {
       title: "Revenue Summary",
-      actions: /* @__PURE__ */ d(Ee, { state: n, timezone: e.timezone, children: /* @__PURE__ */ d(to, { label: "Bitcoin Unit", value: r, onChange: u }) }),
+      actions: /* @__PURE__ */ d(Oe, { state: n, timezone: e.timezone, children: /* @__PURE__ */ d(ro, { label: "Bitcoin Unit", value: r, onChange: u }) }),
       children: [
         f === void 0 ? null : /* @__PURE__ */ d(Ue, { columns: 3, tiles: f.totals }),
         /* @__PURE__ */ d(
-          N,
+          T,
           {
             title: "Mining Revenue",
-            state: D(l, oh, h),
+            state: D(l, Eh, h),
             headerAction: /* @__PURE__ */ d(
-              Fe,
+              Le,
               {
-                options: ps,
+                options: bs,
                 value: a,
                 onChange: c
               }
             ),
-            children: f === void 0 ? null : /* @__PURE__ */ d(Z, { showDataLabels: !0, formatValue: ih(a), ...f.chart })
+            children: f === void 0 ? null : /* @__PURE__ */ d(L, { showDataLabels: !0, formatValue: Oh(a), ...f.chart })
           }
         ),
         /* @__PURE__ */ b("div", { className: "reporting-split", children: [
-          /* @__PURE__ */ d(N, { title: "Subsidy / Fees", state: D(l, Lf, g), children: f?.split == null ? null : (
+          /* @__PURE__ */ d(T, { title: "Subsidy / Fees", state: D(l, oh, g), children: f?.split == null ? null : (
             // Fees can be 0.5% of revenue: drawn at a minimum angle, with a
             // 1px gap rather than the devkit's 4px, as the border is drawn over each slice.
             /* @__PURE__ */ d(
@@ -5575,7 +5804,7 @@ const xf = (e, t = "BTC") => {
                 borderWidth: 1,
                 minSliceAngle: Wn,
                 legendPosition: "bottom",
-                formatValue: (m) => bt(m, f.split?.unit ?? r)
+                formatValue: (m) => Pt(m, f.split?.unit ?? r)
               }
             )
           ) }),
@@ -5584,154 +5813,170 @@ const xf = (e, t = "BTC") => {
       ]
     }
   );
-}, ih = (e) => (t) => Q(t, e === Hs.BTC ? 2 : 0), ah = (e) => Q(e, 2), ch = (e) => e.chart.empty, uh = (e) => e.feeRate.empty, lh = () => {
-  const { site: e, sources: t } = re(), n = Pe(Oe(), e.timezone, { preset: "12m" }), [r, o] = L("BTC"), s = Vf(n.query, r), i = s.status === "ready" ? s.data : void 0, a = H(["pool", "poolSplit"], t, i?.report);
+}, Oh = (e) => (t) => B(t, e === Ys.BTC ? 2 : 0), Ch = (e) => B(e, 2), $h = (e) => e.chart.empty, Nh = (e) => e.feeRate.empty, Th = () => {
+  const { site: e, sources: t } = oe(), n = Ee(Ce(), e.timezone, { preset: "12m" }), [r, o] = j("BTC"), s = uh(n.query, r), i = s.status === "ready" ? s.data : void 0, a = H(["pool", "poolSplit"], t, i?.report);
   return /* @__PURE__ */ b(
-    _e,
+    ve,
     {
       title: "Subsidy / Fee",
-      actions: /* @__PURE__ */ d(Ee, { state: n, timezone: e.timezone, children: /* @__PURE__ */ d(to, { label: "Bitcoin Unit", value: r, onChange: o }) }),
+      actions: /* @__PURE__ */ d(Oe, { state: n, timezone: e.timezone, children: /* @__PURE__ */ d(ro, { label: "Bitcoin Unit", value: r, onChange: o }) }),
       children: [
-        /* @__PURE__ */ d(N, { title: "Subsidy / Fees", state: D(s, ch, a), children: i === void 0 ? null : /* @__PURE__ */ d(Z, { stacked: !0, ...i.chart }) }),
+        /* @__PURE__ */ d(T, { title: "Subsidy / Fees", state: D(s, $h, a), children: i === void 0 ? null : /* @__PURE__ */ d(L, { stacked: !0, ...i.chart }) }),
         /* @__PURE__ */ d(
-          N,
+          T,
           {
             title: "Average Fees in sats/vB",
-            state: D(s, uh, H(["market"], t)),
-            children: i === void 0 ? null : /* @__PURE__ */ d(Z, { showDataLabels: !0, formatValue: ah, ...i.feeRate })
+            state: D(s, Nh, H(["market"], t)),
+            children: i === void 0 ? null : /* @__PURE__ */ d(L, { showDataLabels: !0, formatValue: Ch, ...i.feeRate })
           }
         )
       ]
     }
   );
-}, dh = (e, t, n, r = G) => q(
+}, Ih = (e, t, n, r = X) => J(
   Ve(e),
-  X(
-    (o) => ({ chart: df(o, t, n, r) }),
+  ee(
+    (o) => ({ chart: Cf(o, t, n, r) }),
     [t, n, r]
   )
-), fh = (e, t, n = G) => q(
+), Ah = (e, t, n = X) => J(
   Ve(e),
-  X(
+  ee(
     (r) => {
       const o = r.models.find((i) => i.id === n)?.displayName, s = o === void 0 ? `Site ${t.label}` : `${o} ${t.label}`;
       return {
-        chart: yt(r, t, { model: n, title: s }),
-        summary: ff(r, t, n)
+        // "Actual …" beside "Nominal …" in the legend, as in the design.
+        chart: kt(r, t, {
+          model: n,
+          title: s,
+          actualLabel: t.nominalLine ? `Actual ${s}` : s
+        }),
+        summary: $f(r, t, n)
       };
     },
     [t, n]
   )
-), hh = (e) => q(
+), Rh = (e) => J(
   Ve(e),
-  X((t) => ({ models: t.models, units: t.units }), [])
-), Lr = ({
+  ee((t) => ({ models: t.models, units: t.units }), [])
+), Br = ({
   label: e,
   value: t,
   onChange: n,
   options: r
-}) => /* @__PURE__ */ d(Ks, { label: e, children: /* @__PURE__ */ b(Gr, { value: t, onValueChange: n, children: [
-  /* @__PURE__ */ d(qr, { className: "reporting-filter", children: /* @__PURE__ */ d(Xr, {}) }),
-  /* @__PURE__ */ b(Qr, { children: [
-    /* @__PURE__ */ d(tn, { value: G, children: "All" }),
-    r.map((o) => /* @__PURE__ */ d(tn, { value: o.value, children: o.label }, o.value))
+}) => /* @__PURE__ */ d(Qs, { label: e, children: /* @__PURE__ */ b(Xr, { value: t, onValueChange: n, children: [
+  /* @__PURE__ */ d(Qr, { className: "reporting-filter", children: /* @__PURE__ */ d(eo, {}) }),
+  /* @__PURE__ */ b(to, { children: [
+    /* @__PURE__ */ d(nn, { value: X, children: "All" }),
+    r.map((o) => /* @__PURE__ */ d(nn, { value: o.value, children: o.label }, o.value))
   ] })
-] }) }), ms = (e) => e.chart.empty, Jn = ({
+] }) }), ws = (e) => e.chart.empty, Jn = ({
   title: e,
   metric: t,
   titleExtra: n,
   siteViewExtra: r,
-  extraTabs: o = []
+  extraTabs: o = [],
+  showAverage: s = !0
 }) => {
-  const s = re().site.timezone, i = Oe(), a = Pe(i, s, { preset: "30d" }), [u, c] = i, l = u.get("view") ?? "site", f = X(
-    (j) => c(
-      (M) => {
-        const z = new URLSearchParams(M);
-        return z.set("view", j), z;
+  const i = oe().site.timezone, a = Ce(), u = Ee(a, i, { preset: "30d" }), [c, l] = a, f = c.get("view") ?? "site", h = ee(
+    (k) => l(
+      (C) => {
+        const G = new URLSearchParams(C);
+        return G.set("view", k), G;
       },
       { replace: !0 }
     ),
-    [c]
-  ), [h, g] = L(G), [m, y] = L(G), v = hh(a.query), S = v.status === "ready" ? v.data.models : [], W = v.status === "ready" ? v.data.units : [], fe = o.find((j) => j.id === l);
-  return /* @__PURE__ */ d(_e, { title: e, children: /* @__PURE__ */ b(Vs, { value: l, onValueChange: f, children: [
-    /* @__PURE__ */ b(Js, { children: [
-      /* @__PURE__ */ d(it, { value: "site", children: "Site View" }),
-      /* @__PURE__ */ d(it, { value: "type", children: "Miner Type View" }),
-      /* @__PURE__ */ d(it, { value: "unit", children: "Mining Unit View" }),
-      o.map((j) => /* @__PURE__ */ d(it, { value: j.id, children: j.label }, j.id))
+    [l]
+  ), [g, m] = j(X), [y, v] = j(X), w = Rh(u.query), N = w.status === "ready" ? w.data.models : [], Te = w.status === "ready" ? w.data.units : [], fe = o.find((k) => k.id === f);
+  return /* @__PURE__ */ d(ve, { title: e, children: /* @__PURE__ */ b(qs, { value: f, onValueChange: h, children: [
+    /* @__PURE__ */ b(Xs, { children: [
+      /* @__PURE__ */ d(dt, { value: "site", children: "Site View" }),
+      /* @__PURE__ */ d(dt, { value: "type", children: "Miner Type View" }),
+      /* @__PURE__ */ d(dt, { value: "unit", children: "Mining Unit View" }),
+      o.map((k) => /* @__PURE__ */ d(dt, { value: k.id, children: k.label }, k.id))
     ] }),
-    /* @__PURE__ */ d(oo, { children: /* @__PURE__ */ b(
-      Ee,
+    /* @__PURE__ */ d(ao, { children: /* @__PURE__ */ b(
+      Oe,
       {
-        state: a,
-        timezone: s,
-        showGranularity: l !== "type" && l !== "unit",
+        state: u,
+        timezone: i,
+        showGranularity: f !== "type" && f !== "unit",
         children: [
-          l === "site" ? /* @__PURE__ */ d(
-            Lr,
+          f === "site" ? /* @__PURE__ */ d(
+            Br,
             {
               label: "Miner Type",
-              value: h,
-              onChange: g,
-              options: S.map((j) => ({ value: j.id, label: j.displayName }))
+              value: g,
+              onChange: m,
+              options: N.map((k) => ({ value: k.id, label: k.displayName }))
             }
           ) : null,
-          l === "unit" ? /* @__PURE__ */ d(
-            Lr,
+          f === "unit" ? /* @__PURE__ */ d(
+            Br,
             {
               label: "Mining Unit",
-              value: m,
-              onChange: y,
-              options: W.map((j) => ({ value: j.id, label: j.name }))
+              value: y,
+              onChange: v,
+              options: Te.map((k) => ({ value: k.id, label: k.name }))
             }
           ) : null
         ]
       }
     ) }),
-    /* @__PURE__ */ b(at, { value: "site", children: [
-      /* @__PURE__ */ d(mh, { metric: t, query: a.query, model: h, titleExtra: n }),
-      r?.(a)
+    /* @__PURE__ */ b(ft, { value: "site", children: [
+      /* @__PURE__ */ d(
+        Mh,
+        {
+          metric: t,
+          query: u.query,
+          model: g,
+          titleExtra: n,
+          showAverage: s
+        }
+      ),
+      r?.(u)
     ] }),
-    /* @__PURE__ */ d(at, { value: "type", children: /* @__PURE__ */ d(Br, { metric: t, query: a.query, by: "model", only: G }) }),
-    /* @__PURE__ */ d(at, { value: "unit", children: /* @__PURE__ */ d(Br, { metric: t, query: a.query, by: "unit", only: m }) }),
-    fe === void 0 ? null : /* @__PURE__ */ d(at, { value: fe.id, children: fe.render(a) })
+    /* @__PURE__ */ d(ft, { value: "type", children: /* @__PURE__ */ d(xr, { metric: t, query: u.query, by: "model", only: X }) }),
+    /* @__PURE__ */ d(ft, { value: "unit", children: /* @__PURE__ */ d(xr, { metric: t, query: u.query, by: "unit", only: y }) }),
+    fe === void 0 ? null : /* @__PURE__ */ d(ft, { value: fe.id, children: fe.render(u) })
   ] }) });
-}, ph = (e, t) => {
+}, Uh = (e, t) => {
   const n = t?.actual ?? null;
   if (n === null) return;
-  const { value: r, unit: o } = tt(n, e.scales);
-  return { label: `Average ${e.label}`, value: Q(r, 2), unit: o };
-}, mh = ({
+  const { value: r, unit: o } = De(n, e.scales);
+  return { label: `Average ${e.label}`, value: B(r, 2), unit: o };
+}, Mh = ({
   metric: e,
   query: t,
   model: n,
-  titleExtra: r
+  titleExtra: r,
+  showAverage: o
 }) => {
-  const o = fh(t, e, n);
+  const s = Ah(t, e, n);
   return /* @__PURE__ */ d(
-    N,
+    T,
     {
       title: `Site ${e.label}`,
       titleExtra: r,
-      state: D(o, ms),
-      highlightedValue: o.status === "ready" ? ph(e, o.data.summary) : void 0,
-      children: o.status === "ready" ? /* @__PURE__ */ d(Z, { ...o.data.chart }) : null
+      state: D(s, ws),
+      highlightedValue: o && s.status === "ready" ? Uh(e, s.data.summary) : void 0,
+      children: s.status === "ready" ? /* @__PURE__ */ d(L, { ...s.data.chart }) : null
     }
   );
-}, gh = (e) => Q(e, 2), Br = ({
+}, Zh = (e) => B(e, 2), xr = ({
   metric: e,
   query: t,
   by: n,
   only: r
 }) => {
-  const o = dh(t, e, n, r), s = `${e.label} by ${n === "model" ? "Miner Type" : "Mining Unit"}`;
-  return /* @__PURE__ */ d(N, { title: s, state: D(o, ms), children: o.status === "ready" ? /* @__PURE__ */ b(ge, { children: [
-    /* @__PURE__ */ d(me, { variant: "secondary", color: "muted", children: "Average over the selected period." }),
-    /* @__PURE__ */ d(Z, { showDataLabels: !0, formatValue: gh, ...o.data.chart })
+  const o = Ih(t, e, n, r), s = `${e.label} by ${n === "model" ? "Miner Type" : "Mining Unit"}`;
+  return /* @__PURE__ */ d(T, { title: s, state: D(o, ws), children: o.status === "ready" ? /* @__PURE__ */ b(Q, { children: [
+    /* @__PURE__ */ d(we, { variant: "secondary", color: "muted", children: "Average over the selected period." }),
+    /* @__PURE__ */ d(L, { showDataLabels: !0, formatValue: Zh, ...o.data.chart })
   ] }) : null });
-}, vh = () => /* @__PURE__ */ d(Jn, { title: "Efficiency", metric: Ze.efficiency, titleExtra: /* @__PURE__ */ d(ro, {}) });
-function yh(e) {
-  const t = Lt(e), n = e.meters.map((r, o) => ({
+}, Dh = () => /* @__PURE__ */ d(Jn, { title: "Efficiency", metric: Ze.efficiency, titleExtra: /* @__PURE__ */ d(io, {}) });
+function Lh(e) {
+  const t = Bt(e), n = e.meters.map((r, o) => ({
     label: r.label,
     values: e.buckets.map((s) => s.byMeter[r.id] ?? null),
     color: Bn(o),
@@ -5740,7 +5985,7 @@ function yh(e) {
   return e.siteMeter !== null && n.push({
     label: e.siteMeter.label,
     values: e.buckets.map((r) => r.siteMeterMWh),
-    color: E.nominal,
+    color: z.nominal,
     stack: "site"
   }), {
     report: e,
@@ -5750,10 +5995,10 @@ function yh(e) {
       site: r.siteMeterMWh,
       byMeter: r.byMeter
     })),
-    chart: { labels: t, unit: li, series: n, empty: e.buckets.length === 0 }
+    chart: { labels: t, unit: pi, series: n, empty: e.buckets.length === 0 }
   };
 }
-function _h(e) {
+function Fh(e) {
   const { report: t, rows: n } = e, r = [
     { header: "Period", value: (o) => new Date(o.ts).toISOString() },
     ...t.siteMeter === null ? [] : [
@@ -5767,48 +6012,48 @@ function _h(e) {
       value: (s) => s.byMeter[o.id] ?? void 0
     }))
   ];
-  return si(r, n);
+  return ui(r, n);
 }
-const bh = (e) => {
-  const { apiUrl: t } = ye(), n = He(
-    `${t(Te.CONSUMPTION)}?${Sn(e)}`,
-    of,
+const jh = (e) => {
+  const { apiUrl: t } = ge(), n = He(
+    `${t(Ne.CONSUMPTION)}?${Sn(e)}`,
+    wf,
     {
       keepPrevious: !0
     }
   );
-  return q(n, yh);
-}, wh = (e, t) => {
+  return J(n, Lh);
+}, Bh = (e, t) => {
   const { granularity: n, start: r } = t;
-  return X(() => {
+  return ee(() => {
     if (e === void 0) return;
     const o = new Date(r).toISOString().slice(0, 10);
-    ii(_h(e), `consumption-${n}-${o}.csv`, "text/csv");
+    li(Fh(e), `consumption-${n}-${o}.csv`, "text/csv");
   }, [e, n, r]);
-}, xr = (e, t, n) => ({
+}, Wr = (e, t, n) => ({
   id: e,
   header: t,
   accessorFn: (r) => n(r) ?? null,
-  cell: ({ row: r }) => Q(n(r.original), 3)
-}), Sh = (e) => {
+  cell: ({ row: r }) => B(n(r.original), 3)
+}), xh = (e) => {
   if (e === void 0) return [];
   const { siteMeter: t, meters: n } = e.report, r = [
     { accessorKey: "period", header: "Period" }
   ];
-  t !== null && r.push(xr("site", `${t.label} total`, (o) => o.site));
-  for (const o of n) r.push(xr(o.id, o.label, (s) => s.byMeter[o.id]));
+  t !== null && r.push(Wr("site", `${t.label} total`, (o) => o.site));
+  for (const o of n) r.push(Wr(o.id, o.label, (s) => s.byMeter[o.id]));
   return r;
-}, kh = (e) => e.chart.empty, Ph = ({ period: e }) => {
-  const t = bh(e.query), n = t.status === "ready" ? t.data : void 0, [r, o] = L({ pageIndex: 0, pageSize: 20 }), s = Ie(() => Sh(n), [n]), i = wh(n, e.query), a = D(t, kh);
-  return /* @__PURE__ */ b(ge, { children: [
-    /* @__PURE__ */ d(me, { variant: "secondary", color: "muted", children: "Energy per power meter, in MWh." }),
+}, Wh = (e) => e.chart.empty, Hh = ({ period: e }) => {
+  const t = jh(e.query), n = t.status === "ready" ? t.data : void 0, [r, o] = j({ pageIndex: 0, pageSize: 20 }), s = Ae(() => xh(n), [n]), i = Bh(n, e.query), a = D(t, Wh);
+  return /* @__PURE__ */ b(Q, { children: [
+    /* @__PURE__ */ d(we, { variant: "secondary", color: "muted", children: "Energy per power meter, in MWh." }),
     /* @__PURE__ */ d(
-      N,
+      T,
       {
         title: "Energy per Meter",
         state: a,
         headerAction: /* @__PURE__ */ d(
-          Ys,
+          ei,
           {
             formats: ["csv"],
             label: "Export CSV",
@@ -5816,10 +6061,10 @@ const bh = (e) => {
             onExport: i
           }
         ),
-        children: n === void 0 ? null : /* @__PURE__ */ d(Z, { ...n.chart })
+        children: n === void 0 ? null : /* @__PURE__ */ d(L, { ...n.chart })
       }
     ),
-    /* @__PURE__ */ d(N, { title: "Consumption by Period", state: a, children: n === void 0 ? null : /* @__PURE__ */ d(
+    /* @__PURE__ */ d(T, { title: "Consumption by Period", state: a, children: n === void 0 ? null : /* @__PURE__ */ d(
       bn,
       {
         data: n.rows,
@@ -5830,89 +6075,108 @@ const bh = (e) => {
       }
     ) })
   ] });
-}, zh = ["all", "offline", "maintenance"], vn = {
-  all: { label: "All Miners", total: "Total Miner Count", count: "total" },
+}, Vh = ["all", "offline", "maintenance"], vn = {
+  all: {
+    label: "All Miners",
+    total: "Total Miner Count",
+    none: "No miners in the latest snapshot.",
+    count: "total"
+  },
   offline: {
     label: "Miners Offline",
     total: "Miners Offline",
+    none: "No miners offline right now.",
     count: "offline",
     statuses: ["offline"]
   },
   maintenance: {
     label: "Miners in Maintenance",
     total: "Miners in Maintenance",
+    none: "No miners in maintenance right now.",
     count: "maintenance",
     statuses: ["maintenance"]
   }
-}, Eh = (e, t) => {
+}, Jh = (e, t) => {
   const n = e.models.map((r, o) => ({
     label: r.displayName,
     value: r[t],
     color: Bn(o)
-  }));
+  })).filter((r) => r.value > 0);
   return {
     slices: n,
     total: n.reduce((r, o) => r + o.value, 0),
     empty: e.models.length === 0,
     ts: e.ts
   };
-}, gs = () => {
-  const { apiUrl: e } = ye();
-  return He(e(Te.MINERS), ss);
-}, Oh = (e) => q(
-  gs(),
-  X((t) => Eh(t, vn[e].count), [e])
-), Ch = (e, t) => q(
+}, Kh = {
+  offline: "Offline",
+  error: "Error",
+  sleep: "Sleep",
+  low: "Low",
+  normal: "Normal",
+  high: "High",
+  maintenance: "Maintenance"
+}, Gh = (e) => e !== "total", Ss = cf.filter(
+  Gh
+).map((e) => ({ key: e, label: Kh[e] })), Yh = (e) => ({
+  units: e.units.map((t) => {
+    const n = Tt.safeParse(t);
+    return { id: t.id, name: t.name, counts: n.success ? n.data : null };
+  }),
+  ts: e.ts
+}), Kn = () => {
+  const { apiUrl: e } = ge();
+  return He(e(Ne.MINERS), ls);
+}, qh = (e) => J(
+  Kn(),
+  ee((t) => Jh(t, vn[e].count), [e])
+), Xh = () => J(Kn(), Yh), Qh = (e, t) => J(
   Ve(e),
-  X((n) => ls(n, t), [t])
-), vs = () => {
-  const { apiUrl: e } = ye(), t = e(Te.MINERS);
-  return ks({
+  ee((n) => gs(n, t), [t])
+), ep = () => {
+  const { apiUrl: e } = ge(), t = e(Ne.MINERS);
+  return $s({
     url: `${t}?refresh=true`,
-    parse: (n) => ss.parse(n),
-    queryKey: [ot, t],
-    invalidate: [ot],
-    unreachableHint: jn
+    parse: (n) => ls.parse(n),
+    queryKey: [at, t],
+    invalidate: [at],
+    unreachableHint: Fn
   });
-}, $h = ({ takenAt: e }) => {
-  const { refresh: t, refreshing: n, error: r } = vs();
-  return /* @__PURE__ */ b("div", { className: "reporting-snapshot-refresh", children: [
-    r === null ? null : /* @__PURE__ */ b(me, { variant: "secondary", size: "xs", color: "error", children: [
-      "Refresh failed: ",
-      r
-    ] }),
-    /* @__PURE__ */ d(De, { variant: "secondary", size: "sm", onClick: t, loading: n, title: e, children: "Refresh" })
-  ] });
-}, Th = ({ ts: e, timezone: t }) => {
-  const { refresh: n, refreshing: r, error: o } = vs(), s = typeof e == "number" ? `Last data updated at ${so(e, t)}, please click in Refresh to update the data.` : "No data yet, please click in Refresh to load it.";
+}, tp = (e) => e === null ? "No data yet, please click in Refresh to load it." : `Last data updated at ${e}, please click in Refresh to update the data.`, ks = ({
+  ts: e,
+  timezone: t,
+  title: n = "Data Update Feed",
+  message: r = tp
+}) => {
+  const { refresh: o, refreshing: s, error: i } = ep(), a = r(typeof e == "number" ? vi(e, t) : null);
   return /* @__PURE__ */ d(
-    Gs,
+    ti,
     {
       className: "reporting-snapshot",
       type: "accent",
       role: "status",
       showIcon: !0,
-      icon: /* @__PURE__ */ d(qs, {}),
+      icon: /* @__PURE__ */ d(ni, {}),
       iconSize: 26,
-      title: "Data Update Feed",
-      description: /* @__PURE__ */ b(ge, { children: [
-        s,
-        o === null ? null : /* @__PURE__ */ b(me, { variant: "secondary", size: "xs", color: "error", children: [
+      title: n,
+      description: /* @__PURE__ */ b(Q, { children: [
+        a,
+        i === null ? null : /* @__PURE__ */ b(we, { variant: "secondary", size: "xs", color: "error", children: [
           "Refresh failed: ",
-          o
+          i
         ] })
       ] }),
-      action: /* @__PURE__ */ d(De, { variant: "tertiary", onClick: n, loading: r, children: "Refresh" })
+      action: /* @__PURE__ */ d(tt, { variant: "secondary", onClick: o, loading: s, children: "Refresh" })
     }
   );
-}, Ne = (e, t) => ({
+}, np = (e, t) => ({
   id: e,
   header: t,
   size: 104,
   accessorFn: (n) => n[e],
-  // A count tinted in its status or power mode's colour, as in the design.
-  cell: ({ row: n }) => /* @__PURE__ */ d(Xs, { className: "reporting-count", color: E[e], children: Q(n.original[e], 0) })
-}), Nh = [
+  // A count on a fill of its status or power mode's colour, as wide as its column, as in the design.
+  cell: ({ row: n }) => /* @__PURE__ */ d(oo, { className: "reporting-count", color: z[e], title: t, children: B(n.original[e], 0) })
+}), rp = [
   {
     accessorKey: "displayName",
     header: "Miner Type",
@@ -5920,214 +6184,262 @@ const bh = (e) => {
     cell: ({ row: e }) => /* @__PURE__ */ b("div", { className: "reporting-model", children: [
       /* @__PURE__ */ d("span", { children: e.original.displayName }),
       /* @__PURE__ */ b("span", { className: "reporting-model__meta", children: [
-        Q(e.original.total, 0),
+        B(e.original.total, 0),
         " miners ·",
         " ",
-        _t(tt(e.original.powerW, At))
+        nt(De(e.original.powerW, ct))
       ] })
     ] })
   },
-  Ne("offline", "Offline"),
-  Ne("error", "Error"),
-  Ne("sleep", "Sleep"),
-  Ne("low", "Low"),
-  Ne("normal", "Normal"),
-  Ne("high", "High"),
-  Ne("maintenance", "Maintenance")
-], Ah = (e) => e.models.length === 0, Ih = ({ timezone: e }) => {
-  const t = gs(), n = t.status === "ready" && typeof t.data.ts == "number" ? `Snapshot as of ${so(t.data.ts, e)}` : void 0;
+  ...Ss.map((e) => np(e.key, e.label))
+], op = (e) => e.models.length === 0, sp = (e) => e === null ? "No snapshot yet. Refresh to load it." : `Miner power modes as of ${e}. Refresh to load the latest snapshot.`, ip = ({ timezone: e }) => {
+  const t = Kn();
   return /* @__PURE__ */ d(
-    N,
+    T,
     {
       title: "Power Mode by Miner Type",
       className: "reporting-power-modes",
-      state: D(t, Ah),
+      state: D(t, op),
       emptyMessage: "No miners in the latest snapshot.",
-      headerAction: /* @__PURE__ */ d($h, { takenAt: n }),
-      children: t.status === "ready" ? /* @__PURE__ */ d(
-        bn,
-        {
-          data: t.data.models,
-          columns: Nh,
-          getRowId: (r) => r.id
-        }
-      ) : null
+      children: t.status === "ready" ? /* @__PURE__ */ b(Q, { children: [
+        /* @__PURE__ */ d(
+          ks,
+          {
+            ts: t.data.ts,
+            timezone: e,
+            title: "Snapshot data",
+            message: sp
+          }
+        ),
+        /* @__PURE__ */ d(
+          bn,
+          {
+            data: t.data.models,
+            columns: rp,
+            getRowId: (n) => n.id
+          }
+        )
+      ] }) : null
     }
   );
-}, Rh = {
+}, ap = ({ counts: e }) => /* @__PURE__ */ d("div", { className: "reporting-unit-power__counts", children: Ss.map(({ key: t, label: n }) => {
+  const r = B(e[t], 0);
+  return /* @__PURE__ */ d(
+    oo,
+    {
+      className: "reporting-unit-power__count",
+      color: z[t],
+      title: `${n}: ${r}`,
+      role: "img",
+      "aria-label": `${n}: ${r}`,
+      children: r
+    },
+    t
+  );
+}) }), cp = (e) => `${`${B(e.total, 0)} ${e.total === 1 ? "Miner" : "Miners"}`} • ${nt(De(e.powerW, ct))}`, up = ({ unit: e }) => /* @__PURE__ */ b("div", { className: "reporting-unit-power__unit", children: [
+  /* @__PURE__ */ b("div", { className: "reporting-unit-power__head", children: [
+    /* @__PURE__ */ d("span", { className: "reporting-unit-power__name", children: e.name }),
+    /* @__PURE__ */ d("span", { className: "reporting-unit-power__meta", children: e.counts === null ? "No miners sampled" : cp(e.counts) })
+  ] }),
+  e.counts === null ? null : /* @__PURE__ */ d(ap, { counts: e.counts })
+] }), lp = (e) => e.units.length === 0, dp = () => {
+  const e = Xh();
+  return /* @__PURE__ */ d(
+    T,
+    {
+      title: "Mining Unit Power Summary",
+      state: D(e, lp),
+      emptyMessage: "No mining units configured.",
+      children: e.status === "ready" ? /* @__PURE__ */ d("div", { className: "reporting-unit-power", children: e.data.units.map((t) => /* @__PURE__ */ d(up, { unit: t }, t.id)) }) : null
+    }
+  );
+}, fp = {
   id: "consumption",
   label: "Consumption",
-  render: (e) => /* @__PURE__ */ d(Ph, { period: e })
-}, Uh = () => {
-  const e = re(), t = e.site.timezone, n = e.sources.meters ? [Rh] : [];
+  render: (e) => /* @__PURE__ */ d(Hh, { period: e })
+}, hp = () => {
+  const e = oe(), t = e.site.timezone, n = e.sources.meters ? [fp] : [];
   return /* @__PURE__ */ d(
     Jn,
     {
       title: "Energy",
       metric: Ze.power,
-      siteViewExtra: () => /* @__PURE__ */ d(Ih, { timezone: t }),
+      showAverage: !1,
+      siteViewExtra: () => /* @__PURE__ */ b(Q, { children: [
+        /* @__PURE__ */ d(ip, { timezone: t }),
+        /* @__PURE__ */ d(dp, {})
+      ] }),
       extraTabs: n
     }
   );
-}, Mh = () => /* @__PURE__ */ d(Jn, { title: "Hashrate", metric: Ze.hashrate }), yn = (e) => Q(e, 0), Zh = (e) => e.empty, Dh = () => {
-  const e = re().site.timezone, t = Pe(Oe(), e, { preset: "30d" }), [n, r] = L("all"), o = vn[n], s = Oh(n), i = o.statuses ?? rs, a = Ch(t.query, i), u = s.status === "ready" ? s.data.ts : void 0;
-  return /* @__PURE__ */ b(_e, { title: "Miners", actions: /* @__PURE__ */ d(Ee, { state: t, timezone: e }), children: [
-    /* @__PURE__ */ d(Th, { ts: u, timezone: e }),
+}, pp = () => /* @__PURE__ */ d(Jn, { title: "Hashrate", metric: Ze.hashrate, showAverage: !1 }), yn = (e) => B(e, 0), mp = (e) => e.empty, gp = (e) => e === null ? "No snapshot yet. Refresh to load it." : `Miner counts as of ${e}. Refresh to load the latest snapshot.`, vp = () => {
+  const e = oe().site.timezone, t = Ee(Ce(), e, { preset: "30d" }), [n, r] = j("all"), o = vn[n], s = qh(n), i = o.statuses ?? cs, a = Qh(t.query, i), u = s.status === "ready" ? s.data.ts : void 0;
+  return /* @__PURE__ */ b(ve, { title: "Miners", actions: /* @__PURE__ */ d(Oe, { state: t, timezone: e }), children: [
+    /* @__PURE__ */ d(ks, { ts: u, timezone: e, title: "Snapshot data", message: gp }),
     /* @__PURE__ */ b("div", { className: "reporting-panel", children: [
       /* @__PURE__ */ d("div", { className: "reporting-panel__tabs", role: "group", "aria-label": "Miners shown", children: /* @__PURE__ */ d(
-        Fe,
+        Le,
         {
-          options: zh.map((c) => ({ value: c, label: vn[c].label })),
+          className: "reporting-miners-tabs",
+          options: Vh.map((c) => ({
+            value: c,
+            label: vn[c].label
+          })),
           value: n,
           onChange: r,
           itemAriaLabel: (c) => `Show ${c}`
         }
       ) }),
-      /* @__PURE__ */ d(Fh, { view: s, total: o.total })
+      /* @__PURE__ */ d(_p, { view: s, total: o.total, none: o.none }, n)
     ] }),
-    /* @__PURE__ */ d(N, { title: "Miner Status", state: D(a, Zh), children: a.status === "ready" ? /* @__PURE__ */ d(Z, { stacked: !0, formatValue: yn, ...a.data }) : null })
+    /* @__PURE__ */ d(T, { title: "Miner Status", state: D(a, mp), children: a.status === "ready" ? /* @__PURE__ */ d(L, { stacked: !0, formatValue: yn, ...a.data }) : null })
   ] });
-}, Fh = ({ view: e, total: t }) => {
-  if (e.status === "loading") return /* @__PURE__ */ d(Nt, {});
-  if (e.status === "error") return /* @__PURE__ */ d(Tt, { title: "Could not load", error: e.message });
-  const n = e.data;
-  return n.empty ? /* @__PURE__ */ d(wt, { message: "No miners in the latest snapshot." }) : n.total === 0 ? /* @__PURE__ */ d(wt, { message: "No miners in this state right now." }) : /* @__PURE__ */ b("div", { className: "reporting-types", children: [
+}, yp = "Every miner type is hidden. Pick one in the legend to show it.", _p = ({
+  view: e,
+  total: t,
+  none: n
+}) => {
+  if (e.status === "loading") return /* @__PURE__ */ d(Rt, {});
+  if (e.status === "error") return /* @__PURE__ */ d(At, { title: "Could not load", error: e.message });
+  const r = e.data;
+  return r.empty ? /* @__PURE__ */ d(rt, { message: "No miners in the latest snapshot." }) : r.total === 0 ? /* @__PURE__ */ d(rt, { message: n }) : /* @__PURE__ */ b("div", { className: "reporting-types", children: [
     /* @__PURE__ */ b("div", { className: "reporting-types__total", children: [
-      /* @__PURE__ */ d(me, { variant: "caption", color: "muted", children: t }),
-      /* @__PURE__ */ d("span", { className: "reporting-types__count", children: yn(n.total) })
+      /* @__PURE__ */ d(we, { variant: "caption", color: "muted", children: t }),
+      /* @__PURE__ */ d("span", { className: "reporting-types__count", children: yn(r.total) })
     ] }),
     /* @__PURE__ */ d(
       wn,
       {
-        data: n.slices,
+        data: r.slices,
         borderWidth: 1,
         minSliceAngle: Wn,
         legendPosition: "left",
-        formatValue: yn
+        formatValue: yn,
+        allHiddenMessage: yp
       }
     )
   ] });
-}, Wr = (e, t) => typeof e == "number" ? _t(tt(e, t)) : ze, jh = (e) => {
+}, Hr = (e, t) => typeof e == "number" ? nt(De(e, t)) : ze, bp = (e) => {
   const t = e.summary, n = t?.efficiencyWThs.site;
   return {
-    hashrate: Wr(t?.hashrateThs.site, _n),
-    power: Wr(t?.powerW.site, At),
+    hashrate: Hr(t?.hashrateThs.site, _n),
+    power: Hr(t?.powerW.site, ct),
     // A dash alone when missing, as hashrate and power show it
-    efficiency: typeof n == "number" ? `${Q(n)} ${$.EFFICIENCY_W_PER_TH_S}` : ze
+    efficiency: typeof n == "number" ? `${B(n)} ${A.EFFICIENCY_W_PER_TH_S}` : ze
   };
-}, Hr = { preset: "24h", granularity: ai("24h") }, Lh = () => {
-  const e = Ps(), t = Ie(
+}, Vr = { preset: "24h", granularity: di("24h") }, wp = () => {
+  const e = Ns(), t = Ae(
     // A rolling preset never reads the timezone (only custom days and YTD do), and this
     // panel sits on Home, outside the site gate that knows the site's.
-    () => ({ ...ci(Hr, "UTC", e), granularity: Hr.granularity }),
+    () => ({ ...fi(Vr, "UTC", e), granularity: Vr.granularity }),
     [e]
   );
-  return q(Ve(t), jh);
-}, Bh = () => {
-  const { name: e } = ye(), t = Lh();
-  return t.status === "loading" ? /* @__PURE__ */ d(Nt, {}) : t.status === "error" ? /* @__PURE__ */ d(Tt, { title: "Could not load the site's figures", error: t.message }) : /* @__PURE__ */ b("div", { className: "reporting-home", children: [
+  return J(Ve(t), bp);
+}, Sp = () => {
+  const { name: e } = ge(), t = ms(), n = wp();
+  return t.status === "ready" && !t.data.configured ? /* @__PURE__ */ d(lo, { problem: t.data.problem, size: "inline" }) : n.status === "loading" ? /* @__PURE__ */ d(Rt, {}) : n.status === "error" ? /* @__PURE__ */ d(At, { title: "Could not load the site's figures", error: n.message }) : /* @__PURE__ */ b("div", { className: "reporting-home", children: [
     /* @__PURE__ */ b("div", { className: "reporting-tiles", children: [
-      /* @__PURE__ */ d(Xe, { variant: "secondary", name: "Hashrate, 24h avg", value: t.data.hashrate }),
-      /* @__PURE__ */ d(Xe, { variant: "secondary", name: "Power, 24h avg", value: t.data.power }),
+      /* @__PURE__ */ d(Xe, { variant: "secondary", name: "Hashrate, 24h avg", value: n.data.hashrate }),
+      /* @__PURE__ */ d(Xe, { variant: "secondary", name: "Power, 24h avg", value: n.data.power }),
       /* @__PURE__ */ d(
         Xe,
         {
           variant: "secondary",
           name: "Efficiency, 24h avg",
-          value: t.data.efficiency
+          value: n.data.efficiency
         }
       )
     ] }),
-    /* @__PURE__ */ d(no, { className: "reporting-home__link", to: ui(e), children: "Open the reports" })
+    /* @__PURE__ */ d(so, { className: "reporting-home__link", to: hi(e), children: "Open the reports" })
   ] });
-}, K = {
+}, Y = {
   OPERATIONS: "Operations",
   FINANCIALS: "Financials"
-}, xh = [
-  { label: K.OPERATIONS, icon: Qs },
-  { label: K.FINANCIALS, icon: ei }
-], Wh = [
+}, kp = [
+  { label: Y.OPERATIONS, icon: ri },
+  { label: Y.FINANCIALS, icon: oi }
+], Pp = [
   {
-    path: x.DASHBOARD,
+    path: W.DASHBOARD,
     label: "Dashboard",
-    section: K.OPERATIONS,
-    component: oe(yf)
+    section: Y.OPERATIONS,
+    component: se(Uf)
   },
   {
-    path: x.HASHRATE,
+    path: W.HASHRATE,
     label: "Hashrate",
-    section: K.OPERATIONS,
-    component: oe(Mh)
+    section: Y.OPERATIONS,
+    component: se(pp)
   },
   {
-    path: x.ENERGY,
+    path: W.ENERGY,
     label: "Energy",
-    section: K.OPERATIONS,
-    component: oe(Uh)
+    section: Y.OPERATIONS,
+    component: se(hp)
   },
   {
-    path: x.EFFICIENCY,
+    path: W.EFFICIENCY,
     label: "Efficiency",
-    section: K.OPERATIONS,
-    component: oe(vh)
+    section: Y.OPERATIONS,
+    component: se(Dh)
   },
   {
-    path: x.MINERS,
+    path: W.MINERS,
     label: "Miners",
-    section: K.OPERATIONS,
-    component: oe(Dh)
+    section: Y.OPERATIONS,
+    component: se(vp)
   },
   {
-    path: x.REVENUE_SUMMARY,
+    path: W.REVENUE_SUMMARY,
     label: "Revenue Summary",
-    section: K.FINANCIALS,
-    component: oe(sh)
+    section: Y.FINANCIALS,
+    component: se(zh)
   },
   {
-    path: x.COST_SUMMARY,
+    path: W.COST_SUMMARY,
     label: "Cost Summary",
-    section: K.FINANCIALS,
-    component: oe(Qf)
+    section: Y.FINANCIALS,
+    component: se(vh)
   },
   {
-    path: x.SUBSIDY_FEE,
+    path: W.SUBSIDY_FEE,
     label: "Subsidy / Fee",
-    section: K.FINANCIALS,
-    component: oe(lh)
+    section: Y.FINANCIALS,
+    component: se(Th)
   },
   {
-    path: x.HASH_BALANCE,
+    path: W.HASH_BALANCE,
     label: "Hash Balance",
-    section: K.FINANCIALS,
-    component: oe(rh)
+    section: Y.FINANCIALS,
+    component: se(Ph)
   },
   {
-    path: x.ENERGY_BALANCE,
+    path: W.ENERGY_BALANCE,
     label: "Energy Balance",
-    section: K.FINANCIALS,
-    component: oe(th)
+    section: Y.FINANCIALS,
+    component: se(wh)
   },
   {
-    path: x.COST_INPUT,
+    path: W.COST_INPUT,
     label: "Cost Input",
-    section: K.FINANCIALS,
-    component: oe(Ef)
+    section: Y.FINANCIALS,
+    component: se(xf)
   }
-], qh = zs({
+], Tp = Ts({
   // Must equal `id` in mdk-app.yaml: the dashboard refuses a mismatch.
   id: "io.tether.reporting-tool-lite",
   displayName: "Reporting Tool Lite",
-  routes: Wh,
-  sections: xh,
+  routes: Pp,
+  sections: kp,
   panels: [
     {
       id: "site-24h",
-      slot: Es.HOME,
+      slot: Is.HOME,
       title: "Reporting Tool Lite — last 24 hours",
-      component: Bh
+      component: Sp
     }
   ]
 });
 export {
-  qh as default
+  Tp as default
 };

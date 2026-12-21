@@ -1,6 +1,9 @@
 import { createQueryGate } from "@tetherto/mdk-react-adapter";
 import { ErrorCard, Loader } from "@tetherto/mdk-react-devkit";
+import type { ComponentType, ReactNode } from "react";
 
+import type { SiteInfo } from "../../api/contract";
+import { SiteSetupNotice } from "./site-setup-notice";
 import { useSite } from "./use-site";
 
 /**
@@ -22,9 +25,43 @@ const site = createQueryGate(useSite, {
   ),
 });
 
-/** Renders its children once the site is known. */
-export const SiteGate = site.Gate;
+/**
+ * The second half of the gate: the app runs without a site config, so a page
+ * can load and still have no site to report on. It gets the setup notice
+ * instead, which is why `useSiteInfo` below only ever sees a configured site.
+ */
+const Configured = ({ children }: { children: ReactNode }): ReactNode => {
+  const response = site.useGated();
+  if (response.configured) return children;
+  return (
+    <div className="reporting-center">
+      <SiteSetupNotice problem={response.problem} />
+    </div>
+  );
+};
+
+/** Renders its children once the site is known and configured. */
+export const SiteGate = ({ children }: { children: ReactNode }) => (
+  <site.Gate>
+    <Configured>{children}</Configured>
+  </site.Gate>
+);
+
 /** The site, inside a SiteGate. */
-export const useSiteInfo = site.useGated;
+export const useSiteInfo = (): SiteInfo => {
+  const response = site.useGated();
+  // Unreachable from a page: Configured renders the setup notice in its place.
+  if (!response.configured) throw new Error("useSiteInfo needs a configured site");
+  return response;
+};
+
 /** A page that reads the site first. */
-export const withSite = site.withGate;
+export const withSite = <P extends object>(Page: ComponentType<P>): ComponentType<P> => {
+  const WithSite = (props: P): ReactNode => (
+    <SiteGate>
+      <Page {...props} />
+    </SiteGate>
+  );
+  WithSite.displayName = `WithSite(${Page.displayName ?? Page.name})`;
+  return WithSite;
+};

@@ -447,7 +447,7 @@ async function checkMiners() {
   const st = truth.snapshotCounts(rows);
   const a = truth.snapshotCounts([res.site]);
   const live = snap.intervalS < SEEDED_S;
-  const counts = ["total", "online", "error", "sleep", "offlineOrMaintenance"];
+  const counts = ["total", "online", "error", "sleep", "offline", "maintenance"];
   report(
     `miners (snapshot at ${label(res.ts)})`,
     ["summary"],

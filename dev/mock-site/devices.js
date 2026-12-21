@@ -203,10 +203,13 @@ async function startMeterWorker(meters) {
     allowedKeys: await kernelKeys(),
     bootstrap: [`${fleet.dht.host}:${fleet.dht.port}`],
     dhtHost: fleet.dht.host,
+    // The meter's serial number as device metadata, which the Kernel keeps
+    // (the `info` block it replaces is deprecated since MDK 1.0, MDK-DEP-0006).
+    metadataSchema: { serialNum: { type: "string" } },
     devices: meters.map((m) => ({
       deviceId: m.device.id,
       config: m.device.opts,
-      info: { serialNum: m.device.id },
+      metadata: { serialNum: m.device.id },
     })),
   });
   await runtime.start();
